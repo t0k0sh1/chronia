@@ -13,6 +13,10 @@ jobs:
       contents: read
       id-token: write
     steps:
+      # add Socket Firewall to the runner environment
+      - uses: socketdev/action@v1
+        with:
+          mode: firewall
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
@@ -20,10 +24,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24.x'
+          check-latest: true
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
-        run: pnpm install
+        run: sfw pnpm install
 
       - name: Build package
         run: pnpm build

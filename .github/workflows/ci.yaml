@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Weekly run so new Node.js patch releases are tested even without commits.
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
 
 jobs:
   # tsdown (and Vitest 5) need Node.js >= 22.12/22.18, but the library itself
@@ -29,6 +33,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24.x
+          check-latest: true
           cache: "pnpm"
 
       - run: sfw pnpm install
@@ -78,6 +83,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+          check-latest: true
           cache: ${{ env.RUN_TESTS == 'true' && 'pnpm' || '' }}
 
       # Node 18.x/20.x: install nothing, only check that the built package
@@ -109,7 +115,7 @@ jobs:
         run: pnpm vitest run --coverage
 
       - name: Upload coverage reports to Codecov
-        if: matrix.node-version == '24.x' && github.actor != 'dependabot[bot]'
+        if: matrix.node-version == '24.x' && github.actor != 'dependabot[bot]' && github.event_name != 'schedule'
         uses: codecov/codecov-action@v7.0.0
         with:
           files: ./coverage/coverage-final.json
