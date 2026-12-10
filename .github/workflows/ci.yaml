@@ -24,13 +24,13 @@ jobs:
       - uses: socketdev/action@v1
         with:
           mode: firewall
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Use Node.js 24.x
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24.x
           check-latest: true
@@ -47,7 +47,7 @@ jobs:
       - run: pnpm run build
 
       - name: Upload dist
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
@@ -73,14 +73,14 @@ jobs:
       - uses: socketdev/action@v1
         with:
           mode: firewall
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install pnpm
         if: env.RUN_TESTS == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           check-latest: true
@@ -90,7 +90,7 @@ jobs:
       # resolves through its `exports` map and works (self-reference by name).
       - name: Download dist
         if: env.RUN_TESTS != 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -116,7 +116,7 @@ jobs:
 
       - name: Upload coverage reports to Codecov
         if: matrix.node-version == '24.x' && github.actor != 'dependabot[bot]' && github.event_name != 'schedule'
-        uses: codecov/codecov-action@v7.0.0
+        uses: codecov/codecov-action@v7.1.1
         with:
           files: ./coverage/coverage-final.json
           token: ${{ secrets.CODECOV_TOKEN }}
