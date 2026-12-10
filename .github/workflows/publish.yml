@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: '24.x'
           check-latest: true
+          # Never restore a dependency cache in the release job (cache poisoning).
+          package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
