@@ -34,7 +34,7 @@ jobs:
 
       # Add Socket Firewall after runtime/package-manager setup so its shims
       # keep precedence on PATH for the rest of the job.
-      - uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: socketdev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall
 
@@ -86,7 +86,7 @@ jobs:
 
       # Add Socket Firewall after runtime/package-manager setup so its shims
       # keep precedence on PATH for the rest of the job.
-      - uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: socketdev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall
 
