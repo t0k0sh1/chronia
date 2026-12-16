@@ -20,10 +20,6 @@ jobs:
       contents: read
 
     steps:
-      # add Socket Firewall to the runner environment
-      - uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with:
-          mode: firewall
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install pnpm
@@ -35,6 +31,12 @@ jobs:
           node-version: 24.x
           check-latest: true
           cache: "pnpm"
+
+      # Add Socket Firewall after runtime/package-manager setup so its shims
+      # keep precedence on PATH for the rest of the job.
+      - uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall
 
       - run: sfw pnpm install
 
@@ -69,10 +71,6 @@ jobs:
       RUN_TESTS: ${{ !contains(fromJSON('["18.x", "20.x"]'), matrix.node-version) }}
 
     steps:
-      # add Socket Firewall to the runner environment
-      - uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with:
-          mode: firewall
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install pnpm
@@ -85,6 +83,12 @@ jobs:
           node-version: ${{ matrix.node-version }}
           check-latest: true
           cache: ${{ env.RUN_TESTS == 'true' && 'pnpm' || '' }}
+
+      # Add Socket Firewall after runtime/package-manager setup so its shims
+      # keep precedence on PATH for the rest of the job.
+      - uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall
 
       # Node 18.x/20.x: install nothing, only check that the built package
       # resolves through its `exports` map and works (self-reference by name).
