@@ -104,7 +104,7 @@ pnpm lint:docs      # Markdown linting (required for docs changes)
 ### Coding Guidelines
 
 - **TypeScript Strict Mode**: All code must pass TypeScript's strict type checking.
-- **Lint and Format Compliance**: `pnpm lint` runs oxlint and checks formatting with Prettier on `src`, `docs`, and `README.md`. Zero errors are required. `pnpm lint:fix` applies automatic fixes.
+- **Lint and Format Compliance**: `pnpm lint` runs oxlint and checks formatting with Prettier (scope: `.oxlintrc.json` `ignorePatterns` and `.prettierignore`). Zero errors are required. `pnpm lint:fix` applies automatic fixes. `pnpm install` installs a pre-commit hook that runs the same checks on staged files, and CI blocks merging a PR that fails them.
 - **Test Coverage**: Add tests for all new functionality. Maintain or improve existing test coverage.
 - **Documentation**: When adding new functions, create documentation in `docs/functions/`.
 
