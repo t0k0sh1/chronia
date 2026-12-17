@@ -131,6 +131,7 @@
  * - Time components default to 00:00:00.000 when not specified in pattern
  * - **Month parsing resets day to 1** to prevent JavaScript Date rollover (e.g., parsing "Feb" on the 31st yields Feb 1st, not March 2nd/3rd)
  * - Explicit day parsing (pattern contains d/dd tokens) overrides the month parser's day=1 default
+ * - When only the year (or era) is parsed and the reference day does not exist in the resulting year (Feb 29 in a non-leap year), the day is clamped to the last day of the month
  * - Time-only parsing (no date tokens) preserves the reference date completely
  * - Literal text must be enclosed in single quotes ('text')
  * - Use '' (two single quotes) to represent a literal single quote character
@@ -323,8 +324,11 @@ function compileParser(pattern: string): CompiledParser {
         date.setFullYear(dateComponents.year);
       }
 
-      if (dateComponents._dayParsed && date.getDate() !== dateComponents.day) {
-        return new Date(NaN);
+      if (date.getDate() !== dateComponents.day) {
+        if (dateComponents._dayParsed) {
+          return new Date(NaN);
+        }
+        date.setDate(0);
       }
 
       return date;

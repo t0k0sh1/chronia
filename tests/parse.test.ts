@@ -289,6 +289,34 @@ describe("parse", () => {
     });
   });
 
+  describe("year without month or day", () => {
+    it.each([
+      ["2023", "yyyy", 2023, 1, 28],
+      ["2028", "yyyy", 2028, 1, 29],
+      ["2024 BC", "yyyy G", -2023, 1, 28],
+      ["2025 BC", "yyyy G", -2024, 1, 29],
+      ["BC 2024", "G yyyy", -2023, 1, 28],
+      ["BC", "G", -2023, 1, 28],
+    ])(
+      "keeps %s with pattern %s in the reference month",
+      (input, pattern, year, month, day) => {
+        const result = parse(input, pattern, {
+          referenceDate: new Date(2024, 1, 29),
+        });
+        expect(result.getFullYear()).toBe(year);
+        expect(result.getMonth()).toBe(month);
+        expect(result.getDate()).toBe(day);
+      },
+    );
+
+    it("keeps a reference day that exists in the parsed year", () => {
+      const result = parse("2023", "yyyy", {
+        referenceDate: new Date(2024, 5, 30),
+      });
+      expect(result).toEqual(new Date(2023, 5, 30));
+    });
+  });
+
   describe("literal text", () => {
     it.each([
       [
