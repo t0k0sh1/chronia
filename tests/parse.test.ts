@@ -248,6 +248,11 @@ describe("parse", () => {
       ["2025-060 BC", "yyyy-DDD G", new Date(2024, 0, 1), -2024, 1, 29],
       ["BC 2024-060", "G yyyy-DDD", new Date(2024, 0, 1), -2023, 2, 1],
       ["BC 2025-060", "G yyyy-DDD", new Date(2024, 0, 1), -2024, 1, 29],
+      ["0000-060", "yyyy-DDD", new Date(2024, 0, 1), 0, 1, 29],
+      ["0000-366", "yyyy-DDD", new Date(2024, 0, 1), 0, 11, 31],
+      ["1-060 BC", "y-DDD G", new Date(2024, 0, 1), 0, 1, 29],
+      ["0004-060", "yyyy-DDD", new Date(2024, 0, 1), 4, 1, 29],
+      ["0001-060", "yyyy-DDD", new Date(2024, 0, 1), 1, 2, 1],
     ])(
       "resolves day of year %s with pattern %s against the final year",
       (input, pattern, referenceDate, year, month, day) => {
@@ -258,12 +263,19 @@ describe("parse", () => {
       },
     );
 
-    it("rejects day 366 when the final year is not a leap year", () => {
-      const result = parse("366-2023", "DDD-yyyy", {
-        referenceDate: new Date(2024, 0, 1),
-      });
-      expect(isNaN(result.getTime())).toBe(true);
-    });
+    it.each([
+      ["366-2023", "DDD-yyyy"],
+      ["0001-366", "yyyy-DDD"],
+      ["0100-366", "yyyy-DDD"],
+    ])(
+      "rejects day 366 in %s when the final year is not a leap year",
+      (input, pattern) => {
+        const result = parse(input, pattern, {
+          referenceDate: new Date(2024, 0, 1),
+        });
+        expect(isNaN(result.getTime())).toBe(true);
+      },
+    );
   });
 
   describe("era parsing", () => {

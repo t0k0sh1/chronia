@@ -37,10 +37,9 @@ export function resolveDayOfYear(
   year: number,
   dayOfYear: number,
 ): { month: number; day: number } | null {
-  const isLeapYear = new Date(year, 1, 29).getDate() === 29;
-  const maxDaysInYear = isLeapYear ? 366 : 365;
-  if (dayOfYear > maxDaysInYear) return null;
+  const date = new Date(0);
+  date.setFullYear(year, 0, dayOfYear);
+  if (date.getFullYear() !== year) return null;
 
-  const date = new Date(year, 0, dayOfYear);
   return { month: date.getMonth(), day: date.getDate() };
 }
