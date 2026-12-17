@@ -1,6 +1,7 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Calculate the difference in calendar days between two dates.
@@ -57,17 +58,8 @@ export function diffDays(dateLeft: DateInput, dateRight: DateInput): number {
 
   const dtLeft = toDate(dateLeft);
   const dtRight = toDate(dateRight);
-  // Create dates at midnight for calendar day comparison
-  const leftMidnight = new Date(
-    dtLeft.getFullYear(),
-    dtLeft.getMonth(),
-    dtLeft.getDate(),
-  );
-  const rightMidnight = new Date(
-    dtRight.getFullYear(),
-    dtRight.getMonth(),
-    dtRight.getDate(),
-  );
+  const leftMidnight = truncateToUnit(dtLeft, "day");
+  const rightMidnight = truncateToUnit(dtRight, "day");
 
   const diffTime = leftMidnight.getTime() - rightMidnight.getTime();
   const millisecondsPerDay = 1000 * 60 * 60 * 24;

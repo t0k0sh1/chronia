@@ -1,6 +1,7 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Calculate the difference in complete seconds between two dates.
@@ -57,23 +58,8 @@ export function diffSeconds(dateLeft: DateInput, dateRight: DateInput): number {
 
   const dtLeft = toDate(dateLeft);
   const dtRight = toDate(dateRight);
-  // Create dates at the start of each second for comparison
-  const leftSecond = new Date(
-    dtLeft.getFullYear(),
-    dtLeft.getMonth(),
-    dtLeft.getDate(),
-    dtLeft.getHours(),
-    dtLeft.getMinutes(),
-    dtLeft.getSeconds(),
-  );
-  const rightSecond = new Date(
-    dtRight.getFullYear(),
-    dtRight.getMonth(),
-    dtRight.getDate(),
-    dtRight.getHours(),
-    dtRight.getMinutes(),
-    dtRight.getSeconds(),
-  );
+  const leftSecond = truncateToUnit(dtLeft, "second");
+  const rightSecond = truncateToUnit(dtRight, "second");
 
   const diffTime = leftSecond.getTime() - rightSecond.getTime();
   const millisecondsPerSecond = 1000;

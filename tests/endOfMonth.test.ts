@@ -220,3 +220,26 @@ describe("endOfMonth", () => {
     });
   });
 });
+
+function atYear(
+  year: number,
+  month: number,
+  day: number,
+  hours = 0,
+  minutes = 0,
+  seconds = 0,
+  ms = 0,
+): Date {
+  const date = new Date(2000, month, day, hours, minutes, seconds, ms);
+  date.setFullYear(year, month, day);
+  return date;
+}
+
+describe("endOfMonth - years 0-99", () => {
+  it.each([
+    [atYear(50, 5, 15, 10, 20, 30, 400), atYear(50, 5, 30, 23, 59, 59, 999)],
+    [atYear(0, 1, 10), atYear(0, 1, 29, 23, 59, 59, 999)],
+  ])("keeps years 0-99 for %s", (date, expected) => {
+    expect(endOfMonth(date)).toEqual(expected);
+  });
+});

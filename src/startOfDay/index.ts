@@ -1,6 +1,7 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Get the start of the day for the given date.
@@ -47,13 +48,5 @@ export function startOfDay(date: DateInput): Date {
 
   const dt = toDate(date);
 
-  return new Date(
-    dt.getFullYear(),
-    dt.getMonth(),
-    dt.getDate(),
-    0, // 00:00:00.000
-    0,
-    0,
-    0,
-  );
+  return truncateToUnit(dt, "day");
 }

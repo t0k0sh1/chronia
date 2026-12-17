@@ -628,3 +628,26 @@ describe("format - edge cases", () => {
     });
   });
 });
+
+function atYear(
+  year: number,
+  month: number,
+  day: number,
+  hours = 0,
+  minutes = 0,
+  seconds = 0,
+  ms = 0,
+): Date {
+  const date = new Date(2000, month, day, hours, minutes, seconds, ms);
+  date.setFullYear(year, month, day);
+  return date;
+}
+
+describe("format - day of year in years 0-99", () => {
+  it.each([
+    [atYear(50, 1, 1), "032"],
+    [atYear(0, 11, 31), "366"],
+  ])("formats %s", (date, expected) => {
+    expect(format(date, "DDD")).toBe(expected);
+  });
+});

@@ -1,6 +1,7 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Calculate the difference in complete hours between two dates.
@@ -57,19 +58,8 @@ export function diffHours(dateLeft: DateInput, dateRight: DateInput): number {
 
   const dtLeft = toDate(dateLeft);
   const dtRight = toDate(dateRight);
-  // Create dates at the start of each hour for comparison
-  const leftHour = new Date(
-    dtLeft.getFullYear(),
-    dtLeft.getMonth(),
-    dtLeft.getDate(),
-    dtLeft.getHours(),
-  );
-  const rightHour = new Date(
-    dtRight.getFullYear(),
-    dtRight.getMonth(),
-    dtRight.getDate(),
-    dtRight.getHours(),
-  );
+  const leftHour = truncateToUnit(dtLeft, "hour");
+  const rightHour = truncateToUnit(dtRight, "hour");
 
   const diffTime = leftHour.getTime() - rightHour.getTime();
   const millisecondsPerHour = 1000 * 60 * 60;

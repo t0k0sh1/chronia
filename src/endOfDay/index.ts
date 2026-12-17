@@ -48,13 +48,6 @@ export function endOfDay(date: DateInput): Date {
     return new Date(NaN);
   }
   const dt = toDate(date);
-  return new Date(
-    dt.getFullYear(),
-    dt.getMonth(),
-    dt.getDate(),
-    23, // 23:59:59.999
-    59,
-    59,
-    999,
-  );
+  dt.setHours(23, 59, 59, 999);
+  return dt;
 }

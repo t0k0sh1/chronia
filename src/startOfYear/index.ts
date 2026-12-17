@@ -1,6 +1,7 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Get the start of the year for the given date.
@@ -48,13 +49,5 @@ export function startOfYear(date: DateInput): Date {
     return new Date(NaN);
   }
   const dt = toDate(date);
-  return new Date(
-    dt.getFullYear(),
-    0, // January (month 0)
-    1, // First day of the year
-    0, // 00:00:00.000
-    0,
-    0,
-    0,
-  );
+  return truncateToUnit(dt, "year");
 }
