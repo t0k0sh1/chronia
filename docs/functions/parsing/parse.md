@@ -311,8 +311,10 @@ const date3 = parse("2024-032", "yyyy-DDD");
 // Returns: Date(2024, 1, 1) - February 1st (32nd day of 2024)
 
 // Era parsing (BC dates)
-const date4 = parse("100 BC", "yyyy G");
-// Returns: Date(-99, 0, 1) - Year 100 BC
+const date4 = parse("100 BC", "yyyy G", {
+  referenceDate: new Date(2024, 0, 1),
+});
+// Returns: Date(-99, 0, 1) - Year 100 BC (month and day from referenceDate)
 ```
 
 ### Error Handling and Validation
