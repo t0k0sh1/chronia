@@ -199,7 +199,8 @@
 
 import { tokenize } from "../_lib/tokenize";
 import { parsers } from "../_lib/parsers";
-import { Locale } from "../types";
+import { resolveDayOfYear } from "../_lib/parsers/tokens/dayOfYear";
+import { DateComponents, Locale } from "../types";
 
 type ParseOptions = {
   locale?: Locale;
@@ -225,7 +226,7 @@ function compileParser(pattern: string): CompiledParser {
       const referenceDate = options?.referenceDate || new Date();
 
       // Initialize date components with reference date values
-      const dateComponents = {
+      const dateComponents: DateComponents = {
         year: referenceDate.getFullYear(),
         month: referenceDate.getMonth(),
         day: referenceDate.getDate(),
@@ -235,7 +236,7 @@ function compileParser(pattern: string): CompiledParser {
         seconds: 0,
         milliseconds: 0,
         isPM: false,
-        hours12: null as number | null,
+        hours12: null,
       };
 
       let position = 0;
@@ -288,6 +289,18 @@ function compileParser(pattern: string): CompiledParser {
         dateComponents.hours = hours24;
       }
 
+      if (dateComponents.dayOfYear !== undefined) {
+        const resolved = resolveDayOfYear(
+          dateComponents.year,
+          dateComponents.dayOfYear,
+        );
+        if (resolved === null) {
+          return new Date(NaN);
+        }
+        dateComponents.month = resolved.month;
+        dateComponents.day = resolved.day;
+      }
+
       // Create the final date
       // Note: JavaScript Date constructor automatically adds 1900 to years 0-99
       // We need to use setFullYear to set the correct year
@@ -304,6 +317,10 @@ function compileParser(pattern: string): CompiledParser {
       // Set the correct year if it was 0-99
       if (dateComponents.year < 100) {
         date.setFullYear(dateComponents.year);
+      }
+
+      if (dateComponents._dayParsed && date.getDate() !== dateComponents.day) {
+        return new Date(NaN);
       }
 
       return date;

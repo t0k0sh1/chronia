@@ -11,6 +11,8 @@ describe("parse", () => {
       ["01/15/2024", "MM/dd/yyyy", new Date(2024, 0, 15, 0, 0, 0, 0)],
       ["2024-1-5", "yyyy-M-d", new Date(2024, 0, 5, 0, 0, 0, 0)],
       ["5-1-2024", "d-M-yyyy", new Date(2024, 0, 5, 0, 0, 0, 0)],
+      ["29/02/2024", "dd/MM/yyyy", new Date(2024, 1, 29, 0, 0, 0, 0)],
+      ["30/04/2024", "dd/MM/yyyy", new Date(2024, 3, 30, 0, 0, 0, 0)],
     ])("parses %s with pattern %s", (input, pattern, expected) => {
       expect(parse(input, pattern)).toEqual(expected);
     });
@@ -207,6 +209,30 @@ describe("parse", () => {
       expect(result.getMonth()).toBe(expected.getMonth());
       expect(result.getDate()).toBe(expected.getDate());
     });
+
+    it.each([
+      ["060-2023", "DDD-yyyy", new Date(2024, 0, 1), 2023, 2, 1],
+      ["061-2023", "DDD-yyyy", new Date(2024, 0, 1), 2023, 2, 2],
+      ["060-2024", "DDD-yyyy", new Date(2023, 0, 1), 2024, 1, 29],
+      ["366-2024", "DDD-yyyy", new Date(2023, 0, 1), 2024, 11, 31],
+      ["2024-060 BC", "yyyy-DDD G", new Date(2024, 0, 1), -2023, 2, 1],
+      ["2025-060 BC", "yyyy-DDD G", new Date(2024, 0, 1), -2024, 1, 29],
+    ])(
+      "resolves day of year %s with pattern %s against the final year",
+      (input, pattern, referenceDate, year, month, day) => {
+        const result = parse(input, pattern, { referenceDate });
+        expect(result.getFullYear()).toBe(year);
+        expect(result.getMonth()).toBe(month);
+        expect(result.getDate()).toBe(day);
+      },
+    );
+
+    it("rejects day 366 when the final year is not a leap year", () => {
+      const result = parse("366-2023", "DDD-yyyy", {
+        referenceDate: new Date(2024, 0, 1),
+      });
+      expect(isNaN(result.getTime())).toBe(true);
+    });
   });
 
   describe("era parsing", () => {
@@ -251,6 +277,15 @@ describe("parse", () => {
     it("returns invalid date for invalid values", () => {
       expect(isNaN(parse("2024-13-01", "yyyy-MM-dd").getTime())).toBe(true); // Invalid month
       expect(isNaN(parse("2024-01-32", "yyyy-MM-dd").getTime())).toBe(true); // Invalid day > 31
+      expect(isNaN(parse("2024-02-31", "yyyy-MM-dd").getTime())).toBe(true);
+      expect(isNaN(parse("2023-02-29", "yyyy-MM-dd").getTime())).toBe(true);
+      expect(isNaN(parse("31/04/2024", "dd/MM/yyyy").getTime())).toBe(true);
+      expect(isNaN(parse("0001-02-29", "yyyy-MM-dd").getTime())).toBe(true);
+      expect(
+        isNaN(
+          parse("31", "dd", { referenceDate: new Date(2024, 1, 10) }).getTime(),
+        ),
+      ).toBe(true);
       expect(isNaN(parse("2024-00-15", "yyyy-MM-dd").getTime())).toBe(true); // Invalid month 0
       expect(isNaN(parse("24:00:00", "HH:mm:ss").getTime())).toBe(true); // Invalid hour
       expect(isNaN(parse("23:60:00", "HH:mm:ss").getTime())).toBe(true); // Invalid minute

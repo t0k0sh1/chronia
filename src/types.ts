@@ -226,6 +226,7 @@ export type DateComponents = {
   month: number;
   day: number;
   _dayParsed: boolean; // Track whether day was explicitly parsed
+  dayOfYear?: number;
   hours: number;
   minutes: number;
   seconds: number;
