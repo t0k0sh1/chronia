@@ -1,6 +1,7 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Calculate the difference in complete minutes between two dates.
@@ -57,21 +58,8 @@ export function diffMinutes(dateLeft: DateInput, dateRight: DateInput): number {
 
   const dtLeft = toDate(dateLeft);
   const dtRight = toDate(dateRight);
-  // Create dates at the start of each minute for comparison
-  const leftMinute = new Date(
-    dtLeft.getFullYear(),
-    dtLeft.getMonth(),
-    dtLeft.getDate(),
-    dtLeft.getHours(),
-    dtLeft.getMinutes(),
-  );
-  const rightMinute = new Date(
-    dtRight.getFullYear(),
-    dtRight.getMonth(),
-    dtRight.getDate(),
-    dtRight.getHours(),
-    dtRight.getMinutes(),
-  );
+  const leftMinute = truncateToUnit(dtLeft, "minute");
+  const rightMinute = truncateToUnit(dtRight, "minute");
 
   const diffTime = leftMinute.getTime() - rightMinute.getTime();
   const millisecondsPerMinute = 1000 * 60;

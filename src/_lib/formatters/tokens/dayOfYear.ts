@@ -1,7 +1,8 @@
 import { Formatter } from "../../../types";
+import { truncateToUnit } from "../../truncateToUnit";
 
 function getDayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 1);
+  const start = truncateToUnit(date, "year");
   const diff = date.getTime() - start.getTime();
   return Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
 }

@@ -155,3 +155,23 @@ describe("diffDays", () => {
     });
   });
 });
+
+function atYear(
+  year: number,
+  month: number,
+  day: number,
+  hours = 0,
+  minutes = 0,
+  seconds = 0,
+  ms = 0,
+): Date {
+  const date = new Date(2000, month, day, hours, minutes, seconds, ms);
+  date.setFullYear(year, month, day);
+  return date;
+}
+
+describe("diffDays - years 0-99", () => {
+  it("counts days across years 0-99", () => {
+    expect(diffDays(atYear(100, 0, 1), atYear(99, 11, 31))).toBe(1);
+  });
+});

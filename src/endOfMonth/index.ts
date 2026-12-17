@@ -50,13 +50,7 @@ export function endOfMonth(date: DateInput): Date {
     return new Date(NaN);
   }
   const dt = toDate(date);
-  return new Date(
-    dt.getFullYear(),
-    dt.getMonth() + 1, // Next month
-    0, // 0th day of next month = last day of current month
-    23, // 23:59:59.999
-    59,
-    59,
-    999,
-  );
+  dt.setMonth(dt.getMonth() + 1, 0);
+  dt.setHours(23, 59, 59, 999);
+  return dt;
 }

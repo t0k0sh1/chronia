@@ -201,3 +201,25 @@ describe("startOfMonth", () => {
     });
   });
 });
+
+function atYear(
+  year: number,
+  month: number,
+  day: number,
+  hours = 0,
+  minutes = 0,
+  seconds = 0,
+  ms = 0,
+): Date {
+  const date = new Date(2000, month, day, hours, minutes, seconds, ms);
+  date.setFullYear(year, month, day);
+  return date;
+}
+
+describe("startOfMonth - years 0-99", () => {
+  it("keeps years 0-99", () => {
+    expect(startOfMonth(atYear(50, 5, 15, 10, 20, 30, 400))).toEqual(
+      atYear(50, 5, 1),
+    );
+  });
+});

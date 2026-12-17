@@ -48,13 +48,7 @@ export function endOfYear(date: DateInput): Date {
     return new Date(NaN);
   }
   const dt = toDate(date);
-  return new Date(
-    dt.getFullYear(),
-    11, // December (month 11)
-    31, // Last day of the year
-    23, // 23:59:59.999
-    59,
-    59,
-    999,
-  );
+  dt.setMonth(11, 31);
+  dt.setHours(23, 59, 59, 999);
+  return dt;
 }
