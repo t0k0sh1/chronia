@@ -78,8 +78,10 @@
  * // Returns: Date(2024, 1, 1) - February 1st (32nd day of 2024)
  *
  * // Era parsing (AD/BC)
- * const date14 = parse("100 BC", "yyyy G");
- * // Returns: Date(-99, 0, 1) - Year 100 BC
+ * const date14 = parse("100 BC", "yyyy G", {
+ *   referenceDate: new Date(2024, 0, 1),
+ * });
+ * // Returns: Date(-99, 0, 1) - Year 100 BC (month and day from referenceDate)
  *
  * // ISO 8601-like format
  * const date15 = parse("2024-01-15T14:30:00", "yyyy-MM-dd'T'HH:mm:ss");

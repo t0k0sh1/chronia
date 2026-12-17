@@ -572,11 +572,14 @@ Parse dates with BC/AD era indicators:
 ```typescript
 import { parse } from "chronia";
 
+// Month and day come from referenceDate
+const referenceDate = new Date(2024, 0, 1);
+
 // AD years
-parse("2024 AD", "yyyy G"); // Date(2024, 0, 1)
+parse("2024 AD", "yyyy G", { referenceDate }); // Date(2024, 0, 1)
 
 // BC years (negative year numbers)
-parse("100 BC", "yyyy G"); // Date(-99, 0, 1) - Year 100 BC
+parse("100 BC", "yyyy G", { referenceDate }); // Date(-99, 0, 1) - Year 100 BC
 ```
 
 ## Error Handling
