@@ -11,7 +11,9 @@ describe("truncDay", () => {
       const result = truncDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should truncate timestamp to start of day", () => {
@@ -22,7 +24,9 @@ describe("truncDay", () => {
       const result = truncDay(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle midday time", () => {
@@ -33,7 +37,9 @@ describe("truncDay", () => {
       const result = truncDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 7, 20, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 7, 20, 0, 0, 0, 0).getTime(),
+      );
     });
   });
 
@@ -57,7 +63,9 @@ describe("truncDay", () => {
       const result = truncDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 3, 10, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 3, 10, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle end of day (23:59:59.999)", () => {
@@ -68,7 +76,9 @@ describe("truncDay", () => {
       const result = truncDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 11, 31, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 11, 31, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should not modify original Date object", () => {

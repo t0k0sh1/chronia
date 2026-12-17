@@ -24,13 +24,47 @@ describe("parseDayPeriod", () => {
     },
     month: {
       narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
-      abbr: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      wide: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      abbr: [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ],
+      wide: [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ],
     },
     weekday: {
       narrow: ["S", "M", "T", "W", "T", "F", "S"],
       abbr: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-      wide: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      wide: [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
     },
     dayPeriod: {
       narrow: ["a", "p"],
@@ -123,7 +157,13 @@ describe("parseDayPeriod", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseDayPeriod("Morning", 0, "a", mockLocale, dateComponents);
+      const result = parseDayPeriod(
+        "Morning",
+        0,
+        "a",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -136,7 +176,13 @@ describe("parseDayPeriod", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseDayPeriod("Evening", 0, "a", mockLocale, dateComponents);
+      const result = parseDayPeriod(
+        "Evening",
+        0,
+        "a",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -149,7 +195,13 @@ describe("parseDayPeriod", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseDayPeriod("abcAMdef", 3, "a", undefined, dateComponents);
+      const result = parseDayPeriod(
+        "abcAMdef",
+        3,
+        "a",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -286,13 +338,47 @@ describe("parseDayPeriod", () => {
         },
         month: {
           narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
-          abbr: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-          wide: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          abbr: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+          wide: [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+          ],
         },
         weekday: {
           narrow: ["S", "M", "T", "W", "T", "F", "S"],
           abbr: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-          wide: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          wide: [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
         },
         dayPeriod: {
           narrow: ["A", "P"],
@@ -304,8 +390,20 @@ describe("parseDayPeriod", () => {
       const dateComponents2 = createDateComponents();
 
       // Act
-      const result1 = parseDayPeriod("ANTE", 0, "a", conflictLocale, dateComponents1);
-      const result2 = parseDayPeriod("POST", 0, "a", conflictLocale, dateComponents2);
+      const result1 = parseDayPeriod(
+        "ANTE",
+        0,
+        "a",
+        conflictLocale,
+        dateComponents1,
+      );
+      const result2 = parseDayPeriod(
+        "POST",
+        0,
+        "a",
+        conflictLocale,
+        dateComponents2,
+      );
 
       // Assert
       expect(result1).not.toBeNull();

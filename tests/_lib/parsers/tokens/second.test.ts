@@ -87,7 +87,13 @@ describe("parseSecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseSecond("abc45def", 3, "ss", undefined, dateComponents);
+      const result = parseSecond(
+        "abc45def",
+        3,
+        "ss",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();

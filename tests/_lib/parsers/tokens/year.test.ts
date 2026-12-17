@@ -113,7 +113,13 @@ describe("parseYear", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseYear("abc2024def", 3, "yyyy", undefined, dateComponents);
+      const result = parseYear(
+        "abc2024def",
+        3,
+        "yyyy",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();

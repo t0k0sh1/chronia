@@ -5,8 +5,14 @@ describe("getTime", () => {
   describe("normal cases", () => {
     it.each([
       ["2024-01-01T00:00:00.000Z", 1704067200000], // Start of year
-      ["2024-06-15T12:30:45.123Z", new Date("2024-06-15T12:30:45.123Z").getTime()], // With milliseconds
-      ["2024-12-31T23:59:59.999Z", new Date("2024-12-31T23:59:59.999Z").getTime()], // End of year
+      [
+        "2024-06-15T12:30:45.123Z",
+        new Date("2024-06-15T12:30:45.123Z").getTime(),
+      ], // With milliseconds
+      [
+        "2024-12-31T23:59:59.999Z",
+        new Date("2024-12-31T23:59:59.999Z").getTime(),
+      ], // End of year
     ])("should return timestamp %s -> %i", (dateStr, expected) => {
       const date = new Date(dateStr);
       expect(getTime(date)).toBe(expected);
@@ -73,15 +79,18 @@ describe("getTime", () => {
       new Date(0),
       new Date(8.64e15),
       new Date(-8.64e15),
-    ])("should match native Date.prototype.getTime() for Date input", (date) => {
-      const nativeResult = date.getTime();
-      const implResult = getTime(date);
+    ])(
+      "should match native Date.prototype.getTime() for Date input",
+      (date) => {
+        const nativeResult = date.getTime();
+        const implResult = getTime(date);
 
-      if (isNaN(nativeResult)) {
-        expect(implResult).toBeNaN();
-      } else {
-        expect(implResult).toBe(nativeResult);
-      }
-    });
+        if (isNaN(nativeResult)) {
+          expect(implResult).toBeNaN();
+        } else {
+          expect(implResult).toBe(nativeResult);
+        }
+      },
+    );
   });
 });

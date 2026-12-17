@@ -11,7 +11,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 30, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 30, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle mid-month date", () => {
@@ -22,7 +24,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 8, 30, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 8, 30, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle first day of month", () => {
@@ -33,7 +37,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 30, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 30, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle timestamp input", () => {
@@ -44,7 +50,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 30, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 30, 23, 59, 59, 999).getTime(),
+      );
     });
   });
 
@@ -68,7 +76,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 30, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 30, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle January (31 days)", () => {
@@ -79,7 +89,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 0, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 0, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle April (30 days)", () => {
@@ -90,7 +102,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 3, 30, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 3, 30, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle leap year February (29 days)", () => {
@@ -101,7 +115,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 1, 29, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 1, 29, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle non-leap year February (28 days)", () => {
@@ -112,7 +128,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 1, 28, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 1, 28, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle century leap year (Feb 29, 2000)", () => {
@@ -123,7 +141,9 @@ describe("endOfMonth", () => {
       const result = endOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2000, 1, 29, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2000, 1, 29, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle non-leap century years correctly", () => {
@@ -136,8 +156,12 @@ describe("endOfMonth", () => {
       const result2100 = endOfMonth(date2100);
 
       // Assert - February should have 28 days, not 29
-      expect(result1900.getTime()).toBe(new Date(1900, 1, 28, 23, 59, 59, 999).getTime());
-      expect(result2100.getTime()).toBe(new Date(2100, 1, 28, 23, 59, 59, 999).getTime());
+      expect(result1900.getTime()).toBe(
+        new Date(1900, 1, 28, 23, 59, 59, 999).getTime(),
+      );
+      expect(result2100.getTime()).toBe(
+        new Date(2100, 1, 28, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should not modify original Date object", () => {

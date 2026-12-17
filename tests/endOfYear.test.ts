@@ -11,7 +11,9 @@ describe("endOfYear", () => {
       const result = endOfYear(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle mid-year date", () => {
@@ -22,7 +24,9 @@ describe("endOfYear", () => {
       const result = endOfYear(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle first day of year", () => {
@@ -33,7 +37,9 @@ describe("endOfYear", () => {
       const result = endOfYear(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle timestamp input", () => {
@@ -44,7 +50,9 @@ describe("endOfYear", () => {
       const result = endOfYear(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
   });
 
@@ -68,7 +76,9 @@ describe("endOfYear", () => {
       const result = endOfYear(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle leap year February 29th", () => {
@@ -79,7 +89,9 @@ describe("endOfYear", () => {
       const result = endOfYear(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle non-leap year", () => {
@@ -90,7 +102,9 @@ describe("endOfYear", () => {
       const result = endOfYear(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle century boundaries", () => {
@@ -103,8 +117,12 @@ describe("endOfYear", () => {
       const result2000 = endOfYear(centuryBoundary2000);
 
       // Assert
-      expect(result1999.getTime()).toBe(new Date(1999, 11, 31, 23, 59, 59, 999).getTime());
-      expect(result2000.getTime()).toBe(new Date(2000, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result1999.getTime()).toBe(
+        new Date(1999, 11, 31, 23, 59, 59, 999).getTime(),
+      );
+      expect(result2000.getTime()).toBe(
+        new Date(2000, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle negative years (BCE dates)", () => {

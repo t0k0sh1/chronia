@@ -36,7 +36,13 @@ describe("parseDayOfYear", () => {
       (input, position, token, expectedDayOfYear, expectedPosition) => {
         const dateComponents = createDateComponents();
 
-        const result = parseDayOfYear(input, position, token, undefined, dateComponents);
+        const result = parseDayOfYear(
+          input,
+          position,
+          token,
+          undefined,
+          dateComponents,
+        );
 
         expect(result).toEqual({ position: expectedPosition });
         expect(dateComponents.dayOfYear).toBe(expectedDayOfYear);
@@ -60,7 +66,9 @@ describe("parseDayOfYear", () => {
     ])("returns null for %s with token %s", (input, token) => {
       const dateComponents = createDateComponents();
 
-      expect(parseDayOfYear(input, 0, token, undefined, dateComponents)).toBeNull();
+      expect(
+        parseDayOfYear(input, 0, token, undefined, dateComponents),
+      ).toBeNull();
       expect(dateComponents.dayOfYear).toBeUndefined();
     });
   });
@@ -84,11 +92,17 @@ describe("resolveDayOfYear", () => {
     [2024, 365, 11, 30],
     [2024, 366, 11, 31],
     [2023, 365, 11, 31],
-  ])("resolves day %i of %i to month %i day %i", (year, dayOfYear, month, day) => {
-    expect(resolveDayOfYear(year, dayOfYear)).toEqual({ month, day });
-  });
+  ])(
+    "resolves day %i of %i to month %i day %i",
+    (year, dayOfYear, month, day) => {
+      expect(resolveDayOfYear(year, dayOfYear)).toEqual({ month, day });
+    },
+  );
 
-  it.each([2023, 1900])("returns null for day 366 of non-leap year %i", (year) => {
-    expect(resolveDayOfYear(year, 366)).toBeNull();
-  });
+  it.each([2023, 1900])(
+    "returns null for day 366 of non-leap year %i",
+    (year) => {
+      expect(resolveDayOfYear(year, 366)).toBeNull();
+    },
+  );
 });

@@ -34,9 +34,21 @@ describe("diffHours", () => {
 
   it("handles 24-hour differences correctly", () => {
     const testCases = [
-      { date1: new Date(2024, 5, 15, 0, 30), date2: new Date(2024, 5, 15, 23, 30), expected: -23 },
-      { date1: new Date(2024, 5, 16, 0, 0), date2: new Date(2024, 5, 15, 0, 0), expected: 24 },
-      { date1: new Date(2024, 5, 15, 12, 0), date2: new Date(2024, 5, 15, 6, 0), expected: 6 },
+      {
+        date1: new Date(2024, 5, 15, 0, 30),
+        date2: new Date(2024, 5, 15, 23, 30),
+        expected: -23,
+      },
+      {
+        date1: new Date(2024, 5, 16, 0, 0),
+        date2: new Date(2024, 5, 15, 0, 0),
+        expected: 24,
+      },
+      {
+        date1: new Date(2024, 5, 15, 12, 0),
+        date2: new Date(2024, 5, 15, 6, 0),
+        expected: 6,
+      },
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {

@@ -24,13 +24,47 @@ describe("parseWeekday", () => {
     },
     month: {
       narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
-      abbr: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      wide: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      abbr: [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ],
+      wide: [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ],
     },
     weekday: {
       narrow: ["S", "M", "T", "W", "T", "F", "S"],
       abbr: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-      wide: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      wide: [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
     },
     dayPeriod: {
       narrow: ["a", "p"],
@@ -129,7 +163,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Sunday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Sunday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -141,7 +181,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Monday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Monday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -153,7 +199,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Tuesday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Tuesday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -165,7 +217,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Wednesday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Wednesday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -177,7 +235,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Thursday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Thursday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -189,7 +253,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Friday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Friday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -201,7 +271,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Saturday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Saturday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -309,7 +385,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Sunday", 0, "EEEE", mockLocale, dateComponents);
+      const result = parseWeekday(
+        "Sunday",
+        0,
+        "EEEE",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -321,7 +403,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Monday", 0, "EEEE", mockLocale, dateComponents);
+      const result = parseWeekday(
+        "Monday",
+        0,
+        "EEEE",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -357,7 +445,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("abcMondef", 3, "EEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "abcMondef",
+        3,
+        "EEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -372,8 +466,20 @@ describe("parseWeekday", () => {
       const dateComponents2 = createDateComponents();
 
       // Act
-      const result1 = parseWeekday("T", 0, "EEEEE", mockLocale, dateComponents1);
-      const result2 = parseWeekday("T", 0, "EEEEE", mockLocale, dateComponents2);
+      const result1 = parseWeekday(
+        "T",
+        0,
+        "EEEEE",
+        mockLocale,
+        dateComponents1,
+      );
+      const result2 = parseWeekday(
+        "T",
+        0,
+        "EEEEE",
+        mockLocale,
+        dateComponents2,
+      );
 
       // Assert
       expect(result1).not.toBeNull();
@@ -387,7 +493,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act - "Sunday" should match completely rather than just "S"
-      const result = parseWeekday("Sunday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Sunday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -402,7 +514,13 @@ describe("parseWeekday", () => {
 
       // Act - All should parse Monday but use appropriate format
       const result1 = parseWeekday("Mon", 0, "E", undefined, dateComponents1);
-      const result2 = parseWeekday("Monday", 0, "EEEE", undefined, dateComponents2);
+      const result2 = parseWeekday(
+        "Monday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents2,
+      );
       const result3 = parseWeekday("M", 0, "EEEEE", undefined, dateComponents3);
 
       // Assert
@@ -435,7 +553,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Friday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Friday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -462,14 +586,61 @@ describe("parseWeekday", () => {
           wide: ["紀元前", "西暦"],
         },
         month: {
-          narrow: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-          abbr: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
-          wide: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+          narrow: [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+          ],
+          abbr: [
+            "1月",
+            "2月",
+            "3月",
+            "4月",
+            "5月",
+            "6月",
+            "7月",
+            "8月",
+            "9月",
+            "10月",
+            "11月",
+            "12月",
+          ],
+          wide: [
+            "1月",
+            "2月",
+            "3月",
+            "4月",
+            "5月",
+            "6月",
+            "7月",
+            "8月",
+            "9月",
+            "10月",
+            "11月",
+            "12月",
+          ],
         },
         weekday: {
           narrow: ["日", "月", "火", "水", "木", "金", "土"],
           abbr: ["日", "月", "火", "水", "木", "金", "土"],
-          wide: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"],
+          wide: [
+            "日曜日",
+            "月曜日",
+            "火曜日",
+            "水曜日",
+            "木曜日",
+            "金曜日",
+            "土曜日",
+          ],
         },
         dayPeriod: {
           narrow: ["午前", "午後"],
@@ -527,7 +698,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("InvalidDay", 0, "EEEE", mockLocale, dateComponents);
+      const result = parseWeekday(
+        "InvalidDay",
+        0,
+        "EEEE",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).toBeNull();
@@ -538,7 +715,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseWeekday("Mon", 0, "EEEEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "Mon",
+        0,
+        "EEEEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).toBeNull();
@@ -549,7 +732,13 @@ describe("parseWeekday", () => {
       const dateComponents = createDateComponents();
 
       // Act - Should not match different case without localization handling it
-      const result = parseWeekday("monday", 0, "EEEE", undefined, dateComponents);
+      const result = parseWeekday(
+        "monday",
+        0,
+        "EEEE",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).toBeNull();

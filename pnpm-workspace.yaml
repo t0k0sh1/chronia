@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: true
+  simple-git-hooks: true
 minimumReleaseAge: 1440
 overrides:
   # esbuild is only an optional peer of vite, but pnpm auto-installs it; without

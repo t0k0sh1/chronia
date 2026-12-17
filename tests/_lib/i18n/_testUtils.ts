@@ -79,9 +79,48 @@ export type LocaleExpectedValues = {
     wide: readonly [string, string];
   };
   month: {
-    narrow: readonly [string, string, string, string, string, string, string, string, string, string, string, string];
-    abbr: readonly [string, string, string, string, string, string, string, string, string, string, string, string];
-    wide: readonly [string, string, string, string, string, string, string, string, string, string, string, string];
+    narrow: readonly [
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+    ];
+    abbr: readonly [
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+    ];
+    wide: readonly [
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+    ];
   };
   weekday: {
     narrow: readonly [string, string, string, string, string, string, string];
@@ -130,7 +169,7 @@ const COMPONENTS: LocaleComponent[] = ["era", "month", "weekday", "dayPeriod"];
  */
 export function describeLocaleStructure(
   locale: Locale,
-  localeName: string
+  localeName: string,
 ): void {
   describe(`${localeName} Locale Structure`, () => {
     describe("structure completeness", () => {
@@ -146,7 +185,7 @@ export function describeLocaleStructure(
           for (const width of WIDTHS) {
             expect(locale[component]).toHaveProperty(width);
           }
-        }
+        },
       );
     });
 
@@ -158,7 +197,7 @@ export function describeLocaleStructure(
           for (const width of WIDTHS) {
             expect(locale[component][width]).toHaveLength(expectedLength);
           }
-        }
+        },
       );
     });
   });
@@ -181,7 +220,7 @@ export function describeLocaleStructure(
 export function describeLocaleValues(
   locale: Locale,
   localeName: string,
-  expected: LocaleExpectedValues
+  expected: LocaleExpectedValues,
 ): void {
   describe(`${localeName} Locale Values`, () => {
     describe("era values", () => {
@@ -212,18 +251,15 @@ export function describeLocaleValues(
     const { equivalences } = expected;
     if (equivalences) {
       describe("language-specific characteristics", () => {
-        it.each(equivalences)(
-          "$description",
-          ({ component, widths }) => {
-            // The TypeScript type for `widths` ensures at least two elements,
-            // so this destructuring is always safe.
-            const [first, ...rest] = widths;
-            const firstValue = locale[component][first];
-            for (const width of rest) {
-              expect(locale[component][width]).toEqual(firstValue);
-            }
+        it.each(equivalences)("$description", ({ component, widths }) => {
+          // The TypeScript type for `widths` ensures at least two elements,
+          // so this destructuring is always safe.
+          const [first, ...rest] = widths;
+          const firstValue = locale[component][first];
+          for (const width of rest) {
+            expect(locale[component][width]).toEqual(firstValue);
           }
-        );
+        });
       });
     }
   });

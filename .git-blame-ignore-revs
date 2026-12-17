@@ -2,3 +2,5 @@
 # (git config blame.ignoreRevsFile .git-blame-ignore-revs; GitHub reads this file automatically)
 # style: format src with Prettier
 71ff037f90ddb5792d82afa5b2d4b44fce488e65
+# style: format tests with Prettier
+ce5430efa0379bdfd8514e3094fa4fd22aefa7d3

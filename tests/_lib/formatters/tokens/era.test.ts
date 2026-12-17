@@ -132,5 +132,4 @@ describe("formatEra", () => {
       expect(result).toBe("AD");
     });
   });
-
 });

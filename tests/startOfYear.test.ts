@@ -114,8 +114,12 @@ describe("startOfYear", () => {
       const result2000 = startOfYear(centuryBoundary2000);
 
       // Assert
-      expect(result1999.getTime()).toBe(new Date(1999, 0, 1, 0, 0, 0, 0).getTime());
-      expect(result2000.getTime()).toBe(new Date(2000, 0, 1, 0, 0, 0, 0).getTime());
+      expect(result1999.getTime()).toBe(
+        new Date(1999, 0, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(result2000.getTime()).toBe(
+        new Date(2000, 0, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle negative years (BCE dates)", () => {

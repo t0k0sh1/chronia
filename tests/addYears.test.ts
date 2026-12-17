@@ -380,7 +380,7 @@ describe("addYears", () => {
       const invalidInputs = [true, false];
 
       // Act & Assert
-      invalidInputs.forEach(input => {
+      invalidInputs.forEach((input) => {
         const result = addYears(input as any, 1);
         expect(result instanceof Date).toBe(true);
         expect(result.getTime()).toBeNaN();
@@ -392,7 +392,7 @@ describe("addYears", () => {
       const invalidInputs = [{}, [], () => {}, Symbol("test")];
 
       // Act & Assert
-      invalidInputs.forEach(input => {
+      invalidInputs.forEach((input) => {
         const result = addYears(input as any, 1);
         expect(result instanceof Date).toBe(true);
         expect(result.getTime()).toBeNaN();
@@ -443,7 +443,7 @@ describe("addYears", () => {
       const invalidAmounts = [true, false, {}, [], () => {}, Symbol("test")];
 
       // Act & Assert
-      invalidAmounts.forEach(input => {
+      invalidAmounts.forEach((input) => {
         const result = addYears(validDate, input as any);
         expect(result instanceof Date).toBe(true);
         expect(result.getTime()).toBeNaN();

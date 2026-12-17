@@ -90,7 +90,9 @@ describe("startOfMonth", () => {
       const result = startOfMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 1, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle leap year February (Feb 29)", () => {
@@ -129,10 +131,18 @@ describe("startOfMonth", () => {
       const resultApr = startOfMonth(apr30);
 
       // Assert - All should return first day of respective month
-      expect(resultJan.getTime()).toBe(new Date(2024, 0, 1, 0, 0, 0, 0).getTime());
-      expect(resultFeb28.getTime()).toBe(new Date(2023, 1, 1, 0, 0, 0, 0).getTime());
-      expect(resultFeb29.getTime()).toBe(new Date(2024, 1, 1, 0, 0, 0, 0).getTime());
-      expect(resultApr.getTime()).toBe(new Date(2024, 3, 1, 0, 0, 0, 0).getTime());
+      expect(resultJan.getTime()).toBe(
+        new Date(2024, 0, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(resultFeb28.getTime()).toBe(
+        new Date(2023, 1, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(resultFeb29.getTime()).toBe(
+        new Date(2024, 1, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(resultApr.getTime()).toBe(
+        new Date(2024, 3, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should not modify original Date object", () => {

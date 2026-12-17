@@ -57,7 +57,9 @@ describe("truncMonth", () => {
       const result = truncMonth(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 1, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle February in leap years", () => {

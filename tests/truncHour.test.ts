@@ -11,7 +11,9 @@ describe("truncHour", () => {
       const result = truncHour(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 14, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 14, 0, 0, 0).getTime(),
+      );
     });
 
     it("should truncate timestamp to start of hour", () => {
@@ -22,7 +24,9 @@ describe("truncHour", () => {
       const result = truncHour(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 14, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 14, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle midnight hour (hour 0)", () => {
@@ -57,7 +61,9 @@ describe("truncHour", () => {
       const result = truncHour(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 12, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 12, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle end of hour (59:59.999)", () => {
@@ -68,7 +74,9 @@ describe("truncHour", () => {
       const result = truncHour(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 11, 25, 23, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 11, 25, 23, 0, 0, 0).getTime(),
+      );
     });
 
     it("should work across all 24 hours", () => {

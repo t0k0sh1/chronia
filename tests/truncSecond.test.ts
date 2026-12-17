@@ -11,7 +11,9 @@ describe("truncSecond", () => {
       const result = truncSecond(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 14, 30, 45, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 14, 30, 45, 0).getTime(),
+      );
     });
 
     it("should truncate timestamp to start of second", () => {
@@ -22,7 +24,9 @@ describe("truncSecond", () => {
       const result = truncSecond(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 14, 30, 45, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 14, 30, 45, 0).getTime(),
+      );
     });
 
     it("should handle mid-range second", () => {
@@ -33,7 +37,9 @@ describe("truncSecond", () => {
       const result = truncSecond(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 9, 31, 22, 45, 30, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 9, 31, 22, 45, 30, 0).getTime(),
+      );
     });
   });
 
@@ -46,7 +52,9 @@ describe("truncSecond", () => {
       const result = truncSecond(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 0, 5, 8, 15, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 0, 5, 8, 15, 0, 0).getTime(),
+      );
     });
 
     it("should handle second 59 with maximum milliseconds", () => {
@@ -57,7 +65,9 @@ describe("truncSecond", () => {
       const result = truncSecond(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 6, 4, 16, 20, 59, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 6, 4, 16, 20, 59, 0).getTime(),
+      );
     });
 
     it("should handle start of second - no change", () => {

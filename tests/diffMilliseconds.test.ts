@@ -73,9 +73,21 @@ describe("diffMilliseconds", () => {
 
   it("handles very precise differences", () => {
     const testCases = [
-      { date1: new Date(2024, 5, 15, 14, 30, 45, 1), date2: new Date(2024, 5, 15, 14, 30, 45, 0), expected: 1 },
-      { date1: new Date(2024, 5, 15, 14, 30, 45, 999), date2: new Date(2024, 5, 15, 14, 30, 45, 998), expected: 1 },
-      { date1: new Date(2024, 5, 15, 14, 30, 45, 500), date2: new Date(2024, 5, 15, 14, 30, 45, 0), expected: 500 },
+      {
+        date1: new Date(2024, 5, 15, 14, 30, 45, 1),
+        date2: new Date(2024, 5, 15, 14, 30, 45, 0),
+        expected: 1,
+      },
+      {
+        date1: new Date(2024, 5, 15, 14, 30, 45, 999),
+        date2: new Date(2024, 5, 15, 14, 30, 45, 998),
+        expected: 1,
+      },
+      {
+        date1: new Date(2024, 5, 15, 14, 30, 45, 500),
+        date2: new Date(2024, 5, 15, 14, 30, 45, 0),
+        expected: 500,
+      },
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {
@@ -97,7 +109,9 @@ describe("diffMilliseconds", () => {
     const date1 = new Date(2024, 5, 15, 14, 30, 45, 123);
     const date2 = new Date(2024, 3, 10, 8, 15, 20, 456);
 
-    expect(diffMilliseconds(date1, date2)).toBe(date1.getTime() - date2.getTime());
+    expect(diffMilliseconds(date1, date2)).toBe(
+      date1.getTime() - date2.getTime(),
+    );
   });
 
   describe("invalid inputs", () => {

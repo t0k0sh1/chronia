@@ -95,9 +95,9 @@ describe("isPast", () => {
       const resultExact = isPast(exactlyNow);
 
       // Assert
-      expect(resultBefore).toBe(true);  // 1ms before is past
-      expect(resultAfter).toBe(false);  // 1ms after is not past
-      expect(resultExact).toBe(false);  // exactly now is not past
+      expect(resultBefore).toBe(true); // 1ms before is past
+      expect(resultAfter).toBe(false); // 1ms after is not past
+      expect(resultExact).toBe(false); // exactly now is not past
     });
   });
 
