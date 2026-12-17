@@ -22,12 +22,12 @@ describe("LocaleWidth type", () => {
   describe("invalid values", () => {
     it("should reject 'abbreviated' (old name)", () => {
       // @ts-expect-error - 'abbreviated' is not a valid LocaleWidth
-      const width: LocaleWidth = "abbreviated";
+      const _width: LocaleWidth = "abbreviated";
     });
 
     it("should reject arbitrary strings", () => {
       // @ts-expect-error - arbitrary string is not valid
-      const width: LocaleWidth = "invalid";
+      const _width: LocaleWidth = "invalid";
     });
   });
 });
@@ -370,7 +370,7 @@ describe("Locale type", () => {
   describe("type safety", () => {
     it("should reject missing properties", () => {
       // @ts-expect-error - Missing required properties
-      const incompleteLocale: Locale = {
+      const _incompleteLocale: Locale = {
         era: {
           narrow: ["B", "A"],
           abbr: ["BC", "AD"],
@@ -380,7 +380,7 @@ describe("Locale type", () => {
     });
 
     it("should reject incorrect width property names", () => {
-      const invalidLocale: Locale = {
+      const _invalidLocale: Locale = {
         era: {
           narrow: ["B", "A"],
           // @ts-expect-error - 'abbreviated' should be 'abbr'
@@ -501,7 +501,7 @@ describe("Locale type", () => {
       expectTypeOf(locale).toEqualTypeOf<Locale>();
 
       // Should reject era arrays with wrong element count
-      const wrongEraCount: Locale = {
+      const _wrongEraCount: Locale = {
         era: {
           // @ts-expect-error - Era narrow should have exactly 2 elements
           narrow: ["B"], // Wrong: only 1 element
@@ -622,7 +622,7 @@ describe("Locale type", () => {
       expectTypeOf(locale).toEqualTypeOf<Locale>();
 
       // Should reject dayPeriod arrays with wrong element count
-      const wrongDayPeriodCount: Locale = {
+      const _wrongDayPeriodCount: Locale = {
         era: {
           narrow: ["B", "A"],
           abbr: ["BC", "AD"],

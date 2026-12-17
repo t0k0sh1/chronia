@@ -178,7 +178,7 @@ describe("compare", () => {
     it("should work with large date arrays", () => {
       const dates = Array.from(
         { length: 100 },
-        (_, i) => new Date(2024, 0, Math.floor(Math.random() * 31) + 1),
+        () => new Date(2024, 0, Math.floor(Math.random() * 31) + 1),
       );
       const originalDates = [...dates];
 
