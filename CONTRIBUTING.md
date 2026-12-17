@@ -95,16 +95,10 @@ pnpm test:coverage  # Maintain test coverage
 pnpm build          # TypeScript compilation must succeed
 ```
 
-If you modified Markdown files (documentation):
-
-```bash
-pnpm lint:docs      # Markdown linting (required for docs changes)
-```
-
 ### Coding Guidelines
 
 - **TypeScript Strict Mode**: All code must pass TypeScript's strict type checking.
-- **Lint and Format Compliance**: `pnpm lint` runs oxlint and checks formatting with Prettier (scope: `.oxlintrc.json` `ignorePatterns` and `.prettierignore`). Zero errors are required. `pnpm lint:fix` applies automatic fixes. `pnpm install` installs a pre-commit hook that runs the same checks on staged files, and CI blocks merging a PR that fails them.
+- **Lint and Format Compliance**: `pnpm lint` runs oxlint and checks formatting with Prettier (scope: `.oxlintrc.json` `ignorePatterns` and `.prettierignore`). Zero errors are required. `pnpm lint:fix` applies automatic fixes. `pnpm install` installs a pre-commit hook that runs the same checks on staged files, and CI blocks merging a PR that fails them. If the hook configuration in `package.json` changes, run `pnpm exec simple-git-hooks` to reinstall the hook.
 - **Test Coverage**: Add tests for all new functionality. Maintain or improve existing test coverage.
 - **Documentation**: When adding new functions, create documentation in `docs/functions/`.
 
@@ -202,7 +196,7 @@ If you add new functions or modify existing behavior, please update the document
 
 - Follow the structure defined in `docs/guidelines/documentation-function.md`.
 - Include runnable code examples.
-- Ensure all Markdown files pass linting: `pnpm lint:docs`.
+- Ensure `pnpm lint` passes; it checks the formatting of `docs/` and `README.md`.
 
 ## Pull Request Process
 
@@ -216,7 +210,6 @@ Ensure you have completed the following checklist:
 - [ ] `pnpm build` succeeds without errors
 - [ ] Tests added for new functionality
 - [ ] Documentation updated (if applicable)
-- [ ] `pnpm lint:docs` passes (if docs were modified)
 - [ ] Commit messages follow Conventional Commits format
 
 ### PR Description Template
