@@ -11,7 +11,9 @@ describe("truncMinute", () => {
       const result = truncMinute(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 14, 30, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 14, 30, 0, 0).getTime(),
+      );
     });
 
     it("should truncate timestamp to start of minute", () => {
@@ -22,7 +24,9 @@ describe("truncMinute", () => {
       const result = truncMinute(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 14, 30, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 14, 30, 0, 0).getTime(),
+      );
     });
 
     it("should handle minute 0", () => {
@@ -33,7 +37,9 @@ describe("truncMinute", () => {
       const result = truncMinute(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 2, 10, 9, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 2, 10, 9, 0, 0, 0).getTime(),
+      );
     });
   });
 
@@ -57,7 +63,9 @@ describe("truncMinute", () => {
       const result = truncMinute(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 7, 25, 18, 45, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 7, 25, 18, 45, 0, 0).getTime(),
+      );
     });
 
     it("should handle end of minute (59.999)", () => {
@@ -68,7 +76,9 @@ describe("truncMinute", () => {
       const result = truncMinute(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2023, 10, 15, 12, 59, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2023, 10, 15, 12, 59, 0, 0).getTime(),
+      );
     });
 
     it("should work across all 60 minutes", () => {

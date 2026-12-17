@@ -257,9 +257,15 @@ describe("isSameMonth", () => {
   describe("Different months with same day", () => {
     it("should return false for different months with same day", () => {
       // Arrange & Act & Assert
-      expect(isSameMonth(new Date(2024, 0, 15), new Date(2024, 1, 15))).toBe(false); // January vs February
-      expect(isSameMonth(new Date(2024, 1, 15), new Date(2024, 2, 15))).toBe(false); // February vs March
-      expect(isSameMonth(new Date(2024, 11, 15), new Date(2024, 0, 15))).toBe(false); // December vs January
+      expect(isSameMonth(new Date(2024, 0, 15), new Date(2024, 1, 15))).toBe(
+        false,
+      ); // January vs February
+      expect(isSameMonth(new Date(2024, 1, 15), new Date(2024, 2, 15))).toBe(
+        false,
+      ); // February vs March
+      expect(isSameMonth(new Date(2024, 11, 15), new Date(2024, 0, 15))).toBe(
+        false,
+      ); // December vs January
     });
   });
 });

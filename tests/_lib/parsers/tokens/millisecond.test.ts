@@ -48,7 +48,13 @@ describe("parseMillisecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMillisecond("500", 0, "SSS", undefined, dateComponents);
+      const result = parseMillisecond(
+        "500",
+        0,
+        "SSS",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -87,7 +93,13 @@ describe("parseMillisecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMillisecond("123", 0, "SSS", undefined, dateComponents);
+      const result = parseMillisecond(
+        "123",
+        0,
+        "SSS",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -100,7 +112,13 @@ describe("parseMillisecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMillisecond("abc123def", 3, "SSS", undefined, dateComponents);
+      const result = parseMillisecond(
+        "abc123def",
+        3,
+        "SSS",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -190,7 +208,13 @@ describe("parseMillisecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMillisecond("123", 0, "SSS", undefined, dateComponents);
+      const result = parseMillisecond(
+        "123",
+        0,
+        "SSS",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -260,7 +284,13 @@ describe("parseMillisecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMillisecond("12", 0, "SSS", undefined, dateComponents);
+      const result = parseMillisecond(
+        "12",
+        0,
+        "SSS",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).toBeNull();
@@ -271,7 +301,13 @@ describe("parseMillisecond", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMillisecond("a12", 0, "SSS", undefined, dateComponents);
+      const result = parseMillisecond(
+        "a12",
+        0,
+        "SSS",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).toBeNull();

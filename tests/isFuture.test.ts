@@ -98,8 +98,8 @@ describe("isFuture", () => {
 
       // Assert
       expect(resultBefore).toBe(false); // 1ms before is past
-      expect(resultAfter).toBe(true);   // 1ms after is future
-      expect(resultExact).toBe(false);  // exactly now is not future
+      expect(resultAfter).toBe(true); // 1ms after is future
+      expect(resultExact).toBe(false); // exactly now is not future
     });
   });
 

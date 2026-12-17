@@ -577,7 +577,9 @@ describe("isEqual", () => {
       // Act
       const result1 = isEqual(date1, date2);
       const result2 = isEqual(date1, date2, { unit: "year" });
-      const result3 = isEqual(new Date(2024, 11, 31), new Date(2024, 0, 1), { unit: "year" });
+      const result3 = isEqual(new Date(2024, 11, 31), new Date(2024, 0, 1), {
+        unit: "year",
+      });
 
       // Assert
       expect(result1).toBe(false);

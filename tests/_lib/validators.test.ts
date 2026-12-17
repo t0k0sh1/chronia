@@ -92,7 +92,6 @@ describe("validators", () => {
     });
   });
 
-
   describe("isValidDate", () => {
     describe("valid Date instances", () => {
       it("should return true for new Date()", () => {

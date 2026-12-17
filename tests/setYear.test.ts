@@ -336,7 +336,7 @@ describe("setYear", () => {
       const nonLeapYears = [2021, 2022, 2023, 2025];
 
       // Act & Assert: Leap years preserve Feb 29
-      leapYears.forEach(year => {
+      leapYears.forEach((year) => {
         const result = setYear(feb29, year);
         expect(result.getMonth()).toBe(1); // February
         expect(result.getDate()).toBe(29); // Feb 29 preserved
@@ -344,7 +344,7 @@ describe("setYear", () => {
       });
 
       // Act & Assert: Non-leap years adjust to Feb 28
-      nonLeapYears.forEach(year => {
+      nonLeapYears.forEach((year) => {
         const result = setYear(feb29, year);
         expect(result.getMonth()).toBe(1); // February
         expect(result.getDate()).toBe(28); // Adjusted to Feb 28

@@ -127,7 +127,9 @@ describe("now", () => {
       // Assert
       const timeDiff = tomorrow.getTime() - currentTime.getTime();
       // Allow for DST transitions - a day can be 23, 24, or 25 hours
-      expect(Math.abs(timeDiff - ONE_DAY_MS)).toBeLessThanOrEqual(DST_TOLERANCE_MS);
+      expect(Math.abs(timeDiff - ONE_DAY_MS)).toBeLessThanOrEqual(
+        DST_TOLERANCE_MS,
+      );
       expect(tomorrow.getTime()).toBeGreaterThan(currentTime.getTime());
     });
 

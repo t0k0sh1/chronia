@@ -34,9 +34,21 @@ describe("diffSeconds", () => {
 
   it("handles 60-second differences correctly", () => {
     const testCases = [
-      { date1: new Date(2024, 5, 15, 14, 31, 0), date2: new Date(2024, 5, 15, 14, 30, 0), expected: 60 },
-      { date1: new Date(2024, 5, 15, 14, 30, 30), date2: new Date(2024, 5, 15, 14, 30, 0), expected: 30 },
-      { date1: new Date(2024, 5, 15, 14, 31, 15), date2: new Date(2024, 5, 15, 14, 30, 45), expected: 30 },
+      {
+        date1: new Date(2024, 5, 15, 14, 31, 0),
+        date2: new Date(2024, 5, 15, 14, 30, 0),
+        expected: 60,
+      },
+      {
+        date1: new Date(2024, 5, 15, 14, 30, 30),
+        date2: new Date(2024, 5, 15, 14, 30, 0),
+        expected: 30,
+      },
+      {
+        date1: new Date(2024, 5, 15, 14, 31, 15),
+        date2: new Date(2024, 5, 15, 14, 30, 45),
+        expected: 30,
+      },
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {

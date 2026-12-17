@@ -98,9 +98,7 @@ describe("isBeforeOrEqual", () => {
       const dateToCompare = new Date(2025, 0, 1);
 
       // Act & Assert
-      expect(isBeforeOrEqual(date, dateToCompare, { unit: "year" })).toBe(
-        true,
-      );
+      expect(isBeforeOrEqual(date, dateToCompare, { unit: "year" })).toBe(true);
     });
 
     it("should return true when years are equal (different months/days)", () => {
@@ -165,12 +163,12 @@ describe("isBeforeOrEqual", () => {
       const startOfMonth = new Date(2024, 0, 1);
 
       // Act & Assert
-      expect(
-        isBeforeOrEqual(endOfMonth, startOfMonth, { unit: "month" }),
-      ).toBe(true);
-      expect(
-        isBeforeOrEqual(startOfMonth, endOfMonth, { unit: "month" }),
-      ).toBe(true);
+      expect(isBeforeOrEqual(endOfMonth, startOfMonth, { unit: "month" })).toBe(
+        true,
+      );
+      expect(isBeforeOrEqual(startOfMonth, endOfMonth, { unit: "month" })).toBe(
+        true,
+      );
     });
 
     it("should return false when date month > dateToCompare month", () => {
@@ -240,9 +238,7 @@ describe("isBeforeOrEqual", () => {
       const dateToCompare = new Date(2024, 0, 1, 23, 59, 59);
 
       // Act & Assert
-      expect(isBeforeOrEqual(date, dateToCompare, { unit: "day" })).toBe(
-        false,
-      );
+      expect(isBeforeOrEqual(date, dateToCompare, { unit: "day" })).toBe(false);
     });
 
     it("should ignore time when comparing by day", () => {
@@ -251,9 +247,7 @@ describe("isBeforeOrEqual", () => {
       const startOfDay = new Date(2024, 0, 1, 0, 0, 0);
 
       // Act & Assert
-      expect(isBeforeOrEqual(endOfDay, startOfDay, { unit: "day" })).toBe(
-        true,
-      );
+      expect(isBeforeOrEqual(endOfDay, startOfDay, { unit: "day" })).toBe(true);
     });
 
     it("should handle day boundaries", () => {
@@ -273,9 +267,7 @@ describe("isBeforeOrEqual", () => {
       const dateToCompare = new Date(2024, 0, 1, 13, 0, 0);
 
       // Act & Assert
-      expect(isBeforeOrEqual(date, dateToCompare, { unit: "hour" })).toBe(
-        true,
-      );
+      expect(isBeforeOrEqual(date, dateToCompare, { unit: "hour" })).toBe(true);
     });
 
     it("should return true when date/hour are equal (different minutes)", () => {

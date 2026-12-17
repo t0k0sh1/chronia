@@ -40,10 +40,26 @@ describe("diffMonths", () => {
 
   it("handles complex year/month combinations", () => {
     const testCases = [
-      { date1: new Date(2024, 11, 31), date2: new Date(2023, 0, 1), expected: 23 },
-      { date1: new Date(2025, 0, 1), date2: new Date(2023, 11, 31), expected: 13 },
-      { date1: new Date(2024, 6, 15), date2: new Date(2022, 6, 15), expected: 24 },
-      { date1: new Date(2024, 3, 30), date2: new Date(2024, 3, 1), expected: 0 },
+      {
+        date1: new Date(2024, 11, 31),
+        date2: new Date(2023, 0, 1),
+        expected: 23,
+      },
+      {
+        date1: new Date(2025, 0, 1),
+        date2: new Date(2023, 11, 31),
+        expected: 13,
+      },
+      {
+        date1: new Date(2024, 6, 15),
+        date2: new Date(2022, 6, 15),
+        expected: 24,
+      },
+      {
+        date1: new Date(2024, 3, 30),
+        date2: new Date(2024, 3, 1),
+        expected: 0,
+      },
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {

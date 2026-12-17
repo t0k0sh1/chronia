@@ -11,7 +11,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle noon time", () => {
@@ -22,7 +24,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle evening time", () => {
@@ -33,7 +37,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 23, 59, 59, 999).getTime(),
+      );
     });
   });
 
@@ -57,7 +63,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle first day of year (January 1st)", () => {
@@ -68,7 +76,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 0, 1, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 0, 1, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle last day of year (December 31st)", () => {
@@ -79,7 +89,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should handle leap year February 29th", () => {
@@ -90,7 +102,9 @@ describe("endOfDay", () => {
       const result = endOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 1, 29, 23, 59, 59, 999).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 1, 29, 23, 59, 59, 999).getTime(),
+      );
     });
 
     it("should not modify original Date object", () => {

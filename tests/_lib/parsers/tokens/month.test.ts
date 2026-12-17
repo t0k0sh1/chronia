@@ -326,7 +326,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("January", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "January",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -339,7 +345,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("February", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "February",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -430,7 +442,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("September", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "September",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -443,7 +461,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("October", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "October",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -456,7 +480,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("November", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "November",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -469,7 +499,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("December", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "December",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -586,7 +622,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("January", 0, "MMMM", mockLocale, dateComponents);
+      const result = parseMonth(
+        "January",
+        0,
+        "MMMM",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -599,7 +641,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("February", 0, "MMMM", mockLocale, dateComponents);
+      const result = parseMonth(
+        "February",
+        0,
+        "MMMM",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -612,7 +660,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("December", 0, "MMMM", mockLocale, dateComponents);
+      const result = parseMonth(
+        "December",
+        0,
+        "MMMM",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -796,7 +850,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("january", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "january",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -809,7 +869,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("JANUARY", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "JANUARY",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -822,7 +888,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("January", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "January",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -835,7 +907,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("february", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "february",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -848,7 +926,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("FEBRUARY", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "FEBRUARY",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -861,7 +945,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("december", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "december",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -874,7 +964,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("DECEMBER", 0, "MMMM", undefined, dateComponents);
+      const result = parseMonth(
+        "DECEMBER",
+        0,
+        "MMMM",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -1105,14 +1201,61 @@ describe("parseMonth", () => {
           wide: ["公元前", "公元"],
         },
         month: {
-          narrow: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-          abbr: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
-          wide: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+          narrow: [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+          ],
+          abbr: [
+            "1月",
+            "2月",
+            "3月",
+            "4月",
+            "5月",
+            "6月",
+            "7月",
+            "8月",
+            "9月",
+            "10月",
+            "11月",
+            "12月",
+          ],
+          wide: [
+            "一月",
+            "二月",
+            "三月",
+            "四月",
+            "五月",
+            "六月",
+            "七月",
+            "八月",
+            "九月",
+            "十月",
+            "十一月",
+            "十二月",
+          ],
         },
         weekday: {
           narrow: ["日", "一", "二", "三", "四", "五", "六"],
           abbr: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
-          wide: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+          wide: [
+            "星期日",
+            "星期一",
+            "星期二",
+            "星期三",
+            "星期四",
+            "星期五",
+            "星期六",
+          ],
         },
         dayPeriod: {
           narrow: ["上", "下"],
@@ -1123,7 +1266,13 @@ describe("parseMonth", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMonth("January", 0, "MMMM", chineseLocale, dateComponents);
+      const result = parseMonth(
+        "January",
+        0,
+        "MMMM",
+        chineseLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).toBeNull();

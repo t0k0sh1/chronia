@@ -11,7 +11,9 @@ describe("startOfDay", () => {
       const result = startOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle noon time", () => {
@@ -22,7 +24,9 @@ describe("startOfDay", () => {
       const result = startOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle evening time", () => {
@@ -33,7 +37,9 @@ describe("startOfDay", () => {
       const result = startOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle timestamp input", () => {
@@ -44,7 +50,9 @@ describe("startOfDay", () => {
       const result = startOfDay(timestamp);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
   });
 
@@ -68,7 +76,9 @@ describe("startOfDay", () => {
       const result = startOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 5, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 5, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle first day of year (January 1st)", () => {
@@ -90,7 +100,9 @@ describe("startOfDay", () => {
       const result = startOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 11, 31, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 11, 31, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle leap year February 29th", () => {
@@ -101,7 +113,9 @@ describe("startOfDay", () => {
       const result = startOfDay(date);
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 1, 29, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 1, 29, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should not modify original Date object", () => {

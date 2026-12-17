@@ -181,5 +181,4 @@ describe("formatWeekday", () => {
       expect(result).toBe("Sun");
     });
   });
-
 });

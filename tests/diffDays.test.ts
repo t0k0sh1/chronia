@@ -40,10 +40,26 @@ describe("diffDays", () => {
 
   it("handles multiple day differences", () => {
     const testCases = [
-      { date1: new Date(2024, 5, 20), date2: new Date(2024, 5, 15), expected: 5 },
-      { date1: new Date(2024, 5, 1), date2: new Date(2024, 4, 25), expected: 7 }, // May 25 to June 1
-      { date1: new Date(2024, 11, 31), date2: new Date(2024, 0, 1), expected: 365 }, // Leap year
-      { date1: new Date(2023, 11, 31), date2: new Date(2023, 0, 1), expected: 364 }, // Non-leap year
+      {
+        date1: new Date(2024, 5, 20),
+        date2: new Date(2024, 5, 15),
+        expected: 5,
+      },
+      {
+        date1: new Date(2024, 5, 1),
+        date2: new Date(2024, 4, 25),
+        expected: 7,
+      }, // May 25 to June 1
+      {
+        date1: new Date(2024, 11, 31),
+        date2: new Date(2024, 0, 1),
+        expected: 365,
+      }, // Leap year
+      {
+        date1: new Date(2023, 11, 31),
+        date2: new Date(2023, 0, 1),
+        expected: 364,
+      }, // Non-leap year
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {

@@ -377,7 +377,6 @@ describe("Locale type", () => {
           wide: ["Before Christ", "Anno Domini"],
         },
       };
-
     });
 
     it("should reject incorrect width property names", () => {
@@ -438,7 +437,6 @@ describe("Locale type", () => {
           wide: ["AM (morning)", "PM (afternoon)"],
         },
       };
-
     });
 
     it("should enforce correct array element counts for era", () => {
@@ -560,7 +558,6 @@ describe("Locale type", () => {
           wide: ["AM (morning)", "PM (afternoon)"],
         },
       };
-
     });
 
     it("should enforce correct array element counts for dayPeriod", () => {
@@ -682,7 +679,6 @@ describe("Locale type", () => {
           wide: ["AM (morning)", "PM (afternoon)"],
         },
       };
-
     });
   });
 });

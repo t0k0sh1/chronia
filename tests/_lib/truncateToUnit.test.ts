@@ -33,7 +33,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "day");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should truncate to hour (typical mid-hour time)", () => {
@@ -44,7 +46,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "hour");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 14, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 14, 0, 0, 0).getTime(),
+      );
     });
 
     it("should truncate to minute (typical mid-minute time)", () => {
@@ -55,7 +59,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "minute");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 14, 30, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 14, 30, 0, 0).getTime(),
+      );
     });
 
     it("should truncate to second (typical mid-second time)", () => {
@@ -66,7 +72,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "second");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 14, 30, 45, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 14, 30, 45, 0).getTime(),
+      );
     });
 
     it("should return unchanged Date for millisecond", () => {
@@ -91,8 +99,12 @@ describe("truncateToUnit", () => {
       const resultMonth = truncateToUnit(date, "month");
 
       // Assert
-      expect(resultYear.getTime()).toBe(new Date(2024, 0, 1, 0, 0, 0, 0).getTime());
-      expect(resultMonth.getTime()).toBe(new Date(2024, 0, 1, 0, 0, 0, 0).getTime());
+      expect(resultYear.getTime()).toBe(
+        new Date(2024, 0, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(resultMonth.getTime()).toBe(
+        new Date(2024, 0, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle year boundary - last day of year", () => {
@@ -115,8 +127,12 @@ describe("truncateToUnit", () => {
       const resultDay = truncateToUnit(date, "day");
 
       // Assert
-      expect(resultMonth.getTime()).toBe(new Date(2024, 6, 1, 0, 0, 0, 0).getTime());
-      expect(resultDay.getTime()).toBe(new Date(2024, 6, 1, 0, 0, 0, 0).getTime());
+      expect(resultMonth.getTime()).toBe(
+        new Date(2024, 6, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(resultDay.getTime()).toBe(
+        new Date(2024, 6, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle month boundary - last day of month", () => {
@@ -149,7 +165,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "day");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 0, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle hour boundary - start of hour", () => {
@@ -171,7 +189,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "hour");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 14, 0, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 14, 0, 0, 0).getTime(),
+      );
     });
 
     it("should handle minute boundary - start of minute", () => {
@@ -193,7 +213,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "minute");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 14, 30, 0, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 14, 30, 0, 0).getTime(),
+      );
     });
 
     it("should handle second boundary - start of second", () => {
@@ -215,7 +237,9 @@ describe("truncateToUnit", () => {
       const result = truncateToUnit(date, "second");
 
       // Assert
-      expect(result.getTime()).toBe(new Date(2024, 6, 15, 14, 30, 45, 0).getTime());
+      expect(result.getTime()).toBe(
+        new Date(2024, 6, 15, 14, 30, 45, 0).getTime(),
+      );
     });
 
     it("should handle leap year February 29th", () => {
@@ -227,8 +251,12 @@ describe("truncateToUnit", () => {
       const resultMonth = truncateToUnit(date, "month");
 
       // Assert
-      expect(resultYear.getTime()).toBe(new Date(2024, 0, 1, 0, 0, 0, 0).getTime());
-      expect(resultMonth.getTime()).toBe(new Date(2024, 1, 1, 0, 0, 0, 0).getTime());
+      expect(resultYear.getTime()).toBe(
+        new Date(2024, 0, 1, 0, 0, 0, 0).getTime(),
+      );
+      expect(resultMonth.getTime()).toBe(
+        new Date(2024, 1, 1, 0, 0, 0, 0).getTime(),
+      );
     });
 
     it("should not modify original Date object", () => {

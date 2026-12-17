@@ -11,13 +11,47 @@ const mockLocale: Locale = {
   },
   month: {
     narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
-    abbr: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    wide: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    abbr: [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ],
+    wide: [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ],
   },
   weekday: {
     narrow: ["S", "M", "T", "W", "T", "F", "S"],
     abbr: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    wide: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    wide: [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ],
   },
   dayPeriod: {
     narrow: ["a", "p"],
@@ -392,8 +426,7 @@ describe("format - edge cases", () => {
 
     it("handles very long pattern", () => {
       const date = new Date(2024, 5, 15, 14, 30, 45, 123);
-      const pattern =
-        "yyyy-MM-dd HH:mm:ss.SSS EEEE (day DDD of year) G era";
+      const pattern = "yyyy-MM-dd HH:mm:ss.SSS EEEE (day DDD of year) G era";
       const result = format(date, pattern);
       expect(result).toContain("2024");
       expect(result).toContain("06");

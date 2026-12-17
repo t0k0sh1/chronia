@@ -105,8 +105,12 @@ describe("isAfterOrEqual", () => {
       const startOfNextYear = new Date(2025, 0, 1);
 
       // Act & Assert
-      expect(isAfterOrEqual(startOfNextYear, endOfYear, { unit: "year" })).toBe(true);
-      expect(isAfterOrEqual(endOfYear, startOfNextYear, { unit: "year" })).toBe(false);
+      expect(isAfterOrEqual(startOfNextYear, endOfYear, { unit: "year" })).toBe(
+        true,
+      );
+      expect(isAfterOrEqual(endOfYear, startOfNextYear, { unit: "year" })).toBe(
+        false,
+      );
     });
   });
 
@@ -126,8 +130,12 @@ describe("isAfterOrEqual", () => {
       const startOfMonth = new Date(2024, 0, 1);
 
       // Act & Assert
-      expect(isAfterOrEqual(endOfMonth, startOfMonth, { unit: "month" })).toBe(true);
-      expect(isAfterOrEqual(startOfMonth, endOfMonth, { unit: "month" })).toBe(true);
+      expect(isAfterOrEqual(endOfMonth, startOfMonth, { unit: "month" })).toBe(
+        true,
+      );
+      expect(isAfterOrEqual(startOfMonth, endOfMonth, { unit: "month" })).toBe(
+        true,
+      );
     });
 
     it("should return false when first month is before second", () => {
@@ -290,7 +298,9 @@ describe("isAfterOrEqual", () => {
       const minuteStart = new Date(2024, 0, 1, 12, 0, 0);
 
       // Act & Assert
-      expect(isAfterOrEqual(halfMinute, minuteStart, { unit: "minute" })).toBe(true);
+      expect(isAfterOrEqual(halfMinute, minuteStart, { unit: "minute" })).toBe(
+        true,
+      );
     });
 
     it("should handle minute boundary correctly", () => {
@@ -299,7 +309,9 @@ describe("isAfterOrEqual", () => {
       const minute0End = new Date(2024, 0, 1, 12, 0, 59);
 
       // Act & Assert
-      expect(isAfterOrEqual(minute1, minute0End, { unit: "minute" })).toBe(true);
+      expect(isAfterOrEqual(minute1, minute0End, { unit: "minute" })).toBe(
+        true,
+      );
     });
   });
 
@@ -338,7 +350,9 @@ describe("isAfterOrEqual", () => {
       const secondStart = new Date(2024, 0, 1, 12, 0, 0, 0);
 
       // Act & Assert
-      expect(isAfterOrEqual(halfSecond, secondStart, { unit: "second" })).toBe(true);
+      expect(isAfterOrEqual(halfSecond, secondStart, { unit: "second" })).toBe(
+        true,
+      );
     });
 
     it("should handle second boundary correctly", () => {
@@ -347,7 +361,9 @@ describe("isAfterOrEqual", () => {
       const second0End = new Date(2024, 0, 1, 12, 0, 0, 999);
 
       // Act & Assert
-      expect(isAfterOrEqual(second1, second0End, { unit: "second" })).toBe(true);
+      expect(isAfterOrEqual(second1, second0End, { unit: "second" })).toBe(
+        true,
+      );
     });
   });
 

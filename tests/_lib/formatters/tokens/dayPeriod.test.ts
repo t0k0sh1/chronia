@@ -236,5 +236,4 @@ describe("formatDayPeriod", () => {
       expect(result).toBe("AM");
     });
   });
-
 });

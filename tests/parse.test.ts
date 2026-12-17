@@ -20,7 +20,16 @@ describe("parse", () => {
 
   describe("time parsing", () => {
     it.each<
-      [string, string, { hours: number; minutes: number; seconds: number; milliseconds?: number }]
+      [
+        string,
+        string,
+        {
+          hours: number;
+          minutes: number;
+          seconds: number;
+          milliseconds?: number;
+        },
+      ]
     >([
       ["23:59:59", "HH:mm:ss", { hours: 23, minutes: 59, seconds: 59 }],
       ["00:00:00", "HH:mm:ss", { hours: 0, minutes: 0, seconds: 0 }],
@@ -95,8 +104,24 @@ describe("parse", () => {
       ["50", "yy", new Date(1950, 0, 1, 0, 0, 0, 0)],
       ["49", "yy", new Date(2049, 0, 1, 0, 0, 0, 0)],
       ["2024", "yyyy", new Date(2024, 0, 1, 0, 0, 0, 0)],
-      ["024", "yyy", (() => { const d = new Date(2000, 0, 1, 0, 0, 0, 0); d.setFullYear(24); return d; })()],
-      ["1", "y", (() => { const d = new Date(2000, 0, 1, 0, 0, 0, 0); d.setFullYear(1); return d; })()],
+      [
+        "024",
+        "yyy",
+        (() => {
+          const d = new Date(2000, 0, 1, 0, 0, 0, 0);
+          d.setFullYear(24);
+          return d;
+        })(),
+      ],
+      [
+        "1",
+        "y",
+        (() => {
+          const d = new Date(2000, 0, 1, 0, 0, 0, 0);
+          d.setFullYear(1);
+          return d;
+        })(),
+      ],
       ["2024", "y", new Date(2024, 0, 1, 0, 0, 0, 0)],
     ])("parses year %s with pattern %s", (input, pattern, expected) => {
       const result = parse(input, pattern);
@@ -134,7 +159,7 @@ describe("parse", () => {
       // Numeric month
       const result1 = parse("02", "MM", { referenceDate });
       expect(result1.getMonth()).toBe(1); // February
-      expect(result1.getDate()).toBe(1);  // Day reset to 1
+      expect(result1.getDate()).toBe(1); // Day reset to 1
 
       // Text month
       const result2 = parse("Feb", "MMM", { referenceDate });
@@ -165,7 +190,9 @@ describe("parse", () => {
       expect(result1.getDate()).toBe(15); // Should be 15, NOT 1
 
       // dd/MM/yyyy h:mm a: day comes before month
-      const result2 = parse("15/01/2024 2:30 PM", "dd/MM/yyyy h:mm a", { referenceDate });
+      const result2 = parse("15/01/2024 2:30 PM", "dd/MM/yyyy h:mm a", {
+        referenceDate,
+      });
       expect(result2.getDate()).toBe(15);
       expect(result2.getMonth()).toBe(0);
       expect(result2.getHours()).toBe(14);
@@ -205,7 +232,9 @@ describe("parse", () => {
       ["15", "D", new Date(2024, 0, 15, 0, 0, 0, 0)],
       ["32", "DD", new Date(2024, 0, 32, 0, 0, 0, 0)],
     ])("parses day of year %s with pattern %s", (input, pattern, expected) => {
-      const result = parse(input, pattern, { referenceDate: new Date(2024, 0, 1) });
+      const result = parse(input, pattern, {
+        referenceDate: new Date(2024, 0, 1),
+      });
       expect(result.getMonth()).toBe(expected.getMonth());
       expect(result.getDate()).toBe(expected.getDate());
     });
@@ -262,20 +291,31 @@ describe("parse", () => {
 
   describe("literal text", () => {
     it.each([
-      ["2024-01-15T14:30:45Z", "yyyy-MM-dd'T'HH:mm:ss'Z'", new Date(2024, 0, 15, 14, 30, 45)],
-      ["Date: 2024/01/15", "'Date: 'yyyy/MM/dd", new Date(2024, 0, 15, 0, 0, 0)],
-      ["15 of Jan, 2024", "dd' of 'MMM', 'yyyy", new Date(2024, 0, 15, 0, 0, 0)],
+      [
+        "2024-01-15T14:30:45Z",
+        "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        new Date(2024, 0, 15, 14, 30, 45),
+      ],
+      [
+        "Date: 2024/01/15",
+        "'Date: 'yyyy/MM/dd",
+        new Date(2024, 0, 15, 0, 0, 0),
+      ],
+      [
+        "15 of Jan, 2024",
+        "dd' of 'MMM', 'yyyy",
+        new Date(2024, 0, 15, 0, 0, 0),
+      ],
     ])("parses %s with pattern %s", (input, pattern, expected) => {
       expect(parse(input, pattern)).toEqual(expected);
     });
 
     it("parses literal text with reference date", () => {
       const result = parse("It's 2024", "'It''s 'yyyy", {
-        referenceDate: new Date(2000, 0, 1, 0, 0, 0)
+        referenceDate: new Date(2000, 0, 1, 0, 0, 0),
       });
       expect(result).toEqual(new Date(2024, 0, 1, 0, 0, 0));
     });
-
   });
 
   describe("invalid input", () => {
@@ -302,7 +342,9 @@ describe("parse", () => {
     });
 
     it("returns invalid date for extra characters", () => {
-      expect(isNaN(parse("2024-01-15 extra", "yyyy-MM-dd").getTime())).toBe(true);
+      expect(isNaN(parse("2024-01-15 extra", "yyyy-MM-dd").getTime())).toBe(
+        true,
+      );
       expect(isNaN(parse("2024-01-155", "yyyy-MM-dd").getTime())).toBe(true);
     });
 
@@ -348,18 +390,46 @@ describe("parse", () => {
       month: {
         narrow: ["Я", "Ф", "М", "А", "М", "И", "И", "А", "С", "О", "Н", "Д"],
         abbr: [
-          "янв", "фев", "мар", "апр", "мая", "июн",
-          "июл", "авг", "сен", "окт", "ноя", "дек",
+          "янв",
+          "фев",
+          "мар",
+          "апр",
+          "мая",
+          "июн",
+          "июл",
+          "авг",
+          "сен",
+          "окт",
+          "ноя",
+          "дек",
         ],
         wide: [
-          "января", "февраля", "марта", "апреля", "мая", "июня",
-          "июля", "августа", "сентября", "октября", "ноября", "декабря",
+          "января",
+          "февраля",
+          "марта",
+          "апреля",
+          "мая",
+          "июня",
+          "июля",
+          "августа",
+          "сентября",
+          "октября",
+          "ноября",
+          "декабря",
         ],
       },
       weekday: {
         narrow: ["В", "П", "В", "С", "Ч", "П", "С"],
         abbr: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
-        wide: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+        wide: [
+          "Воскресенье",
+          "Понедельник",
+          "Вторник",
+          "Среда",
+          "Четверг",
+          "Пятница",
+          "Суббота",
+        ],
       },
       dayPeriod: {
         narrow: ["д", "п"],
@@ -369,7 +439,9 @@ describe("parse", () => {
     };
 
     it("parses localized month names", () => {
-      const result = parse("15 января 2024", "dd MMMM yyyy", { locale: mockLocale });
+      const result = parse("15 января 2024", "dd MMMM yyyy", {
+        locale: mockLocale,
+      });
       expect(result.getMonth()).toBe(0);
       expect(result.getDate()).toBe(15);
       expect(result.getFullYear()).toBe(2024);

@@ -34,9 +34,21 @@ describe("diffMinutes", () => {
 
   it("handles 60-minute differences correctly", () => {
     const testCases = [
-      { date1: new Date(2024, 5, 15, 14, 0), date2: new Date(2024, 5, 15, 13, 0), expected: 60 },
-      { date1: new Date(2024, 5, 15, 14, 30), date2: new Date(2024, 5, 15, 14, 0), expected: 30 },
-      { date1: new Date(2024, 5, 15, 15, 15), date2: new Date(2024, 5, 15, 14, 45), expected: 30 },
+      {
+        date1: new Date(2024, 5, 15, 14, 0),
+        date2: new Date(2024, 5, 15, 13, 0),
+        expected: 60,
+      },
+      {
+        date1: new Date(2024, 5, 15, 14, 30),
+        date2: new Date(2024, 5, 15, 14, 0),
+        expected: 30,
+      },
+      {
+        date1: new Date(2024, 5, 15, 15, 15),
+        date2: new Date(2024, 5, 15, 14, 45),
+        expected: 30,
+      },
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {

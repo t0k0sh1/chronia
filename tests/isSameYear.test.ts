@@ -255,11 +255,21 @@ describe("isSameYear", () => {
   describe("Various year combinations", () => {
     it("should handle various years correctly", () => {
       // Arrange & Act & Assert
-      expect(isSameYear(new Date(2000, 6, 15), new Date(2000, 6, 15))).toBe(true);
-      expect(isSameYear(new Date(2000, 6, 15), new Date(2001, 6, 15))).toBe(false);
-      expect(isSameYear(new Date(1900, 6, 15), new Date(1900, 6, 15))).toBe(true);
-      expect(isSameYear(new Date(2024, 6, 15), new Date(2025, 6, 15))).toBe(false);
-      expect(isSameYear(new Date(1999, 6, 15), new Date(2000, 6, 15))).toBe(false);
+      expect(isSameYear(new Date(2000, 6, 15), new Date(2000, 6, 15))).toBe(
+        true,
+      );
+      expect(isSameYear(new Date(2000, 6, 15), new Date(2001, 6, 15))).toBe(
+        false,
+      );
+      expect(isSameYear(new Date(1900, 6, 15), new Date(1900, 6, 15))).toBe(
+        true,
+      );
+      expect(isSameYear(new Date(2024, 6, 15), new Date(2025, 6, 15))).toBe(
+        false,
+      );
+      expect(isSameYear(new Date(1999, 6, 15), new Date(2000, 6, 15))).toBe(
+        false,
+      );
     });
   });
 });

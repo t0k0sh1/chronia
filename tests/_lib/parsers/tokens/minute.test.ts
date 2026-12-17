@@ -87,7 +87,13 @@ describe("parseMinute", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseMinute("abc45def", 3, "mm", undefined, dateComponents);
+      const result = parseMinute(
+        "abc45def",
+        3,
+        "mm",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();

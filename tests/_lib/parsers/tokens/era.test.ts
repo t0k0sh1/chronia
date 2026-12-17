@@ -3,7 +3,20 @@ import { parseEra } from "../../../../src/_lib/parsers/tokens/era";
 import { DateComponents, Locale } from "../../../../src/types";
 
 describe("parseEra", () => {
-  const EMPTY_MONTHS = ["", "", "", "", "", "", "", "", "", "", "", ""] as const;
+  const EMPTY_MONTHS = [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+  ] as const;
   const EMPTY_WEEKDAYS = ["", "", "", "", "", "", ""] as const;
 
   const createDateComponents = (): DateComponents => ({
@@ -152,7 +165,13 @@ describe("parseEra", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseEra("Anno Domini", 0, "G", mockLocale, dateComponents);
+      const result = parseEra(
+        "Anno Domini",
+        0,
+        "G",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();
@@ -165,7 +184,13 @@ describe("parseEra", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseEra("Before Christ", 0, "G", mockLocale, dateComponents);
+      const result = parseEra(
+        "Before Christ",
+        0,
+        "G",
+        mockLocale,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();

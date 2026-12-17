@@ -87,7 +87,13 @@ describe("parseHour12", () => {
       const dateComponents = createDateComponents();
 
       // Act
-      const result = parseHour12("abc11def", 3, "hh", undefined, dateComponents);
+      const result = parseHour12(
+        "abc11def",
+        3,
+        "hh",
+        undefined,
+        dateComponents,
+      );
 
       // Assert
       expect(result).not.toBeNull();

@@ -45,15 +45,7 @@ const expectedValues: LocaleExpectedValues = {
   weekday: {
     narrow: ["M", "S", "S", "R", "K", "J", "S"],
     abbr: ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
-    wide: [
-      "Minggu",
-      "Senin",
-      "Selasa",
-      "Rabu",
-      "Kamis",
-      "Jumat",
-      "Sabtu",
-    ],
+    wide: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
   },
   dayPeriod: {
     narrow: ["AM", "PM"],

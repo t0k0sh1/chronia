@@ -40,9 +40,21 @@ describe("diffYears", () => {
 
   it("works with different month/day combinations", () => {
     const testCases = [
-      { date1: new Date(2025, 0, 1), date2: new Date(2023, 11, 31), expected: 2 },
-      { date1: new Date(2024, 6, 15), date2: new Date(2020, 1, 29), expected: 4 },
-      { date1: new Date(2024, 11, 31), date2: new Date(2024, 0, 1), expected: 0 },
+      {
+        date1: new Date(2025, 0, 1),
+        date2: new Date(2023, 11, 31),
+        expected: 2,
+      },
+      {
+        date1: new Date(2024, 6, 15),
+        date2: new Date(2020, 1, 29),
+        expected: 4,
+      },
+      {
+        date1: new Date(2024, 11, 31),
+        date2: new Date(2024, 0, 1),
+        expected: 0,
+      },
     ];
 
     testCases.forEach(({ date1, date2, expected }) => {
