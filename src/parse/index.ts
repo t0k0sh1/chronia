@@ -289,6 +289,10 @@ function compileParser(pattern: string): CompiledParser {
         dateComponents.hours = hours24;
       }
 
+      if (dateComponents.isBC && dateComponents.year > 0) {
+        dateComponents.year = 1 - dateComponents.year;
+      }
+
       if (dateComponents.dayOfYear !== undefined) {
         const resolved = resolveDayOfYear(
           dateComponents.year,

@@ -50,10 +50,7 @@ export const parseEra: Parser = (
   // Try BC/BCE first (to handle "BCE" before "BC")
   for (const bcText of allBcVariants) {
     if (input.startsWith(bcText, position)) {
-      // Make year negative for BC
-      if (dateComponents.year > 0) {
-        dateComponents.year = -dateComponents.year + 1;
-      }
+      dateComponents.isBC = true;
       return { position: position + bcText.length };
     }
   }
@@ -61,8 +58,6 @@ export const parseEra: Parser = (
   // Try AD/CE
   for (const adText of allAdVariants) {
     if (input.startsWith(adText, position)) {
-      // Era doesn't change the year directly in our implementation
-      // This is mainly for validation
       return { position: position + adText.length };
     }
   }
