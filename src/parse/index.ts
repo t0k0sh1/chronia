@@ -319,6 +319,10 @@ function compileParser(pattern: string): CompiledParser {
         date.setFullYear(dateComponents.year);
       }
 
+      if (dateComponents._dayParsed && date.getDate() !== dateComponents.day) {
+        return new Date(NaN);
+      }
+
       return date;
     },
   };
