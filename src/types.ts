@@ -233,6 +233,7 @@ export type DateComponents = {
   milliseconds: number;
   isPM: boolean;
   hours12: number | null;
+  isBC?: boolean;
 };
 
 /**

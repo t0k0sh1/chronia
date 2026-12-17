@@ -217,6 +217,8 @@ describe("parse", () => {
       ["366-2024", "DDD-yyyy", new Date(2023, 0, 1), 2024, 11, 31],
       ["2024-060 BC", "yyyy-DDD G", new Date(2024, 0, 1), -2023, 2, 1],
       ["2025-060 BC", "yyyy-DDD G", new Date(2024, 0, 1), -2024, 1, 29],
+      ["BC 2024-060", "G yyyy-DDD", new Date(2024, 0, 1), -2023, 2, 1],
+      ["BC 2025-060", "G yyyy-DDD", new Date(2024, 0, 1), -2024, 1, 29],
     ])(
       "resolves day of year %s with pattern %s against the final year",
       (input, pattern, referenceDate, year, month, day) => {
@@ -244,8 +246,16 @@ describe("parse", () => {
       ["1 AD", "y G", 1],
       ["0001 AD", "yyyy G", 1],
       ["0100 BC", "yyyy G", -99],
+      ["BC 100", "G yyyy", -99],
+      ["BC 1", "G y", 0],
+      ["Before Christ 2024", "GGGG yyyy", -2023],
+      ["AD 100", "G yyyy", 100],
+      ["0 BC", "y G", 0],
+      ["BC", "G", -2023],
     ])("parses %s with pattern %s", (input, pattern, expectedYear) => {
-      const result = parse(input, pattern);
+      const result = parse(input, pattern, {
+        referenceDate: new Date(2024, 0, 1),
+      });
       expect(result.getFullYear()).toBe(expectedYear);
     });
   });
