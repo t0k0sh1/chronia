@@ -42,7 +42,8 @@ The `parse` function parses date strings using flexible format patterns with Uni
 #### Returns valid `Date` object when:
 
 - The `dateString` exactly matches the `pattern` structure
-- All parsed values are within valid ranges (e.g., month 1-12, day 1-31)
+- All parsed values are within valid ranges (e.g., month 1-12, hour 0-23)
+- The parsed day exists in the resulting month and year, and the parsed day of year exists in the resulting year
 - The pattern contains supported Unicode tokens
 - Literal text in the pattern matches the corresponding positions in `dateString`
 - No extra characters remain after parsing completes
@@ -52,6 +53,8 @@ The `parse` function parses date strings using flexible format patterns with Uni
 
 - The `dateString` does not match the `pattern` structure
 - Parsed values are out of valid ranges (e.g., month 13, day 32)
+- The parsed day does not exist in the resulting month and year (e.g., `2023-02-29`, `2024-04-31`)
+- The parsed day of year does not exist in the resulting year (e.g., day 366 of 2023)
 - Literal text in the pattern doesn't match the input string
 - Extra characters exist after the expected end of the input
 - The pattern contains unsupported tokens
@@ -62,6 +65,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - **No Exceptions**: Never throws errors; invalid inputs return Invalid Date objects
 - **Pattern Matching**: Pattern must exactly match input structure including delimiters, spacing, and literal text
 - **Missing Components**: Date components not specified in pattern use values from `referenceDate` (or current date)
+- **Reference Day**: When the month is parsed without a day, the day is set to 1. When only the year or era is parsed and the reference day does not exist in the resulting year (February 29 in a common year), the day is clamped to the last day of the month
 - **Time Defaults**: Time components default to `00:00:00.000` when not specified in pattern
 - **Literal Text**: Enclosed in single quotes (`'text'`); use `''` (two quotes) for a literal single quote character
 - **Year Handling**: Supports years 0-99 via `setFullYear()` to avoid JavaScript's automatic 1900 offset
@@ -166,6 +170,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 
 - Automatically calculates month and day from day-of-year value
 - Respects leap years (366 days vs 365 days)
+- Resolved against the final year after all tokens, including the era, are parsed, regardless of token order (e.g., `parse("366-2023", "DDD-yyyy")` returns Invalid Date)
 - Example: Day 32 in 2024 → February 1st
 
 #### Weekday Parsing
@@ -327,8 +332,12 @@ const invalid2 = parse("2024-01-15", "dd/MM/yyyy");
 const invalid3 = parse("2024-13-01", "yyyy-MM-dd");
 // Returns: Invalid Date (month 13 is invalid)
 
+// Day that does not exist in the parsed month and year
+const invalid4 = parse("2023-02-29", "yyyy-MM-dd");
+// Returns: Invalid Date (2023 is not a leap year)
+
 // Extra characters
-const invalid4 = parse("2024-01-15extra", "yyyy-MM-dd");
+const invalid5 = parse("2024-01-15extra", "yyyy-MM-dd");
 // Returns: Invalid Date
 
 // Proper validation pattern
