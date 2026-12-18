@@ -1,4 +1,5 @@
 import { isValidNumber } from "../_lib/validators";
+import { daysInMonth } from "../_lib/calendar";
 
 /**
  * Validates whether the given year, month, and day combination represents a valid date.
@@ -76,73 +77,9 @@ export function isExists(year: number, month: number, day: number): boolean {
   }
 
   // Validate day range (1 to max days in month)
-  const daysInMonth = getDaysInMonth(m, isLeapYear(y));
-  if (d < 1 || d > daysInMonth) {
+  if (d < 1 || d > daysInMonth(y, m)) {
     return false;
   }
 
   return true;
-}
-
-/**
- * Days in each month (January to December) for non-leap years.
- * February is adjusted to 29 days in leap years by getDaysInMonth function.
- */
-const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-
-/**
- * Determines whether the given year is a leap year according to the Gregorian calendar.
- *
- * @internal
- * @param year - The year to check (should be a finite number)
- * @returns True if the year is a leap year, false otherwise
- *
- * @remarks
- * Leap year rules:
- * - Years divisible by 400 are leap years
- * - Years divisible by 100 (but not 400) are not leap years
- * - Years divisible by 4 (but not 100) are leap years
- * - All other years are not leap years
- *
- * @example
- * ```typescript
- * isLeapYear(2024); // true - divisible by 4, not a century year
- * isLeapYear(2000); // true - divisible by 400
- * isLeapYear(1900); // false - divisible by 100 but not 400
- * isLeapYear(2023); // false - not divisible by 4
- * ```
- */
-function isLeapYear(year: number): boolean {
-  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-}
-
-/**
- * Returns the number of days in the specified month.
- *
- * @internal
- * @param month - The month (1-12)
- * @param isLeapYearValue - Whether the year is a leap year
- * @returns The number of days in the month (28, 29, 30, or 31)
- *
- * @remarks
- * - January, March, May, July, August, October, December: 31 days
- * - April, June, September, November: 30 days
- * - February: 28 days in common years, 29 days in leap years
- * - This function assumes the month is already validated (1-12)
- *
- * @example
- * ```typescript
- * getDaysInMonth(1, false);   // 31 - January
- * getDaysInMonth(2, false);   // 28 - February (common year)
- * getDaysInMonth(2, true);    // 29 - February (leap year)
- * getDaysInMonth(4, false);   // 30 - April
- * getDaysInMonth(12, false);  // 31 - December
- * ```
- */
-function getDaysInMonth(month: number, isLeapYearValue: boolean): number {
-  if (month === 2 && isLeapYearValue) {
-    return 29;
-  }
-
-  return DAYS_IN_MONTH[month - 1];
 }

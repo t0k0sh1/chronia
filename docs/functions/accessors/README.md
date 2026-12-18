@@ -6,16 +6,17 @@ Chronia provides a comprehensive suite of date accessor functions that extract i
 
 ## Available Functions
 
-| Function                                  | Description                            | Range                     | Returns               |
-| ----------------------------------------- | -------------------------------------- | ------------------------- | --------------------- |
-| [`getYear`](./getYear.md)                 | Extracts the full year (e.g., 2025)    | Any valid JavaScript year | Full year or `NaN`    |
-| [`getMonth`](./getMonth.md)               | Extracts the month as zero-based index | 0-11 (0=Jan, 11=Dec)      | Month index or `NaN`  |
-| [`getDay`](./getDay.md)                   | Extracts the day of the month          | 1-31                      | Day or `NaN`          |
-| [`getHours`](./getHours.md)               | Extracts the hour in 24-hour format    | 0-23                      | Hour or `NaN`         |
-| [`getMinutes`](./getMinutes.md)           | Extracts the minutes component         | 0-59                      | Minutes or `NaN`      |
-| [`getSeconds`](./getSeconds.md)           | Extracts the seconds component         | 0-59                      | Seconds or `NaN`      |
-| [`getMilliseconds`](./getMilliseconds.md) | Extracts the milliseconds component    | 0-999                     | Milliseconds or `NaN` |
-| [`getTime`](./getTime.md)                 | Extracts the timestamp value           | Any valid timestamp       | Timestamp or `NaN`    |
+| Function                                  | Description                             | Range                     | Returns               |
+| ----------------------------------------- | --------------------------------------- | ------------------------- | --------------------- |
+| [`getYear`](./getYear.md)                 | Extracts the full year (e.g., 2025)     | Any valid JavaScript year | Full year or `NaN`    |
+| [`getMonth`](./getMonth.md)               | Extracts the month as zero-based index  | 0-11 (0=Jan, 11=Dec)      | Month index or `NaN`  |
+| [`getDay`](./getDay.md)                   | Extracts the day of the month           | 1-31                      | Day or `NaN`          |
+| [`getHours`](./getHours.md)               | Extracts the hour in 24-hour format     | 0-23                      | Hour or `NaN`         |
+| [`getMinutes`](./getMinutes.md)           | Extracts the minutes component          | 0-59                      | Minutes or `NaN`      |
+| [`getSeconds`](./getSeconds.md)           | Extracts the seconds component          | 0-59                      | Seconds or `NaN`      |
+| [`getMilliseconds`](./getMilliseconds.md) | Extracts the milliseconds component     | 0-999                     | Milliseconds or `NaN` |
+| [`getTime`](./getTime.md)                 | Extracts the timestamp value            | Any valid timestamp       | Timestamp or `NaN`    |
+| [`getDaysInMonth`](./getDaysInMonth.md)   | Returns the number of days in the month | 28-31                     | Days or `NaN`         |
 
 ## Common Features
 

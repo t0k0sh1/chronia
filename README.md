@@ -93,7 +93,7 @@ Add or subtract time units from dates.
 
 📖 _Detailed documentation_: [Addition](docs/functions/arithmetic/addition.md) | [Subtraction](docs/functions/arithmetic/subtraction.md)
 
-### 2. Comparison (18 functions)
+### 2. Comparison (19 functions)
 
 Compare dates and check for equality or relative ordering.
 
@@ -126,6 +126,7 @@ Compare dates and check for equality or relative ordering.
 - `isDate` - Check if a value is a Date object instance
 - `isValid` - Check if a date is valid
 - `isExists` - Check if year, month, and day represent an existing date
+- `isLeapYear` - Check if the year of a date is a leap year
 
 📖 _Detailed documentation_: [Relational](docs/functions/comparison/relational.md) | [Equality](docs/functions/comparison/equality.md) | [Current Time Comparison & Validation](docs/functions/validations/)
 
@@ -143,7 +144,7 @@ Calculate the difference between two dates in specific units.
 
 📖 _Detailed documentation_: [Calculations](docs/functions/difference/calculations.md)
 
-### 4. Getter (8 functions)
+### 4. Getter (9 functions)
 
 Extract specific components from dates.
 
@@ -155,6 +156,7 @@ Extract specific components from dates.
 - `getSeconds` - Get the seconds
 - `getMilliseconds` - Get the milliseconds
 - `getTime` - Get the Unix timestamp
+- `getDaysInMonth` - Get the number of days in the month
 
 📖 _Detailed documentation_: [Extraction](docs/functions/getter/extraction.md)
 

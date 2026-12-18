@@ -880,6 +880,42 @@ export declare function getTime(date: DateInput): number;
  */
 export declare function getYear(date: DateInput): number;
 /**
+ * Get the number of days in the month of the given date.
+ *
+ * This function validates arguments before processing and returns the number of days
+ * in the month of the given date in the local timezone, accounting for leap years.
+ *
+ * @param date - The Date object, timestamp, or ISO 8601 string
+ * @returns The number of days in the month (28-31), or NaN if the input is invalid
+ *
+ * @example
+ * ```typescript
+ * // 31-day month
+ * const result = getDaysInMonth(new Date(2025, 0, 15));
+ * // Returns: 31
+ *
+ * // February in a leap year
+ * const result2 = getDaysInMonth(new Date(2024, 1, 10));
+ * // Returns: 29
+ *
+ * // February in a common year
+ * const result3 = getDaysInMonth(new Date(2023, 1, 10));
+ * // Returns: 28
+ *
+ * // Invalid date returns NaN
+ * const result4 = getDaysInMonth(new Date("invalid"));
+ * // Returns: NaN
+ * ```
+ *
+ * @remarks
+ * - Validates arguments before conversion (consistent with library patterns)
+ * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
+ * - Uses the local timezone to determine the month and year
+ * - Follows the proleptic Gregorian calendar, including years 0-99 and negative years
+ * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity, invalid strings
+ */
+export declare function getDaysInMonth(date: DateInput): number;
+/**
  * Set the year of the given date.
  *
  * This function validates arguments before processing and returns a new Date instance
@@ -1807,6 +1843,47 @@ export declare function isDate(value: unknown): value is Date;
  * - Immutable: does not modify any input values
  */
 export declare function isExists(year: number, month: number, day: number): boolean;
+/**
+ * Check if the year of the given date is a leap year.
+ *
+ * This function validates arguments before processing and checks whether the year of
+ * the given date in the local timezone is a leap year in the Gregorian calendar.
+ *
+ * @param date - The Date object, timestamp, or ISO 8601 string
+ * @returns True if the year is a leap year, false otherwise or if the input is invalid
+ *
+ * @example
+ * ```typescript
+ * // Divisible by 4, not a century year
+ * const result = isLeapYear(new Date(2024, 0, 1));
+ * // Returns: true
+ *
+ * // Century year divisible by 400
+ * const result2 = isLeapYear(new Date(2000, 0, 1));
+ * // Returns: true
+ *
+ * // Century year not divisible by 400
+ * const result3 = isLeapYear(new Date(1900, 0, 1));
+ * // Returns: false
+ *
+ * // A number is a timestamp, not a year: 2024 ms after the Unix epoch
+ * const result4 = isLeapYear(2024);
+ * // Returns: false
+ *
+ * // Invalid date returns false
+ * const result5 = isLeapYear(new Date("invalid"));
+ * // Returns: false
+ * ```
+ *
+ * @remarks
+ * - Validates arguments before conversion (consistent with library patterns)
+ * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
+ * - A number argument is a timestamp, not a year
+ * - Uses the local timezone to determine the year
+ * - Follows the proleptic Gregorian calendar: year 0 (1 BC) is a leap year
+ * - Returns false for: Invalid Date, NaN, Infinity, -Infinity, invalid strings
+ */
+export declare function isLeapYear(date: DateInput): boolean;
 /**
  * Check if the given value is a valid Date, timestamp, or ISO 8601 string.
  *
