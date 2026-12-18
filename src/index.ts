@@ -1,4 +1,5 @@
 export * from "./addDays";
+export * from "./addWeeks";
 export * from "./addHours";
 export * from "./addMilliseconds";
 export * from "./addMinutes";
@@ -38,6 +39,7 @@ export * from "./isLeapYear";
 export * from "./isValid";
 export * from "./parse";
 export * from "./subDays";
+export * from "./subWeeks";
 export * from "./subHours";
 export * from "./subMilliseconds";
 export * from "./subMinutes";
