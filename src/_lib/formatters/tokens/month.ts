@@ -1,8 +1,8 @@
 import { Formatter } from "../../../types";
 import { getMonthName } from "../../localeHelpers";
 
-export const formatMonth: Formatter = (date, token, locale) => {
-  const month = date.getMonth(); // 0–11
+export const formatMonth: Formatter = (fields, token, locale) => {
+  const month = fields.month;
 
   switch (token) {
     case "M":

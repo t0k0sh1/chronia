@@ -1,8 +1,8 @@
 import { Formatter } from "../../../types";
 import { getEraName } from "../../localeHelpers";
 
-export const formatEra: Formatter = (date, token, locale) => {
-  const rawYear = date.getFullYear();
+export const formatEra: Formatter = (fields, token, locale) => {
+  const rawYear = fields.year;
   const era = rawYear > 0 ? 1 : 0;
 
   switch (token) {

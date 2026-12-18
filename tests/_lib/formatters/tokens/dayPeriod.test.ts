@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatDayPeriod } from "../../../../src/_lib/formatters/tokens/dayPeriod";
+import { format } from "../../../../src/format";
 import { Locale } from "../../../../src/types";
 
 const mockLocale: Locale = {
@@ -59,14 +59,14 @@ const mockLocale: Locale = {
   },
 };
 
-describe("formatDayPeriod", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format AM with 'a' token (no locale)", () => {
       // Arrange
       const date = new Date(2025, 0, 1, 0); // midnight
 
       // Act
-      const result = formatDayPeriod(date, "a");
+      const result = format(date, "a");
 
       // Assert
       expect(result).toBe("AM");
@@ -77,7 +77,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 12); // noon
 
       // Act
-      const result = formatDayPeriod(date, "a");
+      const result = format(date, "a");
 
       // Assert
       expect(result).toBe("PM");
@@ -88,7 +88,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatDayPeriod(date, "a", mockLocale);
+      const result = format(date, "a", mockLocale);
 
       // Assert
       expect(result).toBe("AM");
@@ -99,7 +99,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatDayPeriod(date, "aa", mockLocale);
+      const result = format(date, "aa", mockLocale);
 
       // Assert
       expect(result).toBe("AM");
@@ -110,7 +110,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatDayPeriod(date, "aaa", mockLocale);
+      const result = format(date, "aaa", mockLocale);
 
       // Assert
       expect(result).toBe("am");
@@ -121,7 +121,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 15);
 
       // Act
-      const result = formatDayPeriod(date, "aaa", mockLocale);
+      const result = format(date, "aaa", mockLocale);
 
       // Assert
       expect(result).toBe("pm");
@@ -132,7 +132,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatDayPeriod(date, "aaaa", mockLocale);
+      const result = format(date, "aaaa", mockLocale);
 
       // Assert
       expect(result).toBe("午前");
@@ -143,7 +143,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 15);
 
       // Act
-      const result = formatDayPeriod(date, "aaaa", mockLocale);
+      const result = format(date, "aaaa", mockLocale);
 
       // Assert
       expect(result).toBe("午後");
@@ -154,7 +154,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatDayPeriod(date, "aaaaa", mockLocale);
+      const result = format(date, "aaaaa", mockLocale);
 
       // Assert
       expect(result).toBe("a");
@@ -165,7 +165,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 15);
 
       // Act
-      const result = formatDayPeriod(date, "aaaaa", mockLocale);
+      const result = format(date, "aaaaa", mockLocale);
 
       // Assert
       expect(result).toBe("p");
@@ -178,8 +178,8 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 0);
 
       // Act
-      const resultA = formatDayPeriod(date, "a");
-      const resultAAAA = formatDayPeriod(date, "aaaa", mockLocale);
+      const resultA = format(date, "a");
+      const resultAAAA = format(date, "aaaa", mockLocale);
 
       // Assert
       expect(resultA).toBe("AM");
@@ -191,8 +191,8 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 11);
 
       // Act
-      const resultA = formatDayPeriod(date, "a");
-      const resultAAAA = formatDayPeriod(date, "aaaa", mockLocale);
+      const resultA = format(date, "a");
+      const resultAAAA = format(date, "aaaa", mockLocale);
 
       // Assert
       expect(resultA).toBe("AM");
@@ -204,8 +204,8 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 12);
 
       // Act
-      const resultA = formatDayPeriod(date, "a");
-      const resultAAAA = formatDayPeriod(date, "aaaa", mockLocale);
+      const resultA = format(date, "a");
+      const resultAAAA = format(date, "aaaa", mockLocale);
 
       // Assert
       expect(resultA).toBe("PM");
@@ -217,8 +217,8 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 23);
 
       // Act
-      const resultA = formatDayPeriod(date, "a");
-      const resultAAAA = formatDayPeriod(date, "aaaa", mockLocale);
+      const resultA = format(date, "a");
+      const resultAAAA = format(date, "aaaa", mockLocale);
 
       // Assert
       expect(resultA).toBe("PM");
@@ -230,7 +230,7 @@ describe("formatDayPeriod", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatDayPeriod(date, "aaaaaa", mockLocale);
+      const result = format(date, "aaaaaa", mockLocale);
 
       // Assert
       expect(result).toBe("AM");

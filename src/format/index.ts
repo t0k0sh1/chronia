@@ -1,5 +1,6 @@
 import { tokenize } from "../_lib/tokenize";
 import { formatters } from "../_lib/formatters";
+import { localDateFields } from "../_lib/formatters/dateFields";
 import { Locale } from "../types";
 
 /**
@@ -38,11 +39,12 @@ function compileFormatter(pattern: string): CompiledFormatter {
         return "Invalid Date";
       }
 
+      const fields = localDateFields(date);
       let result = "";
       for (const token of tokens) {
         const handler = formatters[token[0]];
         if (handler) {
-          result += handler(date, token, locale);
+          result += handler(fields, token, locale);
         } else {
           // Handle escaped quotes and literal text
           if (token === "''") {

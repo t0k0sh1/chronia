@@ -1,8 +1,8 @@
 import { Formatter } from "../../../types";
 import { getDayPeriod } from "../../localeHelpers";
 
-export const formatDayPeriod: Formatter = (date, token, locale) => {
-  const hours = date.getHours();
+export const formatDayPeriod: Formatter = (fields, token, locale) => {
+  const hours = fields.hours;
   const period: "am" | "pm" = hours < 12 ? "am" : "pm";
 
   switch (token) {

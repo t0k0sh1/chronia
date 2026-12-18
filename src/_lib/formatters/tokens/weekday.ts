@@ -1,8 +1,8 @@
 import { Formatter } from "../../../types";
 import { getWeekdayName } from "../../localeHelpers";
 
-export const formatWeekday: Formatter = (date, token, locale) => {
-  const weekday = date.getDay(); // 0 = Sunday, 6 = Saturday
+export const formatWeekday: Formatter = (fields, token, locale) => {
+  const weekday = fields.weekday;
 
   switch (token) {
     case "EEE":

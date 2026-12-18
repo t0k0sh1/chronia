@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatMonth } from "../../../../src/_lib/formatters/tokens/month";
+import { format } from "../../../../src/format";
 import { Locale } from "../../../../src/types";
 
 const mockLocale: Locale = {
@@ -59,14 +59,14 @@ const mockLocale: Locale = {
   },
 };
 
-describe("formatMonth", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format month with 'M' token (no padding, no locale)", () => {
       // Arrange
       const date = new Date(2025, 8, 1); // September (month 8, displays as 9)
 
       // Act
-      const result = formatMonth(date, "M");
+      const result = format(date, "M");
 
       // Assert
       expect(result).toBe("9");
@@ -77,7 +77,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1); // January (month 0, displays as 01)
 
       // Act
-      const result = formatMonth(date, "MM");
+      const result = format(date, "MM");
 
       // Assert
       expect(result).toBe("01");
@@ -88,7 +88,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1); // January
 
       // Act
-      const result = formatMonth(date, "MMM", mockLocale);
+      const result = format(date, "MMM", mockLocale);
 
       // Assert
       expect(result).toBe("Jan");
@@ -99,7 +99,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 1, 1); // February
 
       // Act
-      const result = formatMonth(date, "MMMM", mockLocale);
+      const result = format(date, "MMMM", mockLocale);
 
       // Assert
       expect(result).toBe("February");
@@ -110,7 +110,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 1, 1); // February
 
       // Act
-      const result = formatMonth(date, "MMMMM", mockLocale);
+      const result = format(date, "MMMMM", mockLocale);
 
       // Assert
       expect(result).toBe("F");
@@ -121,7 +121,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 11, 1); // December
 
       // Act
-      const result = formatMonth(date, "MMM", mockLocale);
+      const result = format(date, "MMM", mockLocale);
 
       // Assert
       expect(result).toBe("Dec");
@@ -132,7 +132,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1); // January
 
       // Act
-      const result = formatMonth(date, "MMMM", mockLocale);
+      const result = format(date, "MMMM", mockLocale);
 
       // Assert
       expect(result).toBe("January");
@@ -143,7 +143,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1); // January
 
       // Act
-      const result = formatMonth(date, "MMMMM", mockLocale);
+      const result = format(date, "MMMMM", mockLocale);
 
       // Assert
       expect(result).toBe("J");
@@ -154,7 +154,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1); // January
 
       // Act
-      const result = formatMonth(date, "M", mockLocale);
+      const result = format(date, "M", mockLocale);
 
       // Assert
       expect(result).toBe("1");
@@ -165,7 +165,7 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1); // January
 
       // Act
-      const result = formatMonth(date, "MM", mockLocale);
+      const result = format(date, "MM", mockLocale);
 
       // Assert
       expect(result).toBe("01");
@@ -178,9 +178,9 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1);
 
       // Act
-      const resultM = formatMonth(date, "M");
-      const resultMM = formatMonth(date, "MM");
-      const resultMMM = formatMonth(date, "MMM", mockLocale);
+      const resultM = format(date, "M");
+      const resultMM = format(date, "MM");
+      const resultMMM = format(date, "MMM", mockLocale);
 
       // Assert
       expect(resultM).toBe("1");
@@ -193,9 +193,9 @@ describe("formatMonth", () => {
       const date = new Date(2025, 11, 1);
 
       // Act
-      const resultM = formatMonth(date, "M");
-      const resultMM = formatMonth(date, "MM");
-      const resultMMM = formatMonth(date, "MMM", mockLocale);
+      const resultM = format(date, "M");
+      const resultMM = format(date, "MM");
+      const resultMMM = format(date, "MMM", mockLocale);
 
       // Assert
       expect(resultM).toBe("12");
@@ -208,23 +208,10 @@ describe("formatMonth", () => {
       const date = new Date(2025, 0, 1);
 
       // Act
-      const result = formatMonth(date, "MMMMMM", mockLocale);
+      const result = format(date, "MMMMMM", mockLocale);
 
       // Assert
       expect(result).toBe("1");
-    });
-  });
-
-  describe("invalid inputs", () => {
-    it("should return 'NaN' for Invalid Date", () => {
-      // Arrange
-      const invalidDate = new Date("invalid");
-
-      // Act
-      const result = formatMonth(invalidDate, "M");
-
-      // Assert
-      expect(result).toBe("NaN");
     });
   });
 });

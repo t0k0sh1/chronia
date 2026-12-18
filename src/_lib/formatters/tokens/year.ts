@@ -1,7 +1,7 @@
 import { Formatter } from "../../../types";
 
-export const formatYear: Formatter = (date, token) => {
-  const rawYear = date.getFullYear();
+export const formatYear: Formatter = (fields, token) => {
+  const rawYear = fields.year;
   const displayYear = rawYear > 0 ? rawYear : Math.abs(rawYear) + 1;
   const yearStr = String(displayYear);
 

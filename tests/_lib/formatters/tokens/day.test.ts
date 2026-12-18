@@ -1,14 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { formatDay } from "../../../../src/_lib/formatters/tokens/day";
+import { format } from "../../../../src/format";
 
-describe("formatDay", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format single-digit day with 'd' token (no padding)", () => {
       // Arrange
       const date = new Date(2025, 0, 9);
 
       // Act
-      const result = formatDay(date, "d");
+      const result = format(date, "d");
 
       // Assert
       expect(result).toBe("9");
@@ -19,7 +19,7 @@ describe("formatDay", () => {
       const date = new Date(2025, 0, 9);
 
       // Act
-      const result = formatDay(date, "dd");
+      const result = format(date, "dd");
 
       // Assert
       expect(result).toBe("09");
@@ -30,7 +30,7 @@ describe("formatDay", () => {
       const date = new Date(2025, 0, 15);
 
       // Act
-      const result = formatDay(date, "d");
+      const result = format(date, "d");
 
       // Assert
       expect(result).toBe("15");
@@ -41,7 +41,7 @@ describe("formatDay", () => {
       const date = new Date(2025, 0, 15);
 
       // Act
-      const result = formatDay(date, "dd");
+      const result = format(date, "dd");
 
       // Assert
       expect(result).toBe("15");
@@ -54,8 +54,8 @@ describe("formatDay", () => {
       const date = new Date(2025, 0, 1);
 
       // Act
-      const resultD = formatDay(date, "d");
-      const resultDD = formatDay(date, "dd");
+      const resultD = format(date, "d");
+      const resultDD = format(date, "dd");
 
       // Assert
       expect(resultD).toBe("1");
@@ -67,8 +67,8 @@ describe("formatDay", () => {
       const date = new Date(2025, 0, 31);
 
       // Act
-      const resultD = formatDay(date, "d");
-      const resultDD = formatDay(date, "dd");
+      const resultD = format(date, "d");
+      const resultDD = format(date, "dd");
 
       // Assert
       expect(resultD).toBe("31");
@@ -80,25 +80,12 @@ describe("formatDay", () => {
       const date = new Date(2024, 1, 29);
 
       // Act
-      const resultD = formatDay(date, "d");
-      const resultDD = formatDay(date, "dd");
+      const resultD = format(date, "d");
+      const resultDD = format(date, "dd");
 
       // Assert
       expect(resultD).toBe("29");
       expect(resultDD).toBe("29");
-    });
-  });
-
-  describe("invalid inputs", () => {
-    it("should return 'NaN' for Invalid Date", () => {
-      // Arrange
-      const invalidDate = new Date("invalid");
-
-      // Act
-      const result = formatDay(invalidDate, "d");
-
-      // Assert
-      expect(result).toBe("NaN");
     });
   });
 });

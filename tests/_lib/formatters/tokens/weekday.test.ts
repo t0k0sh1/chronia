@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatWeekday } from "../../../../src/_lib/formatters/tokens/weekday";
+import { format } from "../../../../src/format";
 import { Locale } from "../../../../src/types";
 
 const mockLocale: Locale = {
@@ -59,14 +59,14 @@ const mockLocale: Locale = {
   },
 };
 
-describe("formatWeekday", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format weekday with 'E' token (abbreviated, no locale)", () => {
       // Arrange
       const sunday = new Date(2025, 0, 5); // 2025-01-05 = Sunday
 
       // Act
-      const result = formatWeekday(sunday, "E");
+      const result = format(sunday, "E");
 
       // Assert
       expect(result).toBe("Sun");
@@ -77,7 +77,7 @@ describe("formatWeekday", () => {
       const monday = new Date(2025, 0, 6); // Monday
 
       // Act
-      const result = formatWeekday(monday, "EEE");
+      const result = format(monday, "EEE");
 
       // Assert
       expect(result).toBe("Mon");
@@ -88,7 +88,7 @@ describe("formatWeekday", () => {
       const tuesday = new Date(2025, 0, 7); // Tuesday
 
       // Act
-      const result = formatWeekday(tuesday, "EEEE");
+      const result = format(tuesday, "EEEE");
 
       // Assert
       expect(result).toBe("Tuesday");
@@ -99,7 +99,7 @@ describe("formatWeekday", () => {
       const wednesday = new Date(2025, 0, 8); // Wednesday
 
       // Act
-      const result = formatWeekday(wednesday, "EEEEE");
+      const result = format(wednesday, "EEEEE");
 
       // Assert
       expect(result).toBe("W");
@@ -110,7 +110,7 @@ describe("formatWeekday", () => {
       const thursday = new Date(2025, 0, 9); // Thursday
 
       // Act
-      const result = formatWeekday(thursday, "E", mockLocale);
+      const result = format(thursday, "E", mockLocale);
 
       // Assert
       expect(result).toBe("Thu");
@@ -121,7 +121,7 @@ describe("formatWeekday", () => {
       const friday = new Date(2025, 0, 10); // Friday
 
       // Act
-      const result = formatWeekday(friday, "EEEE", mockLocale);
+      const result = format(friday, "EEEE", mockLocale);
 
       // Assert
       expect(result).toBe("Friday");
@@ -132,7 +132,7 @@ describe("formatWeekday", () => {
       const saturday = new Date(2025, 0, 11); // Saturday
 
       // Act
-      const result = formatWeekday(saturday, "EEEEE", mockLocale);
+      const result = format(saturday, "EEEEE", mockLocale);
 
       // Assert
       expect(result).toBe("S");
@@ -145,9 +145,9 @@ describe("formatWeekday", () => {
       const sunday = new Date(2025, 0, 5); // Sunday
 
       // Act
-      const resultAbbr = formatWeekday(sunday, "E");
-      const resultWide = formatWeekday(sunday, "EEEE");
-      const resultNarrow = formatWeekday(sunday, "EEEEE");
+      const resultAbbr = format(sunday, "E");
+      const resultWide = format(sunday, "EEEE");
+      const resultNarrow = format(sunday, "EEEEE");
 
       // Assert
       expect(resultAbbr).toBe("Sun");
@@ -160,9 +160,9 @@ describe("formatWeekday", () => {
       const saturday = new Date(2025, 0, 11); // Saturday
 
       // Act
-      const resultAbbr = formatWeekday(saturday, "E");
-      const resultWide = formatWeekday(saturday, "EEEE");
-      const resultNarrow = formatWeekday(saturday, "EEEEE");
+      const resultAbbr = format(saturday, "E");
+      const resultWide = format(saturday, "EEEE");
+      const resultNarrow = format(saturday, "EEEEE");
 
       // Assert
       expect(resultAbbr).toBe("Sat");
@@ -175,7 +175,7 @@ describe("formatWeekday", () => {
       const sunday = new Date(2025, 0, 5);
 
       // Act
-      const result = formatWeekday(sunday, "EEEEEE", mockLocale);
+      const result = format(sunday, "EEEEEE", mockLocale);
 
       // Assert
       expect(result).toBe("Sun");
