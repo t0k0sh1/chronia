@@ -38,6 +38,7 @@ Chronia provides a comprehensive suite of date arithmetic functions that allow y
 | ------------------------------------------- | --------------------------------------------------------------- | ---------------- |
 | [`diffYears`](./diffYears.md)               | Calculates the difference in complete years between two dates   | Integer or `NaN` |
 | [`diffMonths`](./diffMonths.md)             | Calculates the difference in complete months between two dates  | Integer or `NaN` |
+| [`diffWeeks`](./diffWeeks.md)               | Calculates the difference in calendar weeks between two dates   | Integer or `NaN` |
 | [`diffDays`](./diffDays.md)                 | Calculates the difference in complete days between two dates    | Integer or `NaN` |
 | [`diffHours`](./diffHours.md)               | Calculates the difference in complete hours between two dates   | Integer or `NaN` |
 | [`diffMinutes`](./diffMinutes.md)           | Calculates the difference in complete minutes between two dates | Integer or `NaN` |
