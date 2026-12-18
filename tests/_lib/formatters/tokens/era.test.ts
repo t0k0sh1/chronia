@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatEra } from "../../../../src/_lib/formatters/tokens/era";
+import { format } from "../../../../src/format";
 import { Locale } from "../../../../src/types";
 
 const EMPTY_MONTHS = ["", "", "", "", "", "", "", "", "", "", "", ""] as const;
@@ -28,7 +28,7 @@ const mockLocale: Locale = {
   },
 };
 
-describe("formatEra", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format AD era with 'G' token (abbreviated)", () => {
       // Arrange
@@ -36,7 +36,7 @@ describe("formatEra", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatEra(date, "G");
+      const result = format(date, "G");
 
       // Assert
       expect(result).toBe("AD");
@@ -48,7 +48,7 @@ describe("formatEra", () => {
       date.setFullYear(0);
 
       // Act
-      const result = formatEra(date, "G");
+      const result = format(date, "G");
 
       // Assert
       expect(result).toBe("BC");
@@ -60,7 +60,7 @@ describe("formatEra", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatEra(date, "G", mockLocale);
+      const result = format(date, "G", mockLocale);
 
       // Assert
       expect(result).toBe("AD");
@@ -72,7 +72,7 @@ describe("formatEra", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatEra(date, "GGGG", mockLocale);
+      const result = format(date, "GGGG", mockLocale);
 
       // Assert
       expect(result).toBe("Anno Domini");
@@ -84,7 +84,7 @@ describe("formatEra", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatEra(date, "GGGGG", mockLocale);
+      const result = format(date, "GGGGG", mockLocale);
 
       // Assert
       expect(result).toBe("A");
@@ -98,7 +98,7 @@ describe("formatEra", () => {
       date.setFullYear(0);
 
       // Act
-      const result = formatEra(date, "G", mockLocale);
+      const result = format(date, "G", mockLocale);
 
       // Assert
       expect(result).toBe("BC");
@@ -110,9 +110,9 @@ describe("formatEra", () => {
       date.setFullYear(-1);
 
       // Act
-      const resultG = formatEra(date, "G", mockLocale);
-      const resultGGGG = formatEra(date, "GGGG", mockLocale);
-      const resultGGGGG = formatEra(date, "GGGGG", mockLocale);
+      const resultG = format(date, "G", mockLocale);
+      const resultGGGG = format(date, "GGGG", mockLocale);
+      const resultGGGGG = format(date, "GGGGG", mockLocale);
 
       // Assert
       expect(resultG).toBe("BC");
@@ -126,7 +126,7 @@ describe("formatEra", () => {
       date.setFullYear(1);
 
       // Act
-      const result = formatEra(date, "G");
+      const result = format(date, "G");
 
       // Assert
       expect(result).toBe("AD");

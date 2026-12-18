@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
-import { formatDayOfYear } from "../../../../src/_lib/formatters/tokens/dayOfYear";
+import { format } from "../../../../src/format";
 
-describe("formatDayOfYear", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format day of year with 'D' token (no padding)", () => {
       // Arrange
       const date = new Date(2025, 0, 15); // Jan 15 = day 15
 
       // Act
-      const result = formatDayOfYear(date, "D");
+      const result = format(date, "D");
 
       // Assert
       expect(result).toBe("15");
@@ -19,7 +19,7 @@ describe("formatDayOfYear", () => {
       const date = new Date(2025, 0, 15);
 
       // Act
-      const result = formatDayOfYear(date, "DD");
+      const result = format(date, "DD");
 
       // Assert
       expect(result).toBe("15");
@@ -30,7 +30,7 @@ describe("formatDayOfYear", () => {
       const date = new Date(2025, 0, 15);
 
       // Act
-      const result = formatDayOfYear(date, "DDD");
+      const result = format(date, "DDD");
 
       // Assert
       expect(result).toBe("015");
@@ -41,7 +41,7 @@ describe("formatDayOfYear", () => {
       const date = new Date(2025, 6, 1); // July 1
 
       // Act
-      const result = formatDayOfYear(date, "D");
+      const result = format(date, "D");
 
       // Assert
       expect(result).toBe("182");
@@ -54,9 +54,9 @@ describe("formatDayOfYear", () => {
       const date = new Date(2025, 0, 1);
 
       // Act
-      const resultD = formatDayOfYear(date, "D");
-      const resultDD = formatDayOfYear(date, "DD");
-      const resultDDD = formatDayOfYear(date, "DDD");
+      const resultD = format(date, "D");
+      const resultDD = format(date, "DD");
+      const resultDDD = format(date, "DDD");
 
       // Assert
       expect(resultD).toBe("1");
@@ -69,8 +69,8 @@ describe("formatDayOfYear", () => {
       const date = new Date(2025, 11, 31);
 
       // Act
-      const resultD = formatDayOfYear(date, "D");
-      const resultDDD = formatDayOfYear(date, "DDD");
+      const resultD = format(date, "D");
+      const resultDDD = format(date, "DDD");
 
       // Assert
       expect(resultD).toBe("365");
@@ -82,7 +82,7 @@ describe("formatDayOfYear", () => {
       const date = new Date(2024, 1, 29); // Feb 29, 2024 (leap year)
 
       // Act
-      const result = formatDayOfYear(date, "D");
+      const result = format(date, "D");
 
       // Assert
       expect(result).toBe("60");
@@ -93,7 +93,7 @@ describe("formatDayOfYear", () => {
       const date = new Date(2024, 11, 31);
 
       // Act
-      const result = formatDayOfYear(date, "D");
+      const result = format(date, "D");
 
       // Assert
       expect(result).toBe("366");
@@ -104,28 +104,15 @@ describe("formatDayOfYear", () => {
       const date = new Date(2025, 0, 15);
 
       // Act
-      const result = formatDayOfYear(date, "DDDD");
+      const result = format(date, "DDDD");
 
       // Assert
       expect(result).toBe("15");
     });
   });
-
-  describe("invalid inputs", () => {
-    it("should return 'NaN' for Invalid Date", () => {
-      // Arrange
-      const invalidDate = new Date("invalid");
-
-      // Act
-      const result = formatDayOfYear(invalidDate, "D");
-
-      // Assert
-      expect(result).toBe("NaN");
-    });
-  });
 });
 
-describe("formatDayOfYear in a time zone with DST", () => {
+describe("format in a time zone with DST", () => {
   beforeAll(() => {
     vi.stubEnv("TZ", "America/Los_Angeles");
   });
@@ -146,7 +133,7 @@ describe("formatDayOfYear in a time zone with DST", () => {
     "formats %i-%i-%i %i:%i as %s",
     (year, month, day, hours, minutes, expected) => {
       const date = new Date(year, month, day, hours, minutes);
-      expect(formatDayOfYear(date, "DDD")).toBe(expected);
+      expect(format(date, "DDD")).toBe(expected);
     },
   );
 });

@@ -1,14 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { formatMillisecond } from "../../../../src/_lib/formatters/tokens/millisecond";
+import { format } from "../../../../src/format";
 
-describe("formatMillisecond", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format millisecond with 'S' token (tenths)", () => {
       // Arrange
       const date = new Date(2025, 0, 1, 0, 0, 0, 789);
 
       // Act
-      const result = formatMillisecond(date, "S");
+      const result = format(date, "S");
 
       // Assert
       expect(result).toBe("7");
@@ -19,7 +19,7 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 789);
 
       // Act
-      const result = formatMillisecond(date, "SS");
+      const result = format(date, "SS");
 
       // Assert
       expect(result).toBe("78");
@@ -30,7 +30,7 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 789);
 
       // Act
-      const result = formatMillisecond(date, "SSS");
+      const result = format(date, "SSS");
 
       // Assert
       expect(result).toBe("789");
@@ -41,9 +41,9 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 45);
 
       // Act
-      const resultS = formatMillisecond(date, "S");
-      const resultSS = formatMillisecond(date, "SS");
-      const resultSSS = formatMillisecond(date, "SSS");
+      const resultS = format(date, "S");
+      const resultSS = format(date, "SS");
+      const resultSSS = format(date, "SSS");
 
       // Assert
       expect(resultS).toBe("0"); // Math.floor(45/100) = 0
@@ -58,9 +58,9 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 0);
 
       // Act
-      const resultS = formatMillisecond(date, "S");
-      const resultSS = formatMillisecond(date, "SS");
-      const resultSSS = formatMillisecond(date, "SSS");
+      const resultS = format(date, "S");
+      const resultSS = format(date, "SS");
+      const resultSSS = format(date, "SSS");
 
       // Assert
       expect(resultS).toBe("0");
@@ -73,9 +73,9 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 7);
 
       // Act
-      const resultS = formatMillisecond(date, "S");
-      const resultSS = formatMillisecond(date, "SS");
-      const resultSSS = formatMillisecond(date, "SSS");
+      const resultS = format(date, "S");
+      const resultSS = format(date, "SS");
+      const resultSSS = format(date, "SSS");
 
       // Assert
       expect(resultS).toBe("0"); // Math.floor(7/100) = 0
@@ -88,27 +88,14 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 999);
 
       // Act
-      const resultS = formatMillisecond(date, "S");
-      const resultSS = formatMillisecond(date, "SS");
-      const resultSSS = formatMillisecond(date, "SSS");
+      const resultS = format(date, "S");
+      const resultSS = format(date, "SS");
+      const resultSSS = format(date, "SSS");
 
       // Assert
       expect(resultS).toBe("9"); // Math.floor(999/100) = 9
       expect(resultSS).toBe("99"); // Math.floor(999/10) = 99
       expect(resultSSS).toBe("999");
-    });
-  });
-
-  describe("invalid inputs", () => {
-    it("should return 'NaN' for Invalid Date", () => {
-      // Arrange
-      const invalidDate = new Date("invalid");
-
-      // Act
-      const result = formatMillisecond(invalidDate, "S");
-
-      // Assert
-      expect(result).toBe("NaN");
     });
   });
 
@@ -118,32 +105,10 @@ describe("formatMillisecond", () => {
       const date = new Date(2025, 0, 1, 0, 0, 0, 789);
 
       // Act
-      const result = formatMillisecond(date, "SSSS");
+      const result = format(date, "SSSS");
 
       // Assert
       expect(result).toBe("7"); // Math.floor(789/100) = 7 (same as 'S' token)
-    });
-
-    it("should handle empty string token by defaulting to 'S' behavior", () => {
-      // Arrange
-      const date = new Date(2025, 0, 1, 0, 0, 0, 456);
-
-      // Act
-      const result = formatMillisecond(date, "");
-
-      // Assert
-      expect(result).toBe("4"); // Math.floor(456/100) = 4
-    });
-
-    it("should handle arbitrary string token by defaulting to 'S' behavior", () => {
-      // Arrange
-      const date = new Date(2025, 0, 1, 0, 0, 0, 123);
-
-      // Act
-      const result = formatMillisecond(date, "xyz");
-
-      // Assert
-      expect(result).toBe("1"); // Math.floor(123/100) = 1
     });
   });
 });

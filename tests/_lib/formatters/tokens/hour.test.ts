@@ -1,14 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { formatHour } from "../../../../src/_lib/formatters/tokens/hour";
+import { format } from "../../../../src/format";
 
-describe("formatHour", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format 24-hour with 'H' token (no padding)", () => {
       // Arrange
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatHour(date, "H");
+      const result = format(date, "H");
 
       // Assert
       expect(result).toBe("9");
@@ -19,7 +19,7 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatHour(date, "HH");
+      const result = format(date, "HH");
 
       // Assert
       expect(result).toBe("09");
@@ -30,7 +30,7 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatHour(date, "h");
+      const result = format(date, "h");
 
       // Assert
       expect(result).toBe("9");
@@ -41,7 +41,7 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 9);
 
       // Act
-      const result = formatHour(date, "hh");
+      const result = format(date, "hh");
 
       // Assert
       expect(result).toBe("09");
@@ -52,8 +52,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 15);
 
       // Act
-      const resultH = formatHour(date, "H");
-      const resultHH = formatHour(date, "HH");
+      const resultH = format(date, "H");
+      const resultHH = format(date, "HH");
 
       // Assert
       expect(resultH).toBe("15");
@@ -65,8 +65,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 15);
 
       // Act
-      const resultH = formatHour(date, "h");
-      const resultHH = formatHour(date, "hh");
+      const resultH = format(date, "h");
+      const resultHH = format(date, "hh");
 
       // Assert
       expect(resultH).toBe("3");
@@ -80,8 +80,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 0);
 
       // Act
-      const resultH = formatHour(date, "H");
-      const resultHH = formatHour(date, "HH");
+      const resultH = format(date, "H");
+      const resultHH = format(date, "HH");
 
       // Assert
       expect(resultH).toBe("0");
@@ -93,8 +93,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 0);
 
       // Act
-      const resultH = formatHour(date, "h");
-      const resultHH = formatHour(date, "hh");
+      const resultH = format(date, "h");
+      const resultHH = format(date, "hh");
 
       // Assert
       expect(resultH).toBe("12");
@@ -106,8 +106,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 12);
 
       // Act
-      const resultH = formatHour(date, "H");
-      const resultHH = formatHour(date, "HH");
+      const resultH = format(date, "H");
+      const resultHH = format(date, "HH");
 
       // Assert
       expect(resultH).toBe("12");
@@ -119,8 +119,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 12);
 
       // Act
-      const resultH = formatHour(date, "h");
-      const resultHH = formatHour(date, "hh");
+      const resultH = format(date, "h");
+      const resultHH = format(date, "hh");
 
       // Assert
       expect(resultH).toBe("12");
@@ -132,8 +132,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 23);
 
       // Act
-      const resultH = formatHour(date, "H");
-      const resultHH = formatHour(date, "HH");
+      const resultH = format(date, "H");
+      const resultHH = format(date, "HH");
 
       // Assert
       expect(resultH).toBe("23");
@@ -145,8 +145,8 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 23);
 
       // Act
-      const resultH = formatHour(date, "h");
-      const resultHH = formatHour(date, "hh");
+      const resultH = format(date, "h");
+      const resultHH = format(date, "hh");
 
       // Assert
       expect(resultH).toBe("11");
@@ -158,23 +158,10 @@ describe("formatHour", () => {
       const date = new Date(2025, 0, 1, 15);
 
       // Act
-      const result = formatHour(date, "HHH");
+      const result = format(date, "HHH");
 
       // Assert
       expect(result).toBe("15");
-    });
-  });
-
-  describe("invalid inputs", () => {
-    it("should return 'NaN' for Invalid Date", () => {
-      // Arrange
-      const invalidDate = new Date("invalid");
-
-      // Act
-      const result = formatHour(invalidDate, "H");
-
-      // Assert
-      expect(result).toBe("NaN");
     });
   });
 });

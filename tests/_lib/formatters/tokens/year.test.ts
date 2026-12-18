@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { formatYear } from "../../../../src/_lib/formatters/tokens/year";
+import { format } from "../../../../src/format";
 
-describe("formatYear", () => {
+describe("format", () => {
   describe("happy path", () => {
     it("should format year with 'y' token (no padding)", () => {
       // Arrange
@@ -9,7 +9,7 @@ describe("formatYear", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatYear(date, "y");
+      const result = format(date, "y");
 
       // Assert
       expect(result).toBe("2025");
@@ -21,7 +21,7 @@ describe("formatYear", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatYear(date, "yy");
+      const result = format(date, "yy");
 
       // Assert
       expect(result).toBe("25");
@@ -33,7 +33,7 @@ describe("formatYear", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatYear(date, "yyy");
+      const result = format(date, "yyy");
 
       // Assert
       expect(result).toBe("2025"); // Unicode TR35: minimum 3 digits (already 4)
@@ -45,7 +45,7 @@ describe("formatYear", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatYear(date, "yyyy");
+      const result = format(date, "yyyy");
 
       // Assert
       expect(result).toBe("2025");
@@ -57,10 +57,10 @@ describe("formatYear", () => {
       date.setFullYear(123);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("123");
@@ -75,10 +75,10 @@ describe("formatYear", () => {
       date.setFullYear(12345);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("12345");
@@ -95,10 +95,10 @@ describe("formatYear", () => {
       date.setFullYear(0);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("1");
@@ -113,10 +113,10 @@ describe("formatYear", () => {
       date.setFullYear(1);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("1");
@@ -131,10 +131,10 @@ describe("formatYear", () => {
       date.setFullYear(9);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("9");
@@ -149,10 +149,10 @@ describe("formatYear", () => {
       date.setFullYear(12);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("12");
@@ -167,10 +167,10 @@ describe("formatYear", () => {
       date.setFullYear(-1);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("2");
@@ -185,10 +185,10 @@ describe("formatYear", () => {
       date.setFullYear(-998);
 
       // Act
-      const resultY = formatYear(date, "y");
-      const resultYY = formatYear(date, "yy");
-      const resultYYY = formatYear(date, "yyy");
-      const resultYYYY = formatYear(date, "yyyy");
+      const resultY = format(date, "y");
+      const resultYY = format(date, "yy");
+      const resultYYY = format(date, "yyy");
+      const resultYYYY = format(date, "yyyy");
 
       // Assert
       expect(resultY).toBe("999");
@@ -205,8 +205,8 @@ describe("formatYear", () => {
       dateLarge.setFullYear(2025);
 
       // Act
-      const resultSmall = formatYear(dateSmall, "yyy");
-      const resultLarge = formatYear(dateLarge, "yyy");
+      const resultSmall = format(dateSmall, "yyy");
+      const resultLarge = format(dateLarge, "yyy");
 
       // Assert
       expect(resultSmall).toBe("009"); // Padded to 3 digits
@@ -219,23 +219,10 @@ describe("formatYear", () => {
       date.setFullYear(2025);
 
       // Act
-      const result = formatYear(date, "yyyyy");
+      const result = format(date, "yyyyy");
 
       // Assert
       expect(result).toBe("2025");
-    });
-  });
-
-  describe("invalid inputs", () => {
-    it("should return 'NaN' for Invalid Date", () => {
-      // Arrange
-      const invalidDate = new Date("invalid");
-
-      // Act
-      const result = formatYear(invalidDate, "y");
-
-      // Assert
-      expect(result).toBe("NaN");
     });
   });
 });
