@@ -88,12 +88,12 @@ describe("getMonth", () => {
       const result = getMonth(timestamp);
 
       // Assert
-      expect(result).toBe(0); // January
+      expect(result).toBe(new Date(0).getMonth());
     });
 
     it("should accept positive timestamp", () => {
       // Arrange: Day after Unix epoch start
-      const timestamp = 86400000; // Jan 2, 1970 (86400000ms = 1 day)
+      const timestamp = new Date(1970, 0, 2).getTime();
 
       // Act
       const result = getMonth(timestamp);
@@ -104,7 +104,7 @@ describe("getMonth", () => {
 
     it("should accept negative timestamp (before Unix epoch)", () => {
       // Arrange: Day before Unix epoch
-      const timestamp = -86400000; // Dec 31, 1969
+      const timestamp = new Date(1969, 11, 31).getTime();
 
       // Act
       const result = getMonth(timestamp);
@@ -333,7 +333,7 @@ describe("getMonth", () => {
   describe("Boundary Value Analysis: Historic Dates", () => {
     it("should handle Unix epoch (January 1970)", () => {
       // Arrange
-      const date = new Date("1970-01-01");
+      const date = new Date("1970-01-01T00:00:00");
 
       // Act
       const result = getMonth(date);
@@ -344,7 +344,7 @@ describe("getMonth", () => {
 
     it("should handle year 1 January", () => {
       // Arrange
-      const date = new Date("0001-01-01");
+      const date = new Date("0001-01-01T00:00:00");
 
       // Act
       const result = getMonth(date);
@@ -355,7 +355,7 @@ describe("getMonth", () => {
 
     it("should handle year 1 December", () => {
       // Arrange
-      const date = new Date("0001-12-31");
+      const date = new Date("0001-12-31T00:00:00");
 
       // Act
       const result = getMonth(date);
@@ -366,7 +366,7 @@ describe("getMonth", () => {
 
     it("should handle year 1776 July (historic significance)", () => {
       // Arrange
-      const date = new Date("1776-07-04");
+      const date = new Date("1776-07-04T00:00:00");
 
       // Act
       const result = getMonth(date);

@@ -93,7 +93,7 @@ describe("getYear", () => {
 
     it("should accept positive timestamp", () => {
       // Arrange: Day after Unix epoch start
-      const timestamp = 86400000; // Jan 2, 1970 (86400000ms = 1 day)
+      const timestamp = new Date(1970, 0, 2).getTime();
 
       // Act
       const result = getYear(timestamp);
@@ -104,7 +104,7 @@ describe("getYear", () => {
 
     it("should accept negative timestamp (before Unix epoch)", () => {
       // Arrange: Day before Unix epoch
-      const timestamp = -86400000; // Dec 31, 1969
+      const timestamp = new Date(1969, 11, 31).getTime();
 
       // Act
       const result = getYear(timestamp);
@@ -290,7 +290,7 @@ describe("getYear", () => {
   describe("Boundary Value Analysis: Historic Dates", () => {
     it("should handle year 1 (boundary: first positive year)", () => {
       // Arrange
-      const date = new Date("0001-01-01");
+      const date = new Date("0001-01-01T00:00:00");
 
       // Act
       const result = getYear(date);
@@ -301,7 +301,7 @@ describe("getYear", () => {
 
     it("should handle year 100", () => {
       // Arrange
-      const date = new Date("0100-01-01");
+      const date = new Date("0100-01-01T00:00:00");
 
       // Act
       const result = getYear(date);
@@ -312,7 +312,7 @@ describe("getYear", () => {
 
     it("should handle year 500", () => {
       // Arrange
-      const date = new Date("0500-01-01");
+      const date = new Date("0500-01-01T00:00:00");
 
       // Act
       const result = getYear(date);
@@ -323,7 +323,7 @@ describe("getYear", () => {
 
     it("should handle year 1492 (historic significance)", () => {
       // Arrange
-      const date = new Date("1492-10-12");
+      const date = new Date("1492-10-12T00:00:00");
 
       // Act
       const result = getYear(date);
@@ -334,7 +334,7 @@ describe("getYear", () => {
 
     it("should handle year 1776 (historic significance)", () => {
       // Arrange
-      const date = new Date("1776-07-04");
+      const date = new Date("1776-07-04T00:00:00");
 
       // Act
       const result = getYear(date);

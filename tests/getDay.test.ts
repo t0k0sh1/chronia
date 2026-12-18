@@ -93,7 +93,7 @@ describe("getDay", () => {
 
     it("should accept positive timestamp", () => {
       // Arrange: Day after Unix epoch start
-      const timestamp = 86400000; // Jan 2, 1970 (86400000ms = 1 day)
+      const timestamp = new Date(1970, 0, 2).getTime();
 
       // Act
       const result = getDay(timestamp);
@@ -104,7 +104,7 @@ describe("getDay", () => {
 
     it("should accept negative timestamp (before Unix epoch)", () => {
       // Arrange: Day before Unix epoch
-      const timestamp = -86400000; // Dec 31, 1969
+      const timestamp = new Date(1969, 11, 31).getTime();
 
       // Act
       const result = getDay(timestamp);
@@ -438,7 +438,7 @@ describe("getDay", () => {
   describe("Boundary Value Analysis: Historic Dates", () => {
     it("should handle Unix epoch (January 1, 1970)", () => {
       // Arrange
-      const date = new Date("1970-01-01");
+      const date = new Date("1970-01-01T00:00:00");
 
       // Act
       const result = getDay(date);
@@ -449,7 +449,7 @@ describe("getDay", () => {
 
     it("should handle Y2K (January 1, 2000)", () => {
       // Arrange
-      const date = new Date("2000-01-01");
+      const date = new Date("2000-01-01T00:00:00");
 
       // Act
       const result = getDay(date);
@@ -460,7 +460,7 @@ describe("getDay", () => {
 
     it("should handle year 1 (January 1, 0001)", () => {
       // Arrange
-      const date = new Date("0001-01-01");
+      const date = new Date("0001-01-01T00:00:00");
 
       // Act
       const result = getDay(date);
