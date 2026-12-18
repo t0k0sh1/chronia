@@ -1,7 +1,29 @@
 import { tokenize } from "../_lib/tokenize";
 import { formatters } from "../_lib/formatters";
 import { localDateFields } from "../_lib/formatters/dateFields";
-import { Locale } from "../types";
+import { createZonedDateFields } from "../_lib/formatters/zonedDateFields";
+import { DateFields, Locale } from "../types";
+
+export type FormatOptions = {
+  locale?: Locale;
+  timeZone?: string;
+};
+
+function toFormatOptions(
+  localeOrOptions: Locale | FormatOptions | undefined,
+): FormatOptions {
+  return localeOrOptions && "month" in localeOrOptions
+    ? { locale: localeOrOptions }
+    : (localeOrOptions ?? {});
+}
+
+function toDateFieldsReader(
+  timeZone: string | undefined,
+): ((date: Date) => DateFields) | null {
+  return timeZone === undefined
+    ? localDateFields
+    : createZonedDateFields(timeZone);
+}
 
 /**
  * Compiled formatter that stores pre-tokenized pattern.
@@ -13,10 +35,15 @@ type CompiledFormatter = {
   /**
    * Format function that uses the pre-tokenized pattern.
    * @param date - Date to format
+   * @param readFields - Reads the calendar and clock values of the date
    * @param locale - Optional locale for localized formatting
    * @returns Formatted date string
    */
-  format: (date: Date, locale?: Locale) => string;
+  format: (
+    date: Date,
+    readFields: (date: Date) => DateFields,
+    locale?: Locale,
+  ) => string;
 };
 
 /**
@@ -33,13 +60,17 @@ function compileFormatter(pattern: string): CompiledFormatter {
 
   return {
     tokens,
-    format: (date: Date, locale?: Locale): string => {
+    format: (
+      date: Date,
+      readFields: (date: Date) => DateFields,
+      locale?: Locale,
+    ): string => {
       // Date validation
       if (date == null || !(date instanceof Date) || isNaN(date.getTime())) {
         return "Invalid Date";
       }
 
-      const fields = localDateFields(date);
+      const fields = readFields(date);
       let result = "";
       for (const token of tokens) {
         const handler = formatters[token[0]];
@@ -73,8 +104,10 @@ function compileFormatter(pattern: string): CompiledFormatter {
  *
  * @param date - The Date object to format
  * @param pattern - The format pattern using Unicode tokens (e.g., "yyyy-MM-dd HH:mm:ss")
- * @param locale - Optional localization object for locale-specific formatting
- * @returns Formatted date string
+ * @param localeOrOptions - A locale, or options with `locale` and `timeZone`
+ * @param localeOrOptions.locale - Optional localization object for locale-specific formatting
+ * @param localeOrOptions.timeZone - Optional IANA time zone name (e.g. "America/New_York") to write the date in. Defaults to the runtime's local time zone
+ * @returns Formatted date string, or "Invalid Date" if the date or time zone is invalid
  *
  * @example
  * ```typescript
@@ -150,6 +183,16 @@ function compileFormatter(pattern: string): CompiledFormatter {
  * // Localized formatting (Japanese)
  * import { ja } from "./i18n/ja";
  * format(date, "yyyy'年'M'月'd'日'", ja); // "2024年1月15日"
+ *
+ * // Writing the same instant in a specific time zone
+ * const instant = new Date(Date.UTC(2024, 0, 15, 5, 30));
+ * format(instant, "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" }); // "2024-01-15 14:30"
+ * format(instant, "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" }); // "2024-01-15 00:30"
+ * format(instant, "yyyy'年'M'月'd'日' EEEE", { locale: ja, timeZone: "Asia/Tokyo" });
+ * // "2024年1月15日 月曜日"
+ *
+ * // An invalid time zone returns "Invalid Date"
+ * format(instant, "yyyy-MM-dd", { timeZone: "Invalid/Zone" }); // "Invalid Date"
  * ```
  *
  * @remarks
@@ -172,8 +215,9 @@ function compileFormatter(pattern: string): CompiledFormatter {
  * - Tokens are case-sensitive (e.g., 'MM' vs 'mm')
  * - Leading zeros are added based on token length (e.g., 'MM' → '01', 'M' → '1')
  * - Invalid dates return the string "Invalid Date" (consistent with date-fns)
- * - All formatting uses the Date object's local timezone (as provided by JavaScript's Date API)
- * - No timezone conversion is performed; the formatted output reflects the Date object's timezone
+ * - Without `timeZone`, formatting uses the runtime's local time zone (as provided by JavaScript's Date API)
+ * - With `timeZone`, the date is written as the wall-clock time in that IANA time zone, using the runtime's `Intl` time zone data; the Date itself is unchanged
+ * - `timeZone` accepts IANA names only (e.g. "Asia/Tokyo", "UTC"); offset strings such as "+09:00" and unknown names return "Invalid Date"
  *
  * **Year Formatting:**
  * - yy: Last 2 digits of year (2024 → "24", 1999 → "99")
@@ -221,7 +265,11 @@ function compileFormatter(pattern: string): CompiledFormatter {
  * - parse(format(date, pattern), pattern) should produce equivalent date (if pattern includes all components)
  * - Use format() to convert Date → string, parse() to convert string → Date
  */
-export function format(date: Date, pattern: string, locale?: Locale): string {
+export function format(
+  date: Date,
+  pattern: string,
+  localeOrOptions?: Locale | FormatOptions,
+): string {
   // Return "Invalid Date" for invalid inputs (consistent with date-fns)
   if (date == null || !(date instanceof Date) || isNaN(date.getTime())) {
     return "Invalid Date";
@@ -230,8 +278,14 @@ export function format(date: Date, pattern: string, locale?: Locale): string {
     return "Invalid Date";
   }
 
+  const { locale, timeZone } = toFormatOptions(localeOrOptions);
+  const readFields = toDateFieldsReader(timeZone);
+  if (readFields === null) {
+    return "Invalid Date";
+  }
+
   const compiled = compileFormatter(pattern);
-  return compiled.format(date, locale);
+  return compiled.format(date, readFields, locale);
 }
 
 /**
@@ -242,9 +296,11 @@ export function format(date: Date, pattern: string, locale?: Locale): string {
  * many dates with the same pattern.
  *
  * @param pattern - The format pattern using Unicode tokens
- * @param locale - Optional default locale for formatting
+ * @param localeOrOptions - A locale, or options with `locale` and `timeZone`
+ * @param localeOrOptions.locale - Optional default locale for formatting
+ * @param localeOrOptions.timeZone - Optional IANA time zone name to write dates in. Defaults to the runtime's local time zone
  * @returns A function that formats dates using the pre-compiled pattern
- * @throws TypeError if pattern is not a string
+ * @throws TypeError if pattern is not a string, or if timeZone is not a valid IANA time zone name
  *
  * @example
  * ```typescript
@@ -257,6 +313,10 @@ export function format(date: Date, pattern: string, locale?: Locale): string {
  * const formatJP = createFormatter("yyyy'年'M'月'd'日'", ja);
  * formatJP(new Date(2024, 0, 15)); // "2024年1月15日"
  *
+ * // With a time zone (the Intl formatter is created once and reused)
+ * const formatTokyo = createFormatter("yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+ * formatTokyo(new Date(Date.UTC(2024, 0, 15, 5, 30))); // "2024-01-15 14:30"
+ *
  * // Performance benefit with many dates
  * const formatter = createFormatter("yyyy-MM-dd HH:mm:ss");
  * const results = dates.map(d => formatter(d));
@@ -264,12 +324,18 @@ export function format(date: Date, pattern: string, locale?: Locale): string {
  */
 export function createFormatter(
   pattern: string,
-  locale?: Locale,
+  localeOrOptions?: Locale | FormatOptions,
 ): (date: Date) => string {
   if (typeof pattern !== "string") {
     throw new TypeError("Pattern must be a string");
   }
 
+  const { locale, timeZone } = toFormatOptions(localeOrOptions);
+  const readFields = toDateFieldsReader(timeZone);
+  if (readFields === null) {
+    throw new TypeError(`Invalid time zone: ${String(timeZone)}`);
+  }
+
   const compiled = compileFormatter(pattern);
-  return (date: Date) => compiled.format(date, locale);
+  return (date: Date) => compiled.format(date, readFields, locale);
 }
