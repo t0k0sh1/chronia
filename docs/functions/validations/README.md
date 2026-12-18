@@ -8,11 +8,12 @@ Chronia provides a comprehensive suite of date validation and comparison functio
 
 ### Date Validation
 
-| Function                    | Description                                                       |
-| --------------------------- | ----------------------------------------------------------------- |
-| [`isDate`](./isDate.md)     | Checks if a value is a Date object instance                       |
-| [`isValid`](./isValid.md)   | Checks if a Date object or timestamp is valid                     |
-| [`isExists`](./isExists.md) | Validates whether year, month, and day represent an existing date |
+| Function                        | Description                                                       |
+| ------------------------------- | ----------------------------------------------------------------- |
+| [`isDate`](./isDate.md)         | Checks if a value is a Date object instance                       |
+| [`isValid`](./isValid.md)       | Checks if a Date object or timestamp is valid                     |
+| [`isExists`](./isExists.md)     | Validates whether year, month, and day represent an existing date |
+| [`isLeapYear`](./isLeapYear.md) | Checks if the year of a date is a leap year                       |
 
 ### Current Time Comparison
 
@@ -109,11 +110,12 @@ isEqual(morning, evening, { unit: "hour" }); // false (different hours)
 
 ### Validation vs Current Time Comparison vs Date Comparison vs Same-Time
 
-**Validation Functions** (`isDate`, `isValid`, `isExists`):
+**Validation Functions** (`isDate`, `isValid`, `isExists`, `isLeapYear`):
 
 - `isDate`: Use to check if a value is a Date object instance (type checking)
 - `isValid`: Use to check if a date or timestamp represents a valid date value
 - `isExists`: Use to validate that year, month, and day components represent an existing date
+- `isLeapYear`: Use to check whether the year of a date is a leap year
 - Ideal for: input validation, error checking, data sanitization, type narrowing
 - Combined usage: `isDate(value) && isValid(value)` for complete validation
 - Component validation: `isExists(year, month, day)` for validating separate date parts
@@ -289,23 +291,18 @@ function validateDateForm(
 ### Leap Year Validation
 
 ```typescript
-import { isExists } from "chronia";
+import { isExists, isLeapYear } from "chronia";
 
-// Check if a year is a leap year by testing February 29
-function isLeapYear(year: number): boolean {
-  return isExists(year, 2, 29);
-}
+// Check the year of a date
+isLeapYear(new Date(2024, 0, 1)); // true - divisible by 4, not a century year
+isLeapYear(new Date(2000, 0, 1)); // true - divisible by 400
+isLeapYear(new Date(1900, 0, 1)); // false - divisible by 100 but not 400
+isLeapYear(new Date(2023, 0, 1)); // false - not divisible by 4
 
-// Test various years
-isLeapYear(2024); // true - divisible by 4, not a century year
-isLeapYear(2000); // true - divisible by 400
-isLeapYear(1900); // false - divisible by 100 but not 400
-isLeapYear(2023); // false - not divisible by 4
-
-// Validate date with leap year awareness
-function getDaysInFebruary(year: number): number {
-  return isExists(year, 2, 29) ? 29 : 28;
-}
+// A number passed to isLeapYear is a timestamp, not a year.
+// To check a year number, test whether February 29 exists.
+isExists(2024, 2, 29); // true
+isExists(2023, 2, 29); // false
 ```
 
 ### Type Checking with isDate
