@@ -38,6 +38,7 @@ Chronia provides a comprehensive suite of date validation and comparison functio
 | ----------------------------------- | -------------------------------------------------- | ----------------------------------------------------- |
 | [`isSameYear`](./isSameYear.md)     | Checks if two dates are in the same year           | Year only (ignores month, day, time)                  |
 | [`isSameMonth`](./isSameMonth.md)   | Checks if two dates are in the same month and year | Month and year (ignores day, time)                    |
+| [`isSameWeek`](./isSameWeek.md)     | Checks if two dates are in the same week           | Start of the week (per `weekStartsOn`)                |
 | [`isSameDay`](./isSameDay.md)       | Checks if two dates are on the same day            | Day, month, and year (ignores time)                   |
 | [`isSameHour`](./isSameHour.md)     | Checks if two dates are in the same hour           | Hour, day, month, and year (ignores minutes, seconds) |
 | [`isSameMinute`](./isSameMinute.md) | Checks if two dates are in the same minute         | Minute, hour, day, month, and year (ignores seconds)  |

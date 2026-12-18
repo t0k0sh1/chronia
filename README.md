@@ -95,7 +95,7 @@ Add or subtract time units from dates.
 
 📖 _Detailed documentation_: [Addition](docs/functions/arithmetic/addition.md) | [Subtraction](docs/functions/arithmetic/subtraction.md)
 
-### 2. Comparison (19 functions)
+### 2. Comparison (20 functions)
 
 Compare dates and check for equality or relative ordering.
 
@@ -113,6 +113,7 @@ Compare dates and check for equality or relative ordering.
 - `isEqual` - Check if two dates are exactly equal
 - `isSameYear` - Check if dates are in the same year
 - `isSameMonth` - Check if dates are in the same month
+- `isSameWeek` - Check if dates are in the same week
 - `isSameDay` - Check if dates are on the same day
 - `isSameHour` - Check if dates are in the same hour
 - `isSameMinute` - Check if dates are in the same minute
@@ -132,12 +133,13 @@ Compare dates and check for equality or relative ordering.
 
 📖 _Detailed documentation_: [Relational](docs/functions/comparison/relational.md) | [Equality](docs/functions/comparison/equality.md) | [Current Time Comparison & Validation](docs/functions/validations/)
 
-### 3. Difference (7 functions)
+### 3. Difference (8 functions)
 
 Calculate the difference between two dates in specific units.
 
 - `diffYears` - Calculate the difference in years
 - `diffMonths` - Calculate the difference in months
+- `diffWeeks` - Calculate the difference in calendar weeks
 - `diffDays` - Calculate the difference in days
 - `diffHours` - Calculate the difference in hours
 - `diffMinutes` - Calculate the difference in minutes
