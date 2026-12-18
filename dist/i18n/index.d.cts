@@ -1,4 +1,4 @@
-import { s as Locale } from "../types-DHF3p-yQ.cjs";
+import { s as Locale } from "../types-BpVqLWM8.cjs";
 export declare const enUS: Locale;
 /**
  * Japanese locale data.
