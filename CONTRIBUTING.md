@@ -98,7 +98,7 @@ pnpm build          # TypeScript compilation must succeed
 ### Coding Guidelines
 
 - **TypeScript Strict Mode**: All code must pass TypeScript's strict type checking.
-- **Lint and Format Compliance**: `pnpm lint` runs oxlint and checks formatting with Prettier (scope: `.oxlintrc.json` `ignorePatterns` and `.prettierignore`). Zero errors are required. `pnpm lint:fix` applies automatic fixes. `pnpm install` installs a pre-commit hook that runs the same checks on staged files, and CI blocks merging a PR that fails them. If the hook configuration in `package.json` changes, run `pnpm exec simple-git-hooks` to reinstall the hook.
+- **Lint and Format Compliance**: `pnpm lint` runs oxlint, checks formatting with Prettier (scope: `.oxlintrc.json` `ignorePatterns` and `.prettierignore`), and runs `scripts/check-docs.mjs`, which checks that relative links (including heading anchors) and `chronia` import paths in `README.md` and `docs/` resolve. Zero errors are required. `pnpm lint:fix` applies automatic fixes to code and formatting. `pnpm install` installs a pre-commit hook that runs oxlint and Prettier on staged files, and CI blocks merging a PR that fails them. If the hook configuration in `package.json` changes, run `pnpm exec simple-git-hooks` to reinstall the hook.
 - **Test Coverage**: Add tests for all new functionality. Maintain or improve existing test coverage.
 - **Documentation**: When adding new functions, create documentation in `docs/functions/`.
 
@@ -196,7 +196,7 @@ If you add new functions or modify existing behavior, please update the document
 
 - Follow the structure defined in `docs/guidelines/documentation-function.md`.
 - Include runnable code examples.
-- Ensure `pnpm lint` passes; it checks the formatting of `docs/` and `README.md`.
+- Ensure `pnpm lint` passes; it checks the formatting of `docs/` and `README.md`, and that their relative links and `chronia` import paths resolve.
 
 ## Pull Request Process
 

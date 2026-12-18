@@ -62,7 +62,7 @@
     "test:watch": "vitest watch",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint && prettier --check .",
+    "lint": "oxlint && prettier --check . && node scripts/check-docs.mjs",
     "lint:fix": "oxlint --fix && prettier --write ."
   },
   "engines": {
