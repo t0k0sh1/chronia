@@ -223,7 +223,8 @@ export type DateFields = {
 export type Formatter = (
   fields: DateFields,
   token: string,
-  locale?: Locale,
+  locale: Locale | undefined,
+  date: Date,
 ) => string;
 
 /**

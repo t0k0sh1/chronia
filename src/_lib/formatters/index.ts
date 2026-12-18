@@ -14,4 +14,6 @@ export const formatters: { [token: string]: Formatter } = {
   a: tokens.formatDayPeriod,
   D: tokens.formatDayOfYear,
   E: tokens.formatWeekday,
+  X: tokens.formatOffset,
+  x: tokens.formatOffset,
 };

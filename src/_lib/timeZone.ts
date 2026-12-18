@@ -39,7 +39,7 @@ const localTimeZone: TimeZone = {
   },
 };
 
-function wallClockAsUtc(wallClock: WallClock): number {
+export function wallClockAsUtc(wallClock: WallClock): number {
   const date = new Date(0);
   date.setUTCFullYear(wallClock.year, wallClock.month, wallClock.day);
   date.setUTCHours(

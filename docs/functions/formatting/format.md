@@ -110,6 +110,13 @@ The `format` function transforms Date objects into human-readable strings by app
 - `DD`: Day of year with zero padding (01-366)
 - `DDD`: Day of year with zero padding to 3 digits (001-366)
 
+**UTC Offset Tokens:**
+
+- `X`: Hours, with minutes when non-zero (e.g., "+09", "+0530"); "Z" for UTC
+- `XX`: Hours and minutes (e.g., "+0900"); "Z" for UTC
+- `XXX`: Hours and minutes with a colon (e.g., "+09:00"); "Z" for UTC
+- `x`, `xx`, `xxx`: Same as `X`, `XX`, `XXX`, but UTC is written as "+00", "+0000", "+00:00"
+
 #### Pattern Syntax Rules:
 
 - **Literal text** must be enclosed in single quotes (e.g., `'at'`, `'Year'`)
@@ -124,6 +131,7 @@ The `format` function transforms Date objects into human-readable strings by app
 - Without `timeZone`, the date is written in the runtime's local time zone
 - With `timeZone`, the date is written as the wall-clock time in that IANA time zone, using the runtime's `Intl` time zone data. The Date itself is an instant and is not changed
 - `timeZone` accepts IANA names only (e.g. `"Asia/Tokyo"`, `"UTC"`); offset strings such as `"+09:00"` are not accepted
+- Offset tokens write the offset of the zone in use (`timeZone`, or the local time zone) at that instant, so it follows daylight saving time. Offsets with seconds (local mean time before standard time, e.g. `+09:18:59` in Tokyo before 1888) are truncated to minutes
 - Pattern tokenization occurs on every call with no internal caching
 - Tokens are processed sequentially from left to right through the pattern string
 - Localized formatting (month names, weekday names, day periods, eras) falls back to English when no locale is provided
@@ -224,6 +232,13 @@ format(instant, "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
 
 format(instant, "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
 // Returns: "2024-01-15 00:30"
+
+// ISO 8601 with the offset
+format(instant, "yyyy-MM-dd'T'HH:mm:ssXXX", { timeZone: "Asia/Tokyo" });
+// Returns: "2024-01-15T14:30:00+09:00"
+
+format(instant, "yyyy-MM-dd'T'HH:mm:ssXXX", { timeZone: "UTC" });
+// Returns: "2024-01-15T05:30:00Z"
 
 // Combined with a locale
 format(instant, "yyyy'年'M'月'd'日' EEEE", {
