@@ -104,6 +104,7 @@ jobs:
         run: |
           node -e "const c = require('chronia'); const i = require('chronia/i18n'); if (c.addDays(new Date(2024, 0, 1), 1).getDate() !== 2 || !i.enUS) process.exit(1)"
           node --input-type=module -e "import { addDays } from 'chronia'; import { enUS } from 'chronia/i18n'; if (addDays(new Date(2024, 0, 1), 1).getDate() !== 2 || !enUS) process.exit(1)"
+          node -e "const { format, parse } = require('chronia'); const i = new Date(Date.UTC(2024, 0, 15, 5, 30)); const p = 'yyyy-MM-dd HH:mm'; const ny = { timeZone: 'America/New_York' }; const year1 = new Date(0); year1.setUTCFullYear(1, 0, 1); if (format(i, p, { timeZone: 'Asia/Tokyo' }) !== '2024-01-15 14:30' || format(year1, 'yyyy-MM-dd G', { timeZone: 'America/Los_Angeles' }) !== '0001-12-31 BC' || format(i, p, { timeZone: '+09:00' }) !== 'Invalid Date' || parse('2024-03-10 02:30', p, ny).toISOString() !== '2024-03-10T07:30:00.000Z' || parse('2024-11-03 01:30', p, ny).toISOString() !== '2024-11-03T05:30:00.000Z') process.exit(1)"
 
       - name: Install dependencies
         if: env.RUN_TESTS == 'true'
