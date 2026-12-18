@@ -1,4 +1,4 @@
-import { a as DateInput, c as TimeUnit, i as ComparisonOptions, n as BoundsType, o as Interval, r as CompareOptions, s as Locale, t as BetweenOption } from "./types-DHF3p-yQ.js";
+import { a as DateInput, c as TimeUnit, i as ComparisonOptions, l as WeekOptions, n as BoundsType, o as Interval, r as CompareOptions, s as Locale, t as BetweenOption, u as WeekStartsOn } from "./types-BpVqLWM8.js";
 /**
  * Add the specified number of days to the given date.
  *
@@ -3282,6 +3282,47 @@ export declare function startOfYear(date: DateInput): Date;
  */
 export declare function endOfDay(date: DateInput): Date;
 /**
+ * Get the end of the week for the given date.
+ *
+ * This function returns a new Date object set to 23:59:59.999 on the last day of the week
+ * that contains the given date, in the local timezone. The first day of the week is set by
+ * `options.weekStartsOn` (0 = Sunday through 6 = Saturday) and defaults to Sunday, so the
+ * week ends on Saturday by default.
+ *
+ * @param date - The base date as a Date object, timestamp (number), or ISO 8601 string
+ * @param options - Optional settings
+ * @param options.weekStartsOn - The first day of the week, 0 (Sunday) through 6 (Saturday). Defaults to 0
+ * @returns A new Date object at the end of the week, or Invalid Date if any input is invalid
+ *
+ * @example
+ * ```typescript
+ * // Week starting on Sunday (default); June 19, 2024 is a Wednesday
+ * const result = endOfWeek(new Date(2024, 5, 19, 14, 30));
+ * // Returns: June 22, 2024 23:59:59.999 (Saturday)
+ *
+ * // Week starting on Monday
+ * const result2 = endOfWeek(new Date(2024, 5, 19), { weekStartsOn: 1 });
+ * // Returns: June 23, 2024 23:59:59.999 (Sunday)
+ *
+ * // Crosses year boundaries
+ * const result3 = endOfWeek(new Date(2024, 11, 30));
+ * // Returns: January 4, 2025 23:59:59.999
+ *
+ * // Invalid weekStartsOn (possible from JavaScript) returns Invalid Date
+ * const result4 = endOfWeek(new Date(2024, 5, 19), { weekStartsOn: 7 });
+ * // Returns: Invalid Date
+ * ```
+ *
+ * @remarks
+ * - Validates arguments before processing (consistent with library patterns)
+ * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
+ * - Returns Invalid Date for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
+ *   weekStartsOn that is not an integer from 0 to 6
+ * - The week start is not derived from a locale; pass weekStartsOn explicitly
+ * - Always returns a new Date instance (does not mutate input)
+ */
+export declare function endOfWeek(date: DateInput, options?: WeekOptions): Date;
+/**
  * Get the start of the day for the given date.
  *
  * This function returns a new Date object set to the beginning of the day (00:00:00.000)
@@ -3322,6 +3363,46 @@ export declare function endOfDay(date: DateInput): Date;
  * - Preserves the date while resetting hours, minutes, seconds, and milliseconds to 0
  */
 export declare function startOfDay(date: DateInput): Date;
+/**
+ * Get the start of the week for the given date.
+ *
+ * This function returns a new Date object set to 00:00:00.000 on the first day of the week
+ * that contains the given date, in the local timezone. The first day of the week is set by
+ * `options.weekStartsOn` (0 = Sunday through 6 = Saturday) and defaults to Sunday.
+ *
+ * @param date - The base date as a Date object, timestamp (number), or ISO 8601 string
+ * @param options - Optional settings
+ * @param options.weekStartsOn - The first day of the week, 0 (Sunday) through 6 (Saturday). Defaults to 0
+ * @returns A new Date object at the start of the week, or Invalid Date if any input is invalid
+ *
+ * @example
+ * ```typescript
+ * // Week starting on Sunday (default); June 19, 2024 is a Wednesday
+ * const result = startOfWeek(new Date(2024, 5, 19, 14, 30));
+ * // Returns: June 16, 2024 00:00:00.000 (Sunday)
+ *
+ * // Week starting on Monday
+ * const result2 = startOfWeek(new Date(2024, 5, 19), { weekStartsOn: 1 });
+ * // Returns: June 17, 2024 00:00:00.000 (Monday)
+ *
+ * // Crosses year boundaries
+ * const result3 = startOfWeek(new Date(2025, 0, 1));
+ * // Returns: December 29, 2024 00:00:00.000
+ *
+ * // Invalid weekStartsOn (possible from JavaScript) returns Invalid Date
+ * const result4 = startOfWeek(new Date(2024, 5, 19), { weekStartsOn: 7 });
+ * // Returns: Invalid Date
+ * ```
+ *
+ * @remarks
+ * - Validates arguments before processing (consistent with library patterns)
+ * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
+ * - Returns Invalid Date for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
+ *   weekStartsOn that is not an integer from 0 to 6
+ * - The week start is not derived from a locale; pass weekStartsOn explicitly
+ * - Always returns a new Date instance (does not mutate input)
+ */
+export declare function startOfWeek(date: DateInput, options?: WeekOptions): Date;
 /**
  * Check if two dates are in the same calendar year.
  *
@@ -3833,4 +3914,4 @@ export declare const MIN_DATE: Date;
  * Corresponds to September 13, 275760 AD.
  */
 export declare const MAX_DATE: Date;
-export type { BetweenOption, BoundsType, CompareOptions, ComparisonOptions, DateInput, Interval, Locale, TimeUnit };
+export type { BetweenOption, BoundsType, CompareOptions, ComparisonOptions, DateInput, Interval, Locale, TimeUnit, WeekOptions, WeekStartsOn };

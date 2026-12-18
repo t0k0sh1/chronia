@@ -65,7 +65,9 @@ export * from "./startOfMonth";
 export * from "./endOfYear";
 export * from "./startOfYear";
 export * from "./endOfDay";
+export * from "./endOfWeek";
 export * from "./startOfDay";
+export * from "./startOfWeek";
 export * from "./isSameYear";
 export * from "./isSameMonth";
 export * from "./isSameDay";
@@ -87,4 +89,6 @@ export type {
   BetweenOption,
   CompareOptions,
   ComparisonOptions,
+  WeekOptions,
+  WeekStartsOn,
 } from "./types";

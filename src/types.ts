@@ -355,6 +355,22 @@ export interface CompareOptions {
 }
 
 /**
+ * The first day of the week: 0 (Sunday) through 6 (Saturday).
+ */
+export type WeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+/**
+ * Options for week-based functions.
+ */
+export type WeekOptions = {
+  /**
+   * The first day of the week: 0 (Sunday) through 6 (Saturday).
+   * @default 0
+   */
+  weekStartsOn?: WeekStartsOn;
+};
+
+/**
  * Options for configuring date comparison functions with unit granularity.
  */
 export type ComparisonOptions = {

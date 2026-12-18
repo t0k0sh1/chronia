@@ -178,7 +178,7 @@ Set specific components of dates.
 
 📖 _Detailed documentation_: [Modification](docs/functions/setter/modification.md)
 
-### 6. Boundary (6 functions)
+### 6. Boundary (8 functions)
 
 Get the start or end of a time period.
 
@@ -186,6 +186,8 @@ Get the start or end of a time period.
 - `endOfYear` - Get the end of the year
 - `startOfMonth` - Get the start of the month
 - `endOfMonth` - Get the end of the month
+- `startOfWeek` - Get the start of the week
+- `endOfWeek` - Get the end of the week
 - `startOfDay` - Get the start of the day
 - `endOfDay` - Get the end of the day
 

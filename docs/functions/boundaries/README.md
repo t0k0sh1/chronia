@@ -8,19 +8,21 @@ Chronia provides a comprehensive suite of date boundary functions that return th
 
 ### Start-of-Period Functions
 
-| Function                            | Description                        | Boundary Point                               |
-| ----------------------------------- | ---------------------------------- | -------------------------------------------- |
-| [`startOfDay`](./startOfDay.md)     | Returns the beginning of the day   | 00:00:00.000 of the same date                |
-| [`startOfMonth`](./startOfMonth.md) | Returns the first day of the month | Day 1 at 00:00:00.000 of the same month/year |
-| [`startOfYear`](./startOfYear.md)   | Returns the first day of the year  | January 1st at 00:00:00.000 of the same year |
+| Function                            | Description                        | Boundary Point                                             |
+| ----------------------------------- | ---------------------------------- | ---------------------------------------------------------- |
+| [`startOfDay`](./startOfDay.md)     | Returns the beginning of the day   | 00:00:00.000 of the same date                              |
+| [`startOfWeek`](./startOfWeek.md)   | Returns the first day of the week  | First day of the week (per `weekStartsOn`) at 00:00:00.000 |
+| [`startOfMonth`](./startOfMonth.md) | Returns the first day of the month | Day 1 at 00:00:00.000 of the same month/year               |
+| [`startOfYear`](./startOfYear.md)   | Returns the first day of the year  | January 1st at 00:00:00.000 of the same year               |
 
 ### End-of-Period Functions
 
-| Function                        | Description                          | Boundary Point                                  |
-| ------------------------------- | ------------------------------------ | ----------------------------------------------- |
-| [`endOfDay`](./endOfDay.md)     | Returns the last moment of the day   | 23:59:59.999 of the same date                   |
-| [`endOfMonth`](./endOfMonth.md) | Returns the last moment of the month | Last day at 23:59:59.999 of the same month/year |
-| [`endOfYear`](./endOfYear.md)   | Returns the last moment of the year  | December 31st at 23:59:59.999 of the same year  |
+| Function                        | Description                          | Boundary Point                                            |
+| ------------------------------- | ------------------------------------ | --------------------------------------------------------- |
+| [`endOfDay`](./endOfDay.md)     | Returns the last moment of the day   | 23:59:59.999 of the same date                             |
+| [`endOfWeek`](./endOfWeek.md)   | Returns the last moment of the week  | Last day of the week (per `weekStartsOn`) at 23:59:59.999 |
+| [`endOfMonth`](./endOfMonth.md) | Returns the last moment of the month | Last day at 23:59:59.999 of the same month/year           |
+| [`endOfYear`](./endOfYear.md)   | Returns the last moment of the year  | December 31st at 23:59:59.999 of the same year            |
 
 ## Common Features
 

@@ -236,6 +236,20 @@ interface CompareOptions {
   order?: "ASC" | "DESC";
 }
 /**
+ * The first day of the week: 0 (Sunday) through 6 (Saturday).
+ */
+type WeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+/**
+ * Options for week-based functions.
+ */
+type WeekOptions = {
+  /**
+   * The first day of the week: 0 (Sunday) through 6 (Saturday).
+   * @default 0
+   */
+  weekStartsOn?: WeekStartsOn;
+};
+/**
  * Options for configuring date comparison functions with unit granularity.
  */
 type ComparisonOptions = {
@@ -245,4 +259,4 @@ type ComparisonOptions = {
    */
   unit?: TimeUnit;
 };
-export { DateInput as a, TimeUnit as c, ComparisonOptions as i, BoundsType as n, Interval as o, CompareOptions as r, Locale as s, BetweenOption as t };
+export { DateInput as a, TimeUnit as c, ComparisonOptions as i, WeekOptions as l, BoundsType as n, Interval as o, CompareOptions as r, Locale as s, BetweenOption as t, WeekStartsOn as u };
