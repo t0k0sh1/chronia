@@ -12,6 +12,7 @@ Chronia provides a comprehensive suite of date arithmetic functions that allow y
 | ----------------------------------------- | ------------------------------------------------- |
 | [`addYears`](./addYears.md)               | Adds a specified number of years to a date        |
 | [`addMonths`](./addMonths.md)             | Adds a specified number of months to a date       |
+| [`addWeeks`](./addWeeks.md)               | Adds a specified number of weeks to a date        |
 | [`addDays`](./addDays.md)                 | Adds a specified number of days to a date         |
 | [`addHours`](./addHours.md)               | Adds a specified number of hours to a date        |
 | [`addMinutes`](./addMinutes.md)           | Adds a specified number of minutes to a date      |
@@ -24,6 +25,7 @@ Chronia provides a comprehensive suite of date arithmetic functions that allow y
 | ----------------------------------------- | -------------------------------------------------------- |
 | [`subYears`](./subYears.md)               | Subtracts a specified number of years from a date        |
 | [`subMonths`](./subMonths.md)             | Subtracts a specified number of months from a date       |
+| [`subWeeks`](./subWeeks.md)               | Subtracts a specified number of weeks from a date        |
 | [`subDays`](./subDays.md)                 | Subtracts a specified number of days from a date         |
 | [`subHours`](./subHours.md)               | Subtracts a specified number of hours from a date        |
 | [`subMinutes`](./subMinutes.md)           | Subtracts a specified number of minutes from a date      |

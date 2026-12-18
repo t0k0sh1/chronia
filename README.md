@@ -67,7 +67,7 @@ Chronia provides 76 functions organized into 11 categories:
 
 > 📚 **For AI Agents**: Detailed documentation optimized for AI comprehension is available in the [`docs/`](docs/) directory. See [`docs/README.md`](docs/README.md) for a complete guide.
 
-### 1. Arithmetic (14 functions)
+### 1. Arithmetic (16 functions)
 
 Add or subtract time units from dates.
 
@@ -75,6 +75,7 @@ Add or subtract time units from dates.
 
 - `addYears` - Add years to a date
 - `addMonths` - Add months to a date
+- `addWeeks` - Add weeks to a date
 - `addDays` - Add days to a date
 - `addHours` - Add hours to a date
 - `addMinutes` - Add minutes to a date
@@ -85,6 +86,7 @@ Add or subtract time units from dates.
 
 - `subYears` - Subtract years from a date
 - `subMonths` - Subtract months from a date
+- `subWeeks` - Subtract weeks from a date
 - `subDays` - Subtract days from a date
 - `subHours` - Subtract hours from a date
 - `subMinutes` - Subtract minutes from a date
