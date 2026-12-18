@@ -7,22 +7,33 @@ The `format` function converts a Date object to a formatted string using Unicode
 ## Signature
 
 ```typescript
-function format(date: Date, pattern: string, locale?: Locale): string;
+function format(
+  date: Date,
+  pattern: string,
+  localeOrOptions?: Locale | FormatOptions,
+): string;
+
+type FormatOptions = {
+  locale?: Locale;
+  timeZone?: string;
+};
 ```
 
 ## Parameters
 
-| Parameter | Type                | Description                                                                                                 |
-| --------- | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `date`    | `Date`              | The Date object to format                                                                                   |
-| `pattern` | `string`            | The format pattern using Unicode tokens (e.g., "yyyy-MM-dd HH:mm:ss")                                       |
-| `locale`  | `Locale` (optional) | Optional localization object for locale-specific formatting of month names, weekdays, day periods, and eras |
+| Parameter                  | Type                                 | Description                                                                                                     |
+| -------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `date`                     | `Date`                               | The Date object to format                                                                                       |
+| `pattern`                  | `string`                             | The format pattern using Unicode tokens (e.g., "yyyy-MM-dd HH:mm:ss")                                           |
+| `localeOrOptions`          | `Locale \| FormatOptions` (optional) | A locale, or an options object                                                                                  |
+| `localeOrOptions.locale`   | `Locale` (optional)                  | Localization object for locale-specific formatting of month names, weekdays, day periods, and eras              |
+| `localeOrOptions.timeZone` | `string` (optional)                  | IANA time zone name (e.g. `"America/New_York"`) to write the date in. Defaults to the runtime's local time zone |
 
 ## Return Value
 
-| Type     | Description                                              |
-| -------- | -------------------------------------------------------- |
-| `string` | Formatted date string according to the specified pattern |
+| Type     | Description                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `string` | Formatted date string according to the specified pattern, or `"Invalid Date"` if the date or time zone is invalid |
 
 ## Description
 
@@ -109,7 +120,10 @@ The `format` function transforms Date objects into human-readable strings by app
 
 ### Behavior Notes
 
-- No exceptions are thrown for invalid dates; behavior is undefined for Invalid Date objects
+- No exceptions are thrown; an Invalid Date or an invalid `timeZone` returns `"Invalid Date"`
+- Without `timeZone`, the date is written in the runtime's local time zone
+- With `timeZone`, the date is written as the wall-clock time in that IANA time zone, using the runtime's `Intl` time zone data. The Date itself is an instant and is not changed
+- `timeZone` accepts IANA names only (e.g. `"Asia/Tokyo"`, `"UTC"`); offset strings such as `"+09:00"` are not accepted
 - Pattern tokenization occurs on every call with no internal caching
 - Tokens are processed sequentially from left to right through the pattern string
 - Localized formatting (month names, weekday names, day periods, eras) falls back to English when no locale is provided
@@ -195,6 +209,33 @@ format(date, "yyyy'年'M'月'd'日' HH:mm", ja);
 // Month names in different locales
 format(date, "MMMM", enUS); // Returns: "January"
 format(date, "MMMM", ja); // Returns: "1月" (Japanese)
+```
+
+### Time Zones
+
+```typescript
+import { format } from "chronia";
+import { ja } from "chronia/i18n";
+
+// The same instant written in different time zones
+const instant = new Date(Date.UTC(2024, 0, 15, 5, 30));
+
+format(instant, "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+// Returns: "2024-01-15 14:30"
+
+format(instant, "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
+// Returns: "2024-01-15 00:30"
+
+// Combined with a locale
+format(instant, "yyyy'年'M'月'd'日' EEEE", {
+  locale: ja,
+  timeZone: "Asia/Tokyo",
+});
+// Returns: "2024年1月15日 月曜日"
+
+// Invalid time zone
+format(instant, "yyyy-MM-dd", { timeZone: "Invalid/Zone" });
+// Returns: "Invalid Date"
 ```
 
 ### API Response Formatting

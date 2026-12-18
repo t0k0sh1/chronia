@@ -9,16 +9,18 @@ The `createFormatter` function creates a pre-compiled formatter for efficient re
 ```typescript
 function createFormatter(
   pattern: string,
-  locale?: Locale,
+  localeOrOptions?: Locale | FormatOptions,
 ): (date: Date) => string;
 ```
 
 ## Parameters
 
-| Parameter | Type                | Description                                                                                                 |
-| --------- | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `pattern` | `string`            | The format pattern using Unicode tokens (e.g., `yyyy-MM-dd HH:mm:ss`)                                       |
-| `locale`  | `Locale` (optional) | Optional localization object for locale-specific formatting of month names, weekdays, day periods, and eras |
+| Parameter                  | Type                                 | Description                                                                                        |
+| -------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `pattern`                  | `string`                             | The format pattern using Unicode tokens (e.g., `yyyy-MM-dd HH:mm:ss`)                              |
+| `localeOrOptions`          | `Locale \| FormatOptions` (optional) | A locale, or an options object (see [`format`](./format.md))                                       |
+| `localeOrOptions.locale`   | `Locale` (optional)                  | Localization object for locale-specific formatting of month names, weekdays, day periods, and eras |
+| `localeOrOptions.timeZone` | `string` (optional)                  | IANA time zone name to write dates in. Defaults to the runtime's local time zone                   |
 
 ## Return Value
 
@@ -34,14 +36,15 @@ The `createFormatter` function pre-compiles a format pattern into an optimized i
 
 - **Pattern Pre-compilation**: The pattern is tokenized once during `createFormatter` call
 - **Locale Binding**: If a locale is provided, it becomes the default for all formatting operations
-- **Type Safety**: Throws `TypeError` if the pattern is not a string
+- **Time Zone Binding**: If a `timeZone` is provided, all dates are written in that time zone; the underlying `Intl.DateTimeFormat` is created once and reused
+- **Type Safety**: Throws `TypeError` if the pattern is not a string or the `timeZone` is not a valid IANA time zone name
 
 ### Behavior Notes
 
 - Pattern tokenization occurs once, not on every format call
 - The returned function accepts only `Date` objects (not timestamps or strings)
 - For supported format tokens, see the [`format`](./format.md) documentation
-- Invalid dates produce undefined behavior (same as `format`)
+- Invalid dates return `"Invalid Date"` (same as `format`)
 - The locale can be bound at creation time for consistent localized formatting
 
 ## Use Cases
@@ -113,6 +116,21 @@ const date = new Date(2024, 0, 15);
 
 formatJapanese(date); // Returns: "2024年1月15日 (月曜日)"
 formatFrench(date); // Returns: "lundi 15 janvier 2024"
+```
+
+### With Time Zone Binding
+
+```typescript
+import { createFormatter } from "chronia";
+
+const formatTokyo = createFormatter("yyyy-MM-dd HH:mm", {
+  timeZone: "Asia/Tokyo",
+});
+
+formatTokyo(new Date(Date.UTC(2024, 0, 15, 5, 30))); // Returns: "2024-01-15 14:30"
+
+// An invalid time zone throws at creation time
+createFormatter("yyyy-MM-dd", { timeZone: "Invalid/Zone" }); // Throws: TypeError
 ```
 
 ### API Response Preparation
