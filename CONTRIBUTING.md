@@ -186,7 +186,7 @@ If you add new functions or modify existing behavior, please update the document
 
 ### When Adding New Functions
 
-1. **Function Documentation**: Create a documentation file at `docs/functions/<category>/<function-name>.md` following the guidelines in `docs/guidelines/documentation-function.md`.
+1. **Function Documentation**: Create a documentation file at `docs/functions/<category>/<function-name>.md`.
 
 2. **Category README**: Update the category README at `docs/functions/<category>/README.md` to include the new function.
 
@@ -194,7 +194,7 @@ If you add new functions or modify existing behavior, please update the document
 
 ### Documentation Guidelines
 
-- Follow the structure defined in `docs/guidelines/documentation-function.md`.
+- Follow the structure of the existing function documentation in the same category.
 - Include runnable code examples.
 - Ensure `pnpm lint` passes; it checks the formatting of `docs/` and `README.md`.
 
