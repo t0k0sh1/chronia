@@ -1,7 +1,6 @@
 import { tokenize } from "../_lib/tokenize";
 import { formatters } from "../_lib/formatters";
-import { localDateFields } from "../_lib/formatters/dateFields";
-import { createZonedDateFields } from "../_lib/formatters/zonedDateFields";
+import { resolveTimeZone } from "../_lib/timeZone";
 import { DateFields, Locale } from "../types";
 
 export type FormatOptions = {
@@ -15,14 +14,6 @@ function toFormatOptions(
   return localeOrOptions && "month" in localeOrOptions
     ? { locale: localeOrOptions }
     : (localeOrOptions ?? {});
-}
-
-function toDateFieldsReader(
-  timeZone: string | undefined,
-): ((date: Date) => DateFields) | null {
-  return timeZone === undefined
-    ? localDateFields
-    : createZonedDateFields(timeZone);
 }
 
 /**
@@ -279,13 +270,13 @@ export function format(
   }
 
   const { locale, timeZone } = toFormatOptions(localeOrOptions);
-  const readFields = toDateFieldsReader(timeZone);
-  if (readFields === null) {
+  const zone = resolveTimeZone(timeZone);
+  if (zone === null) {
     return "Invalid Date";
   }
 
   const compiled = compileFormatter(pattern);
-  return compiled.format(date, readFields, locale);
+  return compiled.format(date, zone.toFields, locale);
 }
 
 /**
@@ -331,11 +322,11 @@ export function createFormatter(
   }
 
   const { locale, timeZone } = toFormatOptions(localeOrOptions);
-  const readFields = toDateFieldsReader(timeZone);
-  if (readFields === null) {
+  const zone = resolveTimeZone(timeZone);
+  if (zone === null) {
     throw new TypeError(`Invalid time zone: ${String(timeZone)}`);
   }
 
   const compiled = compileFormatter(pattern);
-  return (date: Date) => compiled.format(date, readFields, locale);
+  return (date: Date) => compiled.format(date, zone.toFields, locale);
 }

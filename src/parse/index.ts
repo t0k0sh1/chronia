@@ -11,6 +11,7 @@
  * @param options - Optional parsing configuration
  * @param options.locale - Optional localization object for parsing locale-specific text (month names, day periods, etc.)
  * @param options.referenceDate - Reference date for missing components (defaults to current date)
+ * @param options.timeZone - Optional IANA time zone name (e.g. "America/New_York") to read the wall-clock time in. Defaults to the runtime's local time zone
  * @returns Parsed Date object, or invalid Date if parsing fails (no exceptions thrown)
  *
  * @example
@@ -103,6 +104,14 @@
  * const invalid4 = parse("2024-01-15extra", "yyyy-MM-dd");
  * // Returns: Invalid Date
  *
+ * // Reading wall-clock time in a specific time zone
+ * parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+ * // Returns: the instant 2024-01-15T05:30:00Z
+ * parse("2024-03-10 02:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
+ * // Returns: the instant 2024-03-10T07:30:00Z (02:30 does not exist; shifted to 03:30 EDT)
+ * parse("2024-11-03 01:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
+ * // Returns: the instant 2024-11-03T05:30:00Z (the earlier of the two 01:30s, EDT)
+ *
  * // Validation with isValid
  * import { isValid } from "../isValid";
  * const result = parse("2024-01-15", "yyyy-MM-dd");
@@ -142,9 +151,11 @@
  * - No exceptions thrown - always returns a Date object (valid or invalid)
  * - Use isValid() to check if parsing succeeded
  * - Locale option enables parsing of localized month names, weekdays, and day periods
- * - **Timezone handling**: Parsed dates are created in the local timezone (as per JavaScript's Date API)
- * - No timezone conversion is performed; the resulting Date object uses the system's local timezone
- * - Timezone tokens (z, Z, X, etc.) are not supported; parsed times are always interpreted as local time
+ * - **Time zone handling**: Without `timeZone`, parsed times are read as wall-clock time in the runtime's local time zone
+ * - With `timeZone`, parsed times are read as wall-clock time in that IANA time zone (using the runtime's `Intl` data), and missing components come from `referenceDate` as seen in that time zone
+ * - Wall-clock times that do not exist (DST gap) are shifted forward by the length of the gap, and ambiguous ones (DST overlap) resolve to the earlier instant, matching Temporal's default "compatible" disambiguation
+ * - `timeZone` accepts IANA names only; offset strings such as "+09:00" and unknown names return Invalid Date
+ * - Time zone tokens (z, Z, X, etc.) are not supported in patterns
  *
  * **Year Parsing:**
  * - yy: Two-digit year (50-99 → 1950-1999, 00-49 → 2000-2049)
@@ -203,16 +214,19 @@
 import { tokenize } from "../_lib/tokenize";
 import { parsers } from "../_lib/parsers";
 import { resolveDayOfYear } from "../_lib/parsers/tokens/dayOfYear";
+import { daysInMonth } from "../_lib/calendar";
+import { resolveTimeZone, TimeZone } from "../_lib/timeZone";
 import { DateComponents, Locale } from "../types";
 
-type ParseOptions = {
+export type ParseOptions = {
   locale?: Locale;
   referenceDate?: Date;
+  timeZone?: string;
 };
 
 type CompiledParser = {
   tokens: string[];
-  parse: (dateString: string, options?: ParseOptions) => Date;
+  parse: (dateString: string, options: ParseOptions, zone: TimeZone) => Date;
 };
 
 function compileParser(pattern: string): CompiledParser {
@@ -220,19 +234,23 @@ function compileParser(pattern: string): CompiledParser {
 
   return {
     tokens,
-    parse: (dateString: string, options?: ParseOptions): Date => {
+    parse: (
+      dateString: string,
+      options: ParseOptions,
+      zone: TimeZone,
+    ): Date => {
       // Input validation for dateString
       if (typeof dateString !== "string") {
         return new Date(NaN);
       }
 
-      const referenceDate = options?.referenceDate || new Date();
+      const reference = zone.toFields(options.referenceDate || new Date());
 
       // Initialize date components with reference date values
       const dateComponents: DateComponents = {
-        year: referenceDate.getFullYear(),
-        month: referenceDate.getMonth(),
-        day: referenceDate.getDate(),
+        year: reference.year,
+        month: reference.month,
+        day: reference.day,
         _dayParsed: false, // Track whether day was explicitly parsed
         hours: 0,
         minutes: 0,
@@ -252,7 +270,7 @@ function compileParser(pattern: string): CompiledParser {
             dateString,
             position,
             token,
-            options?.locale,
+            options.locale,
             dateComponents,
           );
           if (result === null) {
@@ -308,32 +326,18 @@ function compileParser(pattern: string): CompiledParser {
         dateComponents.day = resolved.day;
       }
 
-      // Create the final date
-      // Note: JavaScript Date constructor automatically adds 1900 to years 0-99
-      // We need to use setFullYear to set the correct year
-      const date = new Date(
-        dateComponents.year >= 100 ? dateComponents.year : 2000, // Use 2000 as temporary year for 0-99
-        dateComponents.month,
-        dateComponents.day,
-        dateComponents.hours,
-        dateComponents.minutes,
-        dateComponents.seconds,
-        dateComponents.milliseconds,
+      const lastDay = daysInMonth(
+        dateComponents.year,
+        dateComponents.month + 1,
       );
-
-      // Set the correct year if it was 0-99
-      if (dateComponents.year < 100) {
-        date.setFullYear(dateComponents.year);
-      }
-
-      if (date.getDate() !== dateComponents.day) {
+      if (dateComponents.day > lastDay) {
         if (dateComponents._dayParsed) {
           return new Date(NaN);
         }
-        date.setDate(0);
+        dateComponents.day = lastDay;
       }
 
-      return date;
+      return zone.toInstant(dateComponents);
     },
   };
 }
@@ -341,18 +345,20 @@ function compileParser(pattern: string): CompiledParser {
 export function parse(
   dateString: string,
   pattern: string,
-  options?: {
-    locale?: Locale;
-    referenceDate?: Date;
-  },
+  options?: ParseOptions,
 ): Date {
   // Validate pattern - return Invalid Date for null/undefined
   if (typeof pattern !== "string") {
     return new Date(NaN);
   }
 
+  const zone = resolveTimeZone(options?.timeZone);
+  if (zone === null) {
+    return new Date(NaN);
+  }
+
   const compiled = compileParser(pattern);
-  return compiled.parse(dateString, options);
+  return compiled.parse(dateString, options ?? {}, zone);
 }
 
 /**
@@ -363,9 +369,9 @@ export function parse(
  * parsing many date strings with the same pattern.
  *
  * @param pattern - The format pattern using Unicode tokens
- * @param defaultOptions - Optional default options (locale, referenceDate)
+ * @param defaultOptions - Optional default options (locale, referenceDate, timeZone)
  * @returns A function that parses date strings using the pre-compiled pattern
- * @throws TypeError if pattern is not a string
+ * @throws TypeError if pattern is not a string, or if defaultOptions.timeZone is not a valid IANA time zone name
  *
  * @example
  * ```typescript
@@ -389,6 +395,10 @@ export function parse(
  * parser("14:30", { referenceDate: new Date(2024, 5, 15) });
  * // Date(2024, 5, 15, 14, 30)
  *
+ * // With a default time zone (a per-call timeZone overrides it; an invalid one returns Invalid Date)
+ * const parseTokyo = createParser("yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+ * parseTokyo("2024-01-15 14:30"); // the instant 2024-01-15T05:30:00Z
+ *
  * // Performance benefit with many strings
  * const parser = createParser("yyyy-MM-dd");
  * const dates = dateStrings.map(s => parser(s));
@@ -396,18 +406,27 @@ export function parse(
  */
 export function createParser(
   pattern: string,
-  defaultOptions?: { locale?: Locale; referenceDate?: Date },
-): (
-  dateString: string,
-  options?: { locale?: Locale; referenceDate?: Date },
-) => Date {
+  defaultOptions?: ParseOptions,
+): (dateString: string, options?: ParseOptions) => Date {
   if (typeof pattern !== "string") {
     throw new TypeError("Pattern must be a string");
   }
+  const defaultZone = resolveTimeZone(defaultOptions?.timeZone);
+  if (defaultZone === null) {
+    throw new TypeError(
+      `Invalid time zone: ${String(defaultOptions?.timeZone)}`,
+    );
+  }
 
   const compiled = compileParser(pattern);
-  return (
-    dateString: string,
-    options?: { locale?: Locale; referenceDate?: Date },
-  ) => compiled.parse(dateString, { ...defaultOptions, ...options });
+  return (dateString: string, options?: ParseOptions) => {
+    const zone =
+      options?.timeZone === undefined
+        ? defaultZone
+        : resolveTimeZone(options.timeZone);
+    if (zone === null) {
+      return new Date(NaN);
+    }
+    return compiled.parse(dateString, { ...defaultOptions, ...options }, zone);
+  };
 }

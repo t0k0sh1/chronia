@@ -2034,10 +2034,12 @@ export declare function isLeapYear(date: DateInput): boolean;
  * - Uses the same validation logic as other library functions for consistency
  */
 export declare function isValid(date: DateInput): boolean;
-export declare function parse(dateString: string, pattern: string, options?: {
+export type ParseOptions = {
   locale?: Locale;
   referenceDate?: Date;
-}): Date;
+  timeZone?: string;
+};
+export declare function parse(dateString: string, pattern: string, options?: ParseOptions): Date;
 /**
  * Create a pre-compiled parser for efficient repeated parsing.
  *
@@ -2046,9 +2048,9 @@ export declare function parse(dateString: string, pattern: string, options?: {
  * parsing many date strings with the same pattern.
  *
  * @param pattern - The format pattern using Unicode tokens
- * @param defaultOptions - Optional default options (locale, referenceDate)
+ * @param defaultOptions - Optional default options (locale, referenceDate, timeZone)
  * @returns A function that parses date strings using the pre-compiled pattern
- * @throws TypeError if pattern is not a string
+ * @throws TypeError if pattern is not a string, or if defaultOptions.timeZone is not a valid IANA time zone name
  *
  * @example
  * ```typescript
@@ -2072,18 +2074,16 @@ export declare function parse(dateString: string, pattern: string, options?: {
  * parser("14:30", { referenceDate: new Date(2024, 5, 15) });
  * // Date(2024, 5, 15, 14, 30)
  *
+ * // With a default time zone (a per-call timeZone overrides it; an invalid one returns Invalid Date)
+ * const parseTokyo = createParser("yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+ * parseTokyo("2024-01-15 14:30"); // the instant 2024-01-15T05:30:00Z
+ *
  * // Performance benefit with many strings
  * const parser = createParser("yyyy-MM-dd");
  * const dates = dateStrings.map(s => parser(s));
  * ```
  */
-export declare function createParser(pattern: string, defaultOptions?: {
-  locale?: Locale;
-  referenceDate?: Date;
-}): (dateString: string, options?: {
-  locale?: Locale;
-  referenceDate?: Date;
-}) => Date;
+export declare function createParser(pattern: string, defaultOptions?: ParseOptions): (dateString: string, options?: ParseOptions) => Date;
 /**
  * Subtract the specified number of days from the given date.
  *

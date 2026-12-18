@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parse } from "../src/parse";
 import { Locale } from "../src/types";
 
@@ -326,6 +326,23 @@ describe("parse", () => {
         referenceDate: new Date(2024, 5, 30),
       });
       expect(result).toEqual(new Date(2023, 5, 30));
+    });
+  });
+
+  describe("year without month or day in a time zone with a midnight transition", () => {
+    beforeAll(() => {
+      vi.stubEnv("TZ", "Australia/Lord_Howe");
+    });
+
+    afterAll(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("keeps the reference time of day when the clamped month ends before a gap", () => {
+      const result = parse("1981", "yyyy", {
+        referenceDate: new Date(2024, 1, 29),
+      });
+      expect(result).toEqual(new Date(1981, 1, 28));
     });
   });
 
