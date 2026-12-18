@@ -209,7 +209,22 @@ export type Locale = {
  * @param locale - Optional localization object for locale-specific formatting
  * @returns Formatted string representation of the date component
  */
-export type Formatter = (date: Date, token: string, locale?: Locale) => string;
+export type DateFields = {
+  year: number;
+  month: number;
+  day: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  milliseconds: number;
+  weekday: number;
+};
+
+export type Formatter = (
+  fields: DateFields,
+  token: string,
+  locale?: Locale,
+) => string;
 
 /**
  * Parser result containing the new position and any parsed data.

@@ -1,7 +1,7 @@
 import { Formatter } from "../../../types";
 
-export const formatHour: Formatter = (date, token) => {
-  const hours24 = date.getHours();
+export const formatHour: Formatter = (fields, token) => {
+  const hours24 = fields.hours;
   const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
 
   switch (token) {

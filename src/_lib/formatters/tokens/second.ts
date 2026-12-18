@@ -1,7 +1,7 @@
 import { Formatter } from "../../../types";
 
-export const formatSecond: Formatter = (date, token) => {
-  const secondsStr = String(date.getSeconds());
+export const formatSecond: Formatter = (fields, token) => {
+  const secondsStr = String(fields.seconds);
   switch (token) {
     case "ss":
       return secondsStr.padStart(2, "0");

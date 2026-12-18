@@ -1,13 +1,16 @@
-import { Formatter } from "../../../types";
-import { truncateToUnit } from "../../truncateToUnit";
-import { diffDays } from "../../../diffDays";
+import { DateFields, Formatter } from "../../../types";
+import { daysInMonth } from "../../calendar";
 
-function getDayOfYear(date: Date): number {
-  return diffDays(date, truncateToUnit(date, "year")) + 1;
+function getDayOfYear(fields: DateFields): number {
+  let dayOfYear = fields.day;
+  for (let month = 1; month <= fields.month; month++) {
+    dayOfYear += daysInMonth(fields.year, month);
+  }
+  return dayOfYear;
 }
 
-export const formatDayOfYear: Formatter = (date, token) => {
-  const dayOfYear = getDayOfYear(date);
+export const formatDayOfYear: Formatter = (fields, token) => {
+  const dayOfYear = getDayOfYear(fields);
   switch (token) {
     case "D":
       return String(dayOfYear);
