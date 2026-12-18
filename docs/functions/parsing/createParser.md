@@ -9,21 +9,22 @@ The `createParser` function creates a pre-compiled parser for efficient repeated
 ```typescript
 function createParser(
   pattern: string,
-  defaultOptions?: { locale?: Locale; referenceDate?: Date },
+  defaultOptions?: { locale?: Locale; referenceDate?: Date; timeZone?: string },
 ): (
   dateString: string,
-  options?: { locale?: Locale; referenceDate?: Date },
+  options?: { locale?: Locale; referenceDate?: Date; timeZone?: string },
 ) => Date;
 ```
 
 ## Parameters
 
-| Parameter                      | Type                | Description                                                             |
-| ------------------------------ | ------------------- | ----------------------------------------------------------------------- |
-| `pattern`                      | `string`            | The format pattern using Unicode tokens (e.g., `"yyyy-MM-dd HH:mm:ss"`) |
-| `defaultOptions`               | `object` (optional) | Optional default parsing configuration                                  |
-| `defaultOptions.locale`        | `Locale` (optional) | Default localization object for parsing locale-specific text            |
-| `defaultOptions.referenceDate` | `Date` (optional)   | Default reference date for missing components                           |
+| Parameter                      | Type                | Description                                                                        |
+| ------------------------------ | ------------------- | ---------------------------------------------------------------------------------- |
+| `pattern`                      | `string`            | The format pattern using Unicode tokens (e.g., `"yyyy-MM-dd HH:mm:ss"`)            |
+| `defaultOptions`               | `object` (optional) | Optional default parsing configuration                                             |
+| `defaultOptions.locale`        | `Locale` (optional) | Default localization object for parsing locale-specific text                       |
+| `defaultOptions.referenceDate` | `Date` (optional)   | Default reference date for missing components                                      |
+| `defaultOptions.timeZone`      | `string` (optional) | Default IANA time zone name to read wall-clock time in (see [`parse`](./parse.md)) |
 
 ## Return Value
 
@@ -40,7 +41,8 @@ The `createParser` function pre-compiles a format pattern into an optimized inte
 - **Pattern Pre-compilation**: The pattern is tokenized once during `createParser` call
 - **Default Options**: Default locale and reference date can be set at creation time
 - **Option Override**: Per-call options override the defaults set during creation
-- **Type Safety**: Throws `TypeError` if the pattern is not a string
+- **Type Safety**: Throws `TypeError` if the pattern is not a string or `defaultOptions.timeZone` is not a valid IANA time zone name
+- **Time Zone**: A default `timeZone` is resolved once at creation time; a per-call `timeZone` overrides it, and an invalid per-call `timeZone` returns Invalid Date
 
 ### Behavior Notes
 

@@ -13,19 +13,21 @@ function parse(
   options?: {
     locale?: Locale;
     referenceDate?: Date;
+    timeZone?: string;
   },
 ): Date;
 ```
 
 ## Parameters
 
-| Parameter               | Type                | Description                                                                               |
-| ----------------------- | ------------------- | ----------------------------------------------------------------------------------------- |
-| `dateString`            | `string`            | The date string to parse                                                                  |
-| `pattern`               | `string`            | The format pattern using Unicode tokens (e.g., `"yyyy-MM-dd HH:mm:ss"`)                   |
-| `options`               | `object` (optional) | Optional parsing configuration                                                            |
-| `options.locale`        | `Locale` (optional) | Localization object for parsing locale-specific text (month names, day periods, weekdays) |
-| `options.referenceDate` | `Date` (optional)   | Reference date for missing components (defaults to current date)                          |
+| Parameter               | Type                | Description                                                                                                               |
+| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `dateString`            | `string`            | The date string to parse                                                                                                  |
+| `pattern`               | `string`            | The format pattern using Unicode tokens (e.g., `"yyyy-MM-dd HH:mm:ss"`)                                                   |
+| `options`               | `object` (optional) | Optional parsing configuration                                                                                            |
+| `options.locale`        | `Locale` (optional) | Localization object for parsing locale-specific text (month names, day periods, weekdays)                                 |
+| `options.referenceDate` | `Date` (optional)   | Reference date for missing components (defaults to current date)                                                          |
+| `options.timeZone`      | `string` (optional) | IANA time zone name (e.g. `"America/New_York"`) to read the wall-clock time in. Defaults to the runtime's local time zone |
 
 ## Return Value
 
@@ -64,7 +66,9 @@ The `parse` function parses date strings using flexible format patterns with Uni
 
 - **No Exceptions**: Never throws errors; invalid inputs return Invalid Date objects
 - **Pattern Matching**: Pattern must exactly match input structure including delimiters, spacing, and literal text
-- **Missing Components**: Date components not specified in pattern use values from `referenceDate` (or current date)
+- **Missing Components**: Date components not specified in pattern use values from `referenceDate` (or current date), as seen in `timeZone` when it is given
+- **Time Zone**: Without `timeZone`, parsed times are read in the runtime's local time zone. With an IANA `timeZone`, they are read as wall-clock time in that zone, using the runtime's `Intl` data. Offset strings such as `"+09:00"` and unknown names return Invalid Date
+- **DST Gaps and Overlaps**: With or without `timeZone`, a wall-clock time that does not exist (DST gap) is shifted forward by the length of the gap, and an ambiguous one (DST overlap) resolves to the earlier instant, matching Temporal's default `"compatible"` disambiguation
 - **Reference Day**: When the month is parsed without a day, the day is set to 1. When only the year or era is parsed and the reference day does not exist in the resulting year (February 29 in a common year), the day is clamped to the last day of the month
 - **Time Defaults**: Time components default to `00:00:00.000` when not specified in pattern
 - **Literal Text**: Enclosed in single quotes (`'text'`); use `''` (two quotes) for a literal single quote character
@@ -254,6 +258,28 @@ const date1 = parse("14:30", "HH:mm", { referenceDate: refDate });
 // Parse partial date (month and day only)
 const date2 = parse("01-15", "MM-dd", { referenceDate: refDate });
 // Returns: Date(2023, 0, 15, 0, 0, 0, 0) - Uses year from refDate
+```
+
+### Parsing in a Time Zone
+
+```typescript
+import { parse } from "chronia";
+
+// Wall-clock time in Tokyo
+parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+// Returns: the instant 2024-01-15T05:30:00Z
+
+// 02:30 does not exist on 2024-03-10 in New York; shifted forward to 03:30 EDT
+parse("2024-03-10 02:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
+// Returns: the instant 2024-03-10T07:30:00Z
+
+// 01:30 occurs twice on 2024-11-03 in New York; the earlier one (EDT) is used
+parse("2024-11-03 01:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
+// Returns: the instant 2024-11-03T05:30:00Z
+
+// Invalid time zone
+parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Invalid/Zone" });
+// Returns: Invalid Date
 ```
 
 ### Localized Parsing
