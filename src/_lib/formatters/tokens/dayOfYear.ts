@@ -1,10 +1,9 @@
 import { Formatter } from "../../../types";
 import { truncateToUnit } from "../../truncateToUnit";
+import { diffDays } from "../../../diffDays";
 
 function getDayOfYear(date: Date): number {
-  const start = truncateToUnit(date, "year");
-  const diff = date.getTime() - start.getTime();
-  return Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+  return diffDays(date, truncateToUnit(date, "year")) + 1;
 }
 
 export const formatDayOfYear: Formatter = (date, token) => {

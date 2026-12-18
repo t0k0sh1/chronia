@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
 import { formatDayOfYear } from "../../../../src/_lib/formatters/tokens/dayOfYear";
 
 describe("formatDayOfYear", () => {
@@ -123,4 +123,30 @@ describe("formatDayOfYear", () => {
       expect(result).toBe("NaN");
     });
   });
+});
+
+describe("formatDayOfYear in a time zone with DST", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it.each([
+    [2024, 6, 1, 0, 0, "183"],
+    [2024, 6, 1, 0, 59, "183"],
+    [2024, 6, 1, 23, 59, "183"],
+    [2024, 2, 10, 0, 0, "070"],
+    [2024, 2, 10, 3, 0, "070"],
+    [2024, 10, 3, 23, 59, "308"],
+    [2024, 11, 31, 23, 59, "366"],
+  ])(
+    "formats %i-%i-%i %i:%i as %s",
+    (year, month, day, hours, minutes, expected) => {
+      const date = new Date(year, month, day, hours, minutes);
+      expect(formatDayOfYear(date, "DDD")).toBe(expected);
+    },
+  );
 });
