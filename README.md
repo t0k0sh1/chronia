@@ -144,13 +144,14 @@ Calculate the difference between two dates in specific units.
 
 📖 _Detailed documentation_: [Calculations](docs/functions/difference/calculations.md)
 
-### 4. Getter (9 functions)
+### 4. Getter (10 functions)
 
 Extract specific components from dates.
 
 - `getYear` - Get the year
 - `getMonth` - Get the month (0-11)
 - `getDay` - Get the day of the month
+- `getWeekday` - Get the day of the week (0-6, Sunday to Saturday)
 - `getHours` - Get the hours
 - `getMinutes` - Get the minutes
 - `getSeconds` - Get the seconds

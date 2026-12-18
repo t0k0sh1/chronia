@@ -11,6 +11,7 @@ Chronia provides a comprehensive suite of date accessor functions that extract i
 | [`getYear`](./getYear.md)                 | Extracts the full year (e.g., 2025)     | Any valid JavaScript year | Full year or `NaN`    |
 | [`getMonth`](./getMonth.md)               | Extracts the month as zero-based index  | 0-11 (0=Jan, 11=Dec)      | Month index or `NaN`  |
 | [`getDay`](./getDay.md)                   | Extracts the day of the month           | 1-31                      | Day or `NaN`          |
+| [`getWeekday`](./getWeekday.md)           | Extracts the day of the week            | 0-6 (0=Sun, 6=Sat)        | Weekday or `NaN`      |
 | [`getHours`](./getHours.md)               | Extracts the hour in 24-hour format     | 0-23                      | Hour or `NaN`         |
 | [`getMinutes`](./getMinutes.md)           | Extracts the minutes component          | 0-59                      | Minutes or `NaN`      |
 | [`getSeconds`](./getSeconds.md)           | Extracts the seconds component          | 0-59                      | Seconds or `NaN`      |

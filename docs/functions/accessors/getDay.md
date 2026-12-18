@@ -4,6 +4,8 @@
 
 The `getDay` function extracts the day of the month (1-31) from a given Date object or timestamp. It provides validated date access with consistent error handling across Chronia's API surface.
 
+> **Note:** Unlike the native `Date.prototype.getDay()`, `getDay` returns the day of the month, not the day of the week. To get the day of the week (0-6), use [`getWeekday`](./getWeekday.md).
+
 ## Signature
 
 ```typescript
