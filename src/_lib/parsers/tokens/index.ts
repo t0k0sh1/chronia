@@ -10,6 +10,7 @@ import { parseMillisecond } from "./millisecond";
 import { parseDayPeriod } from "./dayPeriod";
 import { parseDayOfYear } from "./dayOfYear";
 import { parseWeekday } from "./weekday";
+import { parseOffset } from "./offset";
 
 export const tokens: {
   parseEra: typeof parseEra;
@@ -24,6 +25,7 @@ export const tokens: {
   parseDayPeriod: typeof parseDayPeriod;
   parseDayOfYear: typeof parseDayOfYear;
   parseWeekday: typeof parseWeekday;
+  parseOffset: typeof parseOffset;
 } = {
   parseEra,
   parseYear,
@@ -37,4 +39,5 @@ export const tokens: {
   parseDayPeriod,
   parseDayOfYear,
   parseWeekday,
+  parseOffset,
 };

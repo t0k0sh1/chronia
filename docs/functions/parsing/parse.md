@@ -68,6 +68,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - **Pattern Matching**: Pattern must exactly match input structure including delimiters, spacing, and literal text
 - **Missing Components**: Date components not specified in pattern use values from `referenceDate` (or current date), as seen in `timeZone` when it is given
 - **Time Zone**: Without `timeZone`, parsed times are read in the runtime's local time zone. With an IANA `timeZone`, they are read as wall-clock time in that zone, using the runtime's `Intl` data. Offset strings such as `"+09:00"` and unknown names return Invalid Date
+- **UTC Offset**: When the pattern contains an offset token (`X`, `x`), the offset in the string determines the instant, even if it differs from the offset of `timeZone`. `timeZone` is then used only for the components taken from `referenceDate`
 - **DST Gaps and Overlaps**: With or without `timeZone`, a wall-clock time that does not exist (DST gap) is shifted forward by the length of the gap, and an ambiguous one (DST overlap) resolves to the earlier instant, matching Temporal's default `"compatible"` disambiguation
 - **Reference Day**: When the month is parsed without a day, the day is set to 1. When only the year or era is parsed and the reference day does not exist in the resulting year (February 29 in a common year), the day is clamped to the last day of the month
 - **Time Defaults**: Time components default to `00:00:00.000` when not specified in pattern
@@ -147,6 +148,14 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - `D`: 1-366 (single, double, or triple digit)
 - `DD`: 01-366 (zero-padded to 2-3 digits)
 - `DDD`: 001-366 (zero-padded to 3 digits)
+
+#### UTC Offset Tokens
+
+- `X`: `+hh` or `+hhmm` (e.g., `+09`, `+0530`), or `Z`
+- `XX`: `+hhmm` (e.g., `+0900`), or `Z`
+- `XXX`: `+hh:mm` (e.g., `+09:00`), or `Z`
+- `x`, `xx`, `xxx`: Same as `X`, `XX`, `XXX`, without `Z`
+- Hours must be 00-23 and minutes 00-59; `-00:00` is read as UTC
 
 ### Special Parsing Behaviors
 
@@ -276,6 +285,13 @@ parse("2024-03-10 02:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
 // 01:30 occurs twice on 2024-11-03 in New York; the earlier one (EDT) is used
 parse("2024-11-03 01:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
 // Returns: the instant 2024-11-03T05:30:00Z
+
+// The offset in the string determines the instant
+parse("2024-01-15T14:30:00+09:00", "yyyy-MM-dd'T'HH:mm:ssXXX");
+// Returns: the instant 2024-01-15T05:30:00Z
+
+parse("2024-01-15T14:30:00Z", "yyyy-MM-dd'T'HH:mm:ssXXX");
+// Returns: the instant 2024-01-15T14:30:00Z
 
 // Invalid time zone
 parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Invalid/Zone" });

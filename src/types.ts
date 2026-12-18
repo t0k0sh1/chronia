@@ -250,6 +250,7 @@ export type DateComponents = {
   isPM: boolean;
   hours12: number | null;
   isBC?: boolean;
+  offset?: number;
 };
 
 /**

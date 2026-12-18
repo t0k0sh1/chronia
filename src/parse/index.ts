@@ -112,6 +112,10 @@
  * parse("2024-11-03 01:30", "yyyy-MM-dd HH:mm", { timeZone: "America/New_York" });
  * // Returns: the instant 2024-11-03T05:30:00Z (the earlier of the two 01:30s, EDT)
  *
+ * // Reading the offset from the string
+ * parse("2024-01-15T14:30:00+09:00", "yyyy-MM-dd'T'HH:mm:ssXXX");
+ * // Returns: the instant 2024-01-15T05:30:00Z
+ *
  * // Validation with isValid
  * import { isValid } from "../isValid";
  * const result = parse("2024-01-15", "yyyy-MM-dd");
@@ -135,6 +139,7 @@
  * - **Era**: G/GG/GGG (AD/BC, case-insensitive), GGGG (Anno Domini/Before Christ, case-insensitive), GGGGG (A/B, case-insensitive)
  * - **Weekday**: E/EE/EEE (Mon/Tue/..., case-insensitive), EEEE (Monday/Tuesday/..., case-insensitive), EEEEE (M/T/W/..., case-insensitive)
  * - **Day of Year**: D (1-366), DD (01-366), DDD (001-366)
+ * - **UTC Offset**: X (+09 or +0530, or Z), XX (+0900 or Z), XXX (+09:00 or Z), x (+09 or +0530), xx (+0900), xxx (+09:00); hours 00-23, minutes 00-59
  *
  * **Parsing Behavior:**
  * - Validates arguments before processing (consistent with library patterns)
@@ -155,7 +160,8 @@
  * - With `timeZone`, parsed times are read as wall-clock time in that IANA time zone (using the runtime's `Intl` data), and missing components come from `referenceDate` as seen in that time zone
  * - Wall-clock times that do not exist (DST gap) are shifted forward by the length of the gap, and ambiguous ones (DST overlap) resolve to the earlier instant, matching Temporal's default "compatible" disambiguation
  * - `timeZone` accepts IANA names only; offset strings such as "+09:00" and unknown names return Invalid Date
- * - Time zone tokens (z, Z, X, etc.) are not supported in patterns
+ * - When the pattern contains an offset token (X, x), the offset in the string determines the instant; `timeZone` is then used only for the components taken from `referenceDate`
+ * - Zone name tokens (z, zzzz) are not supported
  *
  * **Year Parsing:**
  * - yy: Two-digit year (50-99 → 1950-1999, 00-49 → 2000-2049)
@@ -215,7 +221,7 @@ import { tokenize } from "../_lib/tokenize";
 import { parsers } from "../_lib/parsers";
 import { resolveDayOfYear } from "../_lib/parsers/tokens/dayOfYear";
 import { daysInMonth } from "../_lib/calendar";
-import { resolveTimeZone, TimeZone } from "../_lib/timeZone";
+import { resolveTimeZone, TimeZone, wallClockAsUtc } from "../_lib/timeZone";
 import { DateComponents, Locale } from "../types";
 
 export type ParseOptions = {
@@ -337,6 +343,9 @@ function compileParser(pattern: string): CompiledParser {
         dateComponents.day = lastDay;
       }
 
+      if (dateComponents.offset !== undefined) {
+        return new Date(wallClockAsUtc(dateComponents) - dateComponents.offset);
+      }
       return zone.toInstant(dateComponents);
     },
   };
