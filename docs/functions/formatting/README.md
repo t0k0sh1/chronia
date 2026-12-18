@@ -62,8 +62,7 @@ All formatting functions support optional locale objects for internationalized d
 
 ```typescript
 import { format } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
+import { enUS, ja } from "chronia/i18n";
 
 const date = new Date(2024, 0, 15, 14, 30, 0);
 
@@ -175,10 +174,7 @@ format(date, "MMM dd, yyyy 'at' h:mm a"); // "Jan 15, 2024 at 2:30 PM"
 
 ```typescript
 import { format } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
-import { de } from "chronia/locale/de";
-import { fr } from "chronia/locale/fr";
+import { enUS, ja, de, fr } from "chronia/i18n";
 
 const date = new Date(2024, 0, 15, 14, 30, 0);
 
@@ -348,7 +344,7 @@ class LocalizedFormatter {
 }
 
 // Usage
-import { enUS, ja } from "chronia/locale";
+import { enUS, ja } from "chronia/i18n";
 
 const enFormatter = new LocalizedFormatter(enUS);
 const jaFormatter = new LocalizedFormatter(ja);
@@ -474,8 +470,7 @@ generateFilename("backup", "zip");
 import { format } from "chronia";
 
 // Import only the locales you need
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
+import { enUS, ja } from "chronia/i18n";
 
 // Create a locale map for your application
 const LOCALES = {
@@ -539,5 +534,5 @@ safeFormat(new Date("invalid"), "yyyy-MM-dd"); // "Invalid Date"
 
 - [Date Parsing](../parsing/) - Parse date strings into Date objects (inverse operation)
 - [Date Validation](../validations/) - Validate dates before formatting
-- [Chronia Types](../../types.md) - Type definitions including Locale type
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library
 - [format function](./format.md) - Detailed documentation for the format function

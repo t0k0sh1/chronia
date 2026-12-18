@@ -416,4 +416,4 @@ const clampedToToday = clamp(userDate, dayStart, dayEnd);
 - [Date Validations](../validations/) - Validation and comparison functions (`isBefore`, `isAfter`, `isEqual`, `isValid`)
 - [Date Boundaries](../boundaries/) - Start and end of time periods (`startOfDay`, `endOfDay`, etc.)
 - [Date Arithmetic](../arithmetic/) - Date manipulation and calculations
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

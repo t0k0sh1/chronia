@@ -467,4 +467,4 @@ All arithmetic functions follow a consistent error handling pattern:
 - [Date Validation](../validations/) - Validation and comparison functions (isValid, isBefore, isAfter, isSame\*)
 - [Date Boundaries](../boundaries/) - Start and end of time periods (startOfDay, endOfMonth, etc.)
 - [Date Formatting](../formatting/) - Format dates for display
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

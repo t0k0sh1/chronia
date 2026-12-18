@@ -93,7 +93,7 @@ Add or subtract time units from dates.
 - `subSeconds` - Subtract seconds from a date
 - `subMilliseconds` - Subtract milliseconds from a date
 
-📖 _Detailed documentation_: [Addition](docs/functions/arithmetic/addition.md) | [Subtraction](docs/functions/arithmetic/subtraction.md)
+📖 _Detailed documentation_: [Arithmetic](docs/functions/arithmetic/)
 
 ### 2. Comparison (20 functions)
 
@@ -131,7 +131,7 @@ Compare dates and check for equality or relative ordering.
 - `isExists` - Check if year, month, and day represent an existing date
 - `isLeapYear` - Check if the year of a date is a leap year
 
-📖 _Detailed documentation_: [Relational](docs/functions/comparison/relational.md) | [Equality](docs/functions/comparison/equality.md) | [Current Time Comparison & Validation](docs/functions/validations/)
+📖 _Detailed documentation_: [Comparison & Validation](docs/functions/validations/) | [compare](docs/functions/comparisons/compare.md)
 
 ### 3. Difference (8 functions)
 
@@ -146,7 +146,7 @@ Calculate the difference between two dates in specific units.
 - `diffSeconds` - Calculate the difference in seconds
 - `diffMilliseconds` - Calculate the difference in milliseconds
 
-📖 _Detailed documentation_: [Calculations](docs/functions/difference/calculations.md)
+📖 _Detailed documentation_: [Arithmetic](docs/functions/arithmetic/)
 
 ### 4. Getter (10 functions)
 
@@ -163,7 +163,7 @@ Extract specific components from dates.
 - `getTime` - Get the Unix timestamp
 - `getDaysInMonth` - Get the number of days in the month
 
-📖 _Detailed documentation_: [Extraction](docs/functions/getter/extraction.md)
+📖 _Detailed documentation_: [Accessors](docs/functions/accessors/)
 
 ### 5. Setter (8 functions)
 
@@ -178,7 +178,7 @@ Set specific components of dates.
 - `setMilliseconds` - Set the milliseconds
 - `setTime` - Set the date from Unix timestamp
 
-📖 _Detailed documentation_: [Modification](docs/functions/setter/modification.md)
+📖 _Detailed documentation_: [Mutators](docs/functions/mutators/)
 
 ### 6. Boundary (8 functions)
 
@@ -193,7 +193,7 @@ Get the start or end of a time period.
 - `startOfDay` - Get the start of the day
 - `endOfDay` - Get the end of the day
 
-📖 _Detailed documentation_: [Periods](docs/functions/boundary/periods.md)
+📖 _Detailed documentation_: [Boundaries](docs/functions/boundaries/)
 
 ### 7. Truncation (7 functions)
 
@@ -207,7 +207,7 @@ Zero out time components below a specified unit.
 - `truncSecond` - Truncate to second (zero out milliseconds)
 - `truncMillisecond` - Truncate to millisecond
 
-📖 _Detailed documentation_: [Units](docs/functions/truncation/units.md)
+📖 _Detailed documentation_: [Truncations](docs/functions/truncations/)
 
 ### 8. Formatting (2 functions)
 
@@ -236,7 +236,7 @@ Miscellaneous helper functions.
 - `max` - Get the latest date from multiple dates
 - `clamp` - Clamp a date within a range
 
-📖 _Detailed documentation_: [Helpers](docs/functions/utility/helpers.md)
+📖 _Detailed documentation_: [now](docs/functions/utilities/now.md) | [min, max, clamp](docs/functions/comparisons/)
 
 ### 11. Constants & Types
 
@@ -251,7 +251,7 @@ Exported constants and TypeScript type definitions.
 - `BetweenOption` - Type for between operation options
 - `CompareOptions` - Type for compare function options
 
-📖 _Detailed documentation_: [Types](docs/functions/constants/types.md)
+📖 _Detailed documentation_: [Types](src/types.ts)
 
 ## Core Functions
 

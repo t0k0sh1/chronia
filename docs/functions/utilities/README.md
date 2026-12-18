@@ -508,7 +508,7 @@ const daysFromNow = differenceInDays(futureDate, now());
 ## See Also
 
 - [Date Validations](../validations/) - Validate and compare dates
-- [Date Manipulation](../manipulation/) - Add, subtract, and modify dates
+- [Date Arithmetic](../arithmetic/) - Add and subtract dates, and calculate differences
+- [Date Mutators](../mutators/) - Set individual date components
 - [Date Formatting](../formatting/) - Format dates for display
-- [Date Calculations](../calculations/) - Calculate differences and durations
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

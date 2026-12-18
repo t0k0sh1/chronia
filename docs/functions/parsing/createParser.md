@@ -109,7 +109,7 @@ const allValid = dates.every(isValid);
 
 ```typescript
 import { createParser } from "chronia";
-import { ja } from "chronia/locale/ja";
+import { ja } from "chronia/i18n";
 
 // Create parser with default locale and reference date
 const referenceDate = new Date(2024, 0, 1);
@@ -129,8 +129,7 @@ const date2 = parseJapaneseDate("2024年6月20日");
 
 ```typescript
 import { createParser } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { fr } from "chronia/locale/fr";
+import { enUS, fr } from "chronia/i18n";
 
 // Create parser with default English locale
 const parseMonthName = createParser("MMMM dd, yyyy", { locale: enUS });

@@ -552,4 +552,4 @@ All validation and comparison functions follow a consistent error handling patte
 
 - [Date Comparisons](../comparisons/) - Comparison utility functions (max, min, compare, clamp)
 - [Date Boundaries](../boundaries/) - Start and end of time periods
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

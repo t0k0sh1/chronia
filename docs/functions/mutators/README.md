@@ -479,4 +479,4 @@ if (isValid(result)) {
 - [Date Accessors](../accessors/) - Get individual date/time components (getYear, getMonth, etc.)
 - [Date Validations](../validations/) - Validate and compare dates
 - [Date Boundaries](../boundaries/) - Start and end of time periods (startOfDay, endOfMonth, etc.)
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

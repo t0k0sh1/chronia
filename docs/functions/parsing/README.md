@@ -103,8 +103,7 @@ Parse date strings containing localized month names, weekday names, and day peri
 
 ```typescript
 import { parse } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
+import { enUS, ja } from "chronia/i18n";
 
 // English month names
 parse("January 15, 2024", "MMMM dd, yyyy", { locale: enUS });
@@ -423,9 +422,7 @@ console.log(format(appointment, "yyyy-MM-dd HH:mm"));
 
 ```typescript
 import { parse, isValid } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
-import { de } from "chronia/locale/de";
+import { enUS, ja, de } from "chronia/i18n";
 
 function parseLocalizedDate(
   dateStr: string,
@@ -648,5 +645,5 @@ interface ParseOptions {
 
 - [Date Formatting](../formatting/) - Format Date objects into strings
 - [Date Validation](../validations/) - Validate dates with `isValid()`
-- [Chronia Types](../../types.md) - Type definitions used across the library
-- [Locale Support](../../locale.md) - Localization options and locale objects
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library
+- [Locale Support](../../README.md#internationalization) - Localization options and built-in locales
