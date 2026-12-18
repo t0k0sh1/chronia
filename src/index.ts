@@ -15,6 +15,7 @@ export * from "./getSeconds";
 export * from "./getTime";
 export * from "./getYear";
 export * from "./getDaysInMonth";
+export * from "./getWeekday";
 export * from "./setYear";
 export * from "./setMonth";
 export * from "./setDay";

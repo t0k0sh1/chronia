@@ -8,6 +8,9 @@ import { toDate } from "../_lib/toDate";
  * This function validates arguments before processing and returns the day of the month
  * (1-31) of the given date. Returns NaN for invalid input.
  *
+ * Unlike the native `Date.prototype.getDay()`, this does not return the day of the week.
+ * To get the day of the week (0-6), use `getWeekday`.
+ *
  * @param date - The base date as a Date object, timestamp (number), or ISO 8601 string
  * @returns The day of the month as a number (1-31), or NaN if invalid
  *
