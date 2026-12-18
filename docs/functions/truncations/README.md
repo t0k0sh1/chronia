@@ -650,4 +650,4 @@ const startOfYear = truncYear(new Date()); // Equivalent to startOfYear()
 ## See Also
 
 - [Date Validation](../validations/) - Validate dates and compare at specific granularities
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

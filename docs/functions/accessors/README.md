@@ -589,5 +589,6 @@ safeAccessor(getYear(new Date("invalid")), 0); // 0
 
 - [Date Validation](../validations/) - Validate dates and compare date values
 - [Date Formatting](../formatting/) - Format dates for display
-- [Date Manipulation](../manipulation/) - Add, subtract, and modify dates
-- [Chronia Types](../../types.md) - Type definitions used across the library
+- [Date Arithmetic](../arithmetic/) - Add and subtract dates, and calculate differences
+- [Date Mutators](../mutators/) - Set individual date components
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library

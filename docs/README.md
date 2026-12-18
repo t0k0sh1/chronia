@@ -368,9 +368,7 @@ Chronia supports localization for formatting and parsing with 39 built-in locale
 
 ```typescript
 import { format } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
-import { fr } from "chronia/locale/fr";
+import { enUS, ja, fr } from "chronia/i18n";
 
 const date = new Date(2025, 0, 23);
 

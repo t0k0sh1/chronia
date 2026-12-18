@@ -105,8 +105,7 @@ const formatted = dates.map(formatDateTime);
 
 ```typescript
 import { createFormatter } from "chronia";
-import { ja } from "chronia/locale/ja";
-import { fr } from "chronia/locale/fr";
+import { ja, fr } from "chronia/i18n";
 
 // Create locale-specific formatters
 const formatJapanese = createFormatter("yyyy'年'M'月'd'日' (EEEE)", ja);

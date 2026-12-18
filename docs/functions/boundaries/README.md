@@ -611,8 +611,8 @@ function endOfYear(date: DateInput): DateOutput;
 ## See Also
 
 - [Date Validations](../validations/) - Validate and compare dates with precision
-- [Chronia Types](../../types.md) - Type definitions used across the library
-- [Getting Started Guide](../../getting-started.md) - Introduction to Chronia
+- [Chronia Types](../../../src/types.ts) - Type definitions used across the library
+- [Chronia Documentation](../../README.md) - Introduction to Chronia
 
 ## Related Patterns
 

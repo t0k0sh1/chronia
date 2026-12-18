@@ -193,8 +193,7 @@ const formatted = dates.map((date) => format(date, standardFormat));
 
 ```typescript
 import { format } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
+import { enUS, ja } from "chronia/i18n";
 
 const date = new Date(2024, 0, 15, 14, 30, 0);
 

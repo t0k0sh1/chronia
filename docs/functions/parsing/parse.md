@@ -286,8 +286,7 @@ parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Invalid/Zone" });
 
 ```typescript
 import { parse } from "chronia";
-import { enUS } from "chronia/locale/en-US";
-import { ja } from "chronia/locale/ja";
+import { enUS, ja } from "chronia/i18n";
 
 // English month names
 const date1 = parse("January 15, 2024", "MMMM dd, yyyy", { locale: enUS });
