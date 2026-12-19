@@ -75,6 +75,33 @@ format(date, "yyyy'年'M'月'd'日' (EEEE)", ja);
 // "2024年1月15日 (月曜日)"
 ```
 
+### Time Zone Support
+
+`format` and `createFormatter` write dates in the runtime's local time zone by default. Pass options with an IANA `timeZone` to write the wall-clock time in another zone; combine it with `locale` in the same options object:
+
+```typescript
+import { format, createFormatter } from "chronia";
+import { ja } from "chronia/i18n";
+
+const instant = new Date(Date.UTC(2024, 0, 15, 5, 30));
+
+format(instant, "yyyy-MM-dd HH:mm XXX", { timeZone: "Asia/Tokyo" });
+// "2024-01-15 14:30 +09:00"
+
+format(instant, "M'月'd'日'(E) HH:mm", {
+  locale: ja,
+  timeZone: "America/New_York",
+});
+// "1月15日(月) 00:30"
+
+const formatUtc = createFormatter("yyyy-MM-dd'T'HH:mm:ssXXX", {
+  timeZone: "UTC",
+});
+formatUtc(instant); // "2024-01-15T05:30:00Z"
+```
+
+An invalid `timeZone` makes `format` return `"Invalid Date"` and `createFormatter` throw a `TypeError`. See [format](./format.md) for details.
+
 ## Format Token Reference
 
 ### Quick Reference Table
@@ -118,7 +145,9 @@ format(date, "yyyy'年'M'月'd'日' (EEEE)", ja);
 | **UTC Offset**  | `X`              | `+09`          | Hours (minutes when non-zero)  |
 |                 | `XX`             | `+0900`        | Hours and minutes              |
 |                 | `XXX`            | `+09:00`       | With colon; `Z` for UTC        |
-|                 | `x`, `xx`, `xxx` | `+09:00`       | Same, `+00:00` for UTC         |
+|                 | `x`              | `+09`          | Like `X`, `+00` for UTC        |
+|                 | `xx`             | `+0900`        | Like `XX`, `+0000` for UTC     |
+|                 | `xxx`            | `+09:00`       | Like `XXX`, `+00:00` for UTC   |
 
 ### Pattern Syntax Rules
 
@@ -126,7 +155,7 @@ format(date, "yyyy'年'M'月'd'日' (EEEE)", ja);
 - **Two single quotes** (`''`) represent a literal single quote in output
 - **Tokens are case-sensitive**: `MM` (month) vs `mm` (minutes)
 - **Leading zeros** are added based on token length: `MM` → `"01"`, `M` → `"1"`
-- **Unrecognized characters** outside quotes pass through as-is
+- **Unrecognized characters** outside quotes pass through as-is. `X` and `x` are UTC offset tokens; quote them (`'x'`) to write the letters
 
 ## Use Case Examples
 
