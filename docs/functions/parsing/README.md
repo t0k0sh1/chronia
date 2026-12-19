@@ -52,7 +52,7 @@ original.getTime() === parsed.getTime(); // true
 - **Era**: `G`, `GG`, `GGG`, `GGGG`, `GGGGG` (AD/BC)
 - **Weekday**: `E`, `EE`, `EEE`, `EEEE`, `EEEEE`
 - **Day of Year**: `D`, `DD`, `DDD`
-- **UTC Offset**: `X`, `XX`, `XXX`, `x`, `xx`, `xxx`
+- **UTC Offset**: `X`, `XX`, `XXX`, `XXXX`, `XXXXX`, `x`, `xx`, `xxx`, `xxxx`, `xxxxx`
 
 ### Pattern Matching
 
@@ -118,7 +118,7 @@ parse("2:30 PM", "h:mm a", { locale: enUS });
 
 ### Time Zone and UTC Offset Support
 
-Without a `timeZone` option, the parsed wall-clock time is read in the runtime's local time zone. Pass an IANA `timeZone` to read it in another zone, or parse an offset token (`X`, `XX`, `XXX`, `x`, `xx`, `xxx`) to take the instant from the string:
+Without a `timeZone` option, the parsed wall-clock time is read in the runtime's local time zone. Pass an IANA `timeZone` to read it in another zone, or parse an offset token (`X` to `XXXXX`, `x` to `xxxxx`) to take the instant from the string:
 
 ```typescript
 import { parse, createParser } from "chronia";

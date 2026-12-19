@@ -155,8 +155,10 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - `X`: `+hh` or `+hhmm` (e.g., `+09`, `+0530`), or `Z`
 - `XX`: `+hhmm` (e.g., `+0900`), or `Z`
 - `XXX`: `+hh:mm` (e.g., `+09:00`), or `Z`
-- `x`, `xx`, `xxx`: Same as `X`, `XX`, `XXX`, without `Z`
-- Hours must be 00-23 and minutes 00-59; `-00:00` is read as UTC
+- `XXXX`: `+hhmm` or `+hhmmss` (e.g., `+0900`, `-045602`), or `Z`
+- `XXXXX`: `+hh:mm` or `+hh:mm:ss` (e.g., `+09:00`, `-04:56:02`), or `Z`
+- `x` to `xxxxx`: Same as `X` to `XXXXX`, without `Z`
+- Hours must be 00-23, and minutes and seconds 00-59; `-00:00` is read as UTC
 
 ### Special Parsing Behaviors
 

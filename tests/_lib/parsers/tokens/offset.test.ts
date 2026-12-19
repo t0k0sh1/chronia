@@ -136,6 +136,52 @@ describe("parse offset tokens", () => {
   );
 
   it.each([
+    ["XXXX", "+0900", utc(2024, 0, 15, 5, 30)],
+    ["XXXX", "-045602", utc(2024, 0, 15, 19, 26) + 2000],
+    ["XXXXX", "+09:00", utc(2024, 0, 15, 5, 30)],
+    ["XXXXX", "-04:56:02", utc(2024, 0, 15, 19, 26) + 2000],
+    ["XXXXX", "Z", utc(2024, 0, 15, 14, 30)],
+    ["xxxx", "+091859", utc(2024, 0, 15, 5, 11) + 1000],
+    ["xxxxx", "+09:18:59", utc(2024, 0, 15, 5, 11) + 1000],
+  ])(
+    "reads %s from %s, with optional seconds",
+    (token, offsetText, expected) => {
+      expect(
+        parse(
+          `2024-01-15 14:30${offsetText}`,
+          `yyyy-MM-dd HH:mm${token}`,
+        ).getTime(),
+      ).toBe(expected);
+    },
+  );
+
+  it.each([
+    ["XXXX", "+090060"],
+    ["XXXXX", "+09:00:60"],
+    ["XXXXX", "+09:00:5"],
+    ["XXXXX", "+0900"],
+    ["xxxxx", "Z"],
+  ])("rejects %s with %s", (token, offsetText) => {
+    expect(
+      parse(
+        `2024-01-15 14:30${offsetText}`,
+        `yyyy-MM-dd HH:mm${token}`,
+      ).getTime(),
+    ).toBeNaN();
+  });
+
+  it("reads back a local mean time offset that XXXXX writes", () => {
+    const pattern = "yyyy-MM-dd'T'HH:mm:ssXXXXX";
+    const date = new Date(utc(1800, 0, 1));
+    expect(
+      parse(
+        format(date, pattern, { timeZone: "America/New_York" }),
+        pattern,
+      ).getTime(),
+    ).toBe(date.getTime());
+  });
+
+  it.each([
     ["275760-09-13 AD 09:00+09:00", 8.64e15],
     ["275760-09-13 AD 09:01+09:00", NaN],
     ["271822-04-19 BC 19:00-05:00", -8.64e15],

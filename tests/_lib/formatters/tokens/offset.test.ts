@@ -66,6 +66,42 @@ describe("format offset tokens", () => {
     },
   );
 
+  it.each([
+    ["XXXX", "+0900"],
+    ["XXXXX", "+09:00"],
+    ["xxxx", "+0900"],
+    ["xxxxx", "+09:00"],
+  ])(
+    "writes %s without seconds for a whole-minute offset",
+    (pattern, expected) => {
+      expect(format(instant, pattern, { timeZone: "Asia/Tokyo" })).toBe(
+        expected,
+      );
+    },
+  );
+
+  it.each([
+    ["XXXX", "Z"],
+    ["XXXXX", "Z"],
+    ["xxxx", "+0000"],
+    ["xxxxx", "+00:00"],
+  ])("writes %s for UTC", (pattern, expected) => {
+    expect(format(instant, pattern, { timeZone: "UTC" })).toBe(expected);
+  });
+
+  it.each([
+    ["Asia/Tokyo", new Date(Date.UTC(1880, 0, 1)), "+091859", "+09:18:59"],
+    ["Europe/London", new Date(Date.UTC(1840, 0, 1)), "-000115", "-00:01:15"],
+  ])(
+    "keeps the seconds of a local mean time offset in %s with the 4- and 5-letter tokens",
+    (timeZone, date, basic, extended) => {
+      expect(format(date, "XXXX", { timeZone })).toBe(basic);
+      expect(format(date, "XXXXX", { timeZone })).toBe(extended);
+      expect(format(date, "xxxx", { timeZone })).toBe(basic);
+      expect(format(date, "xxxxx", { timeZone })).toBe(extended);
+    },
+  );
+
   it("writes the local time zone's offset without a timeZone option", () => {
     expect(format(instant, "XXX")).toBe("+14:00");
   });
