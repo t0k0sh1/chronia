@@ -2856,15 +2856,14 @@ export declare function diffDays(dateLeft: DateInput, dateRight: DateInput): num
  */
 export declare function diffWeeks(dateLeft: DateInput, dateRight: DateInput, options?: WeekOptions): number;
 /**
- * Calculate the difference in complete hours between two dates.
+ * Calculate the difference in local hours between two dates.
  *
- * This function calculates the number of complete hours between two dates by
- * comparing them at the start of each hour. Minutes, seconds, and milliseconds
- * are ignored to ensure accurate hour counting.
+ * This function counts the local hour starts (as returned by `truncHour`)
+ * between two dates. Minutes, seconds, and milliseconds are ignored.
  *
  * @param dateLeft - The first date as a Date object, timestamp (number), or ISO 8601 string
  * @param dateRight - The second date as a Date object, timestamp (number), or ISO 8601 string
- * @returns The difference in complete hours (negative if dateLeft is before dateRight), or NaN if any input is invalid
+ * @returns The number of local hour starts between the dates (negative if dateLeft is before dateRight), or NaN if any input is invalid
  *
  * @example
  * ```typescript
@@ -2901,7 +2900,7 @@ export declare function diffWeeks(dateLeft: DateInput, dateRight: DateInput, opt
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity
  * - Handles day, month, and year boundaries correctly
- * - Uses Math.round to ensure integer results
+ * - Counts local hour starts, so a local hour shortened by a UTC offset change counts as a full hour
  */
 export declare function diffHours(dateLeft: DateInput, dateRight: DateInput): number;
 /**
@@ -2954,15 +2953,14 @@ export declare function diffHours(dateLeft: DateInput, dateRight: DateInput): nu
  */
 export declare function diffMilliseconds(dateLeft: DateInput, dateRight: DateInput): number;
 /**
- * Calculate the difference in complete minutes between two dates.
+ * Calculate the difference in local minutes between two dates.
  *
- * This function calculates the number of complete minutes between two dates by
- * comparing them at the start of each minute. Seconds and milliseconds are
- * ignored to ensure accurate minute counting.
+ * This function counts the local minute starts (as returned by `truncMinute`)
+ * between two dates. Seconds and milliseconds are ignored.
  *
  * @param dateLeft - The first date as a Date object, timestamp (number), or ISO 8601 string
  * @param dateRight - The second date as a Date object, timestamp (number), or ISO 8601 string
- * @returns The difference in complete minutes (negative if dateLeft is before dateRight), or NaN if any input is invalid
+ * @returns The number of local minute starts between the dates (negative if dateLeft is before dateRight), or NaN if any input is invalid
  *
  * @example
  * ```typescript
@@ -2999,7 +2997,7 @@ export declare function diffMilliseconds(dateLeft: DateInput, dateRight: DateInp
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity
  * - Handles hour, day, month, and year boundaries correctly
- * - Uses Math.round to ensure integer results
+ * - Counts local minute starts, so a local minute shortened by a UTC offset change counts as a full minute
  */
 export declare function diffMinutes(dateLeft: DateInput, dateRight: DateInput): number;
 /**

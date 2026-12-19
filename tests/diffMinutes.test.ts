@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { diffMinutes } from "../src/diffMinutes";
 
 describe("diffMinutes", () => {
@@ -171,5 +171,34 @@ function atYear(
 describe("diffMinutes - years 0-99", () => {
   it("counts minutes across years 0-99", () => {
     expect(diffMinutes(atYear(100, 0, 1), atYear(99, 11, 31, 23, 59))).toBe(1);
+  });
+});
+
+describe("diffMinutes around a local mean time change of seconds", () => {
+  const offsetChange = new Date("1879-12-31T14:11:20Z").getTime();
+
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Pacific/Port_Moresby");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("counts the 8-second local minute after the clocks fall back", () => {
+    const shortMinute = new Date(offsetChange + 2_000);
+    const nextMinute = new Date(offsetChange + 10_000);
+    expect(diffMinutes(nextMinute, shortMinute)).toBe(1);
+    expect(diffMinutes(shortMinute, nextMinute)).toBe(-1);
+  });
+
+  it("counts the extra short minute across a whole year", () => {
+    const start = new Date(1879, 5, 1);
+    const end = new Date(1880, 5, 1);
+    expect(diffMinutes(end, start)).toBe(366 * 24 * 60 + 1);
+    vi.stubGlobal("Temporal", undefined);
+    expect(diffMinutes(end, start)).toBe(366 * 24 * 60 + 1);
+    vi.unstubAllGlobals();
   });
 });

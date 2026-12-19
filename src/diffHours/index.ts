@@ -1,18 +1,17 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
-import { truncateToUnit } from "../_lib/truncateToUnit";
+import { diffUnitStarts } from "../_lib/truncateToUnit";
 
 /**
- * Calculate the difference in complete hours between two dates.
+ * Calculate the difference in local hours between two dates.
  *
- * This function calculates the number of complete hours between two dates by
- * comparing them at the start of each hour. Minutes, seconds, and milliseconds
- * are ignored to ensure accurate hour counting.
+ * This function counts the local hour starts (as returned by `truncHour`)
+ * between two dates. Minutes, seconds, and milliseconds are ignored.
  *
  * @param dateLeft - The first date as a Date object, timestamp (number), or ISO 8601 string
  * @param dateRight - The second date as a Date object, timestamp (number), or ISO 8601 string
- * @returns The difference in complete hours (negative if dateLeft is before dateRight), or NaN if any input is invalid
+ * @returns The number of local hour starts between the dates (negative if dateLeft is before dateRight), or NaN if any input is invalid
  *
  * @example
  * ```typescript
@@ -49,20 +48,12 @@ import { truncateToUnit } from "../_lib/truncateToUnit";
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity
  * - Handles day, month, and year boundaries correctly
- * - Uses Math.round to ensure integer results
+ * - Counts local hour starts, so a local hour shortened by a UTC offset change counts as a full hour
  */
 export function diffHours(dateLeft: DateInput, dateRight: DateInput): number {
   // Calculation functions return NaN for invalid inputs (graceful error handling)
   // This differs from boolean functions (return false) and comparison functions (throw errors)
   if (!isValidDateInput(dateLeft) || !isValidDateInput(dateRight)) return NaN;
 
-  const dtLeft = toDate(dateLeft);
-  const dtRight = toDate(dateRight);
-  const leftHour = truncateToUnit(dtLeft, "hour");
-  const rightHour = truncateToUnit(dtRight, "hour");
-
-  const diffTime = leftHour.getTime() - rightHour.getTime();
-  const millisecondsPerHour = 1000 * 60 * 60;
-
-  return Math.round(diffTime / millisecondsPerHour);
+  return diffUnitStarts(toDate(dateLeft), toDate(dateRight), "hour");
 }

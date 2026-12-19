@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `parse` returns Invalid Date when `referenceDate` is not a `Date` (e.g. a string or timestamp passed from JavaScript) instead of throwing a `TypeError`
 - Importing a single function no longer bundles the `format`/`parse` token tables and the en-US locale (e.g. `import { isValid }` alone: ~9.5 KB → ~0.3 KB minified)
 - `startOfMonth`, `startOfYear`, `endOfMonth` and `endOfYear` are as fast as in 1.0.5 again (1.1.0 made them 1.4-1.6x slower)
+- `diffHours` and `diffMinutes` count the local hour (minute) starts between the two dates, so they no longer depend on argument order or count a local hour (minute) shortened by a UTC offset change as `0` (e.g. `Australia/Lord_Howe`, `Pacific/Chatham`, local mean time). Both functions are about 1.8x slower for differences under 6 days, and slower in proportion to the number of offset changes crossed over longer spans (30 years in `America/New_York`: ~0.4 µs → ~38 µs with `Temporal`); without `Temporal.ZonedDateTime.prototype.getTimeZoneTransition` they check the offset every 6 days of the span instead (30 years: ~0.17 ms in `Asia/Tokyo`, ~0.6 ms in `America/New_York`)
 
 ### Removed
 
