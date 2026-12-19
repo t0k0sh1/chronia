@@ -115,6 +115,10 @@ format(date, "yyyy'年'M'月'd'日' (EEEE)", ja);
 | **Day of Year** | `D`              | `15`           | Day of year (1-366)            |
 |                 | `DD`             | `15`           | With 2-digit padding           |
 |                 | `DDD`            | `015`          | With 3-digit padding           |
+| **UTC Offset**  | `X`              | `+09`          | Hours (minutes when non-zero)  |
+|                 | `XX`             | `+0900`        | Hours and minutes              |
+|                 | `XXX`            | `+09:00`       | With colon; `Z` for UTC        |
+|                 | `x`, `xx`, `xxx` | `+09:00`       | Same, `+00:00` for UTC         |
 
 ### Pattern Syntax Rules
 

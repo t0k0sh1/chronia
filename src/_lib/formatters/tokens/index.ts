@@ -9,6 +9,7 @@ import { formatMillisecond } from "./millisecond";
 import { formatDayPeriod } from "./dayPeriod";
 import { formatDayOfYear } from "./dayOfYear";
 import { formatWeekday } from "./weekday";
+import { formatOffset } from "./offset";
 
 export const tokens: {
   formatEra: typeof formatEra;
@@ -22,6 +23,7 @@ export const tokens: {
   formatDayPeriod: typeof formatDayPeriod;
   formatDayOfYear: typeof formatDayOfYear;
   formatWeekday: typeof formatWeekday;
+  formatOffset: typeof formatOffset;
 } = {
   formatEra,
   formatYear,
@@ -34,4 +36,5 @@ export const tokens: {
   formatDayPeriod,
   formatDayOfYear,
   formatWeekday,
+  formatOffset,
 };

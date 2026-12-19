@@ -223,7 +223,8 @@ export type DateFields = {
 export type Formatter = (
   fields: DateFields,
   token: string,
-  locale?: Locale,
+  locale: Locale | undefined,
+  date: Date,
 ) => string;
 
 /**
@@ -249,6 +250,7 @@ export type DateComponents = {
   isPM: boolean;
   hours12: number | null;
   isBC?: boolean;
+  offset?: number;
 };
 
 /**

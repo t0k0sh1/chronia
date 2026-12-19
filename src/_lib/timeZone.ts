@@ -9,6 +9,8 @@ export type TimeZone = {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_TIME = 8.64e15;
+const GREGORIAN_CYCLE_YEARS = 400;
+const GREGORIAN_CYCLE_MS = 146097 * DAY_MS;
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const localTimeZone: TimeZone = {
@@ -39,16 +41,21 @@ const localTimeZone: TimeZone = {
   },
 };
 
-function wallClockAsUtc(wallClock: WallClock): number {
+export function wallClockAsUtc(wallClock: WallClock): number {
+  const cyclesTowardEpoch = wallClock.year > 0 ? 1 : -1;
   const date = new Date(0);
-  date.setUTCFullYear(wallClock.year, wallClock.month, wallClock.day);
+  date.setUTCFullYear(
+    wallClock.year - cyclesTowardEpoch * GREGORIAN_CYCLE_YEARS,
+    wallClock.month,
+    wallClock.day,
+  );
   date.setUTCHours(
     wallClock.hours,
     wallClock.minutes,
     wallClock.seconds,
     wallClock.milliseconds,
   );
-  return date.getTime();
+  return date.getTime() + cyclesTowardEpoch * GREGORIAN_CYCLE_MS;
 }
 
 function createIanaTimeZone(timeZone: string): TimeZone | null {

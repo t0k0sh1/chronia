@@ -52,6 +52,7 @@ original.getTime() === parsed.getTime(); // true
 - **Era**: `G`, `GG`, `GGG`, `GGGG`, `GGGGG` (AD/BC)
 - **Weekday**: `E`, `EE`, `EEE`, `EEEE`, `EEEEE`
 - **Day of Year**: `D`, `DD`, `DDD`
+- **UTC Offset**: `X`, `XX`, `XXX`, `x`, `xx`, `xxx`
 
 ### Pattern Matching
 

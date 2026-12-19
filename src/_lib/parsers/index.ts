@@ -14,4 +14,6 @@ export const parsers: { [token: string]: Parser } = {
   a: tokens.parseDayPeriod,
   D: tokens.parseDayOfYear,
   E: tokens.parseWeekday,
+  X: tokens.parseOffset,
+  x: tokens.parseOffset,
 };
