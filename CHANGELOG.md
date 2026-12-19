@@ -9,9 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- UTC offset tokens `XXXX`, `XXXXX`, `xxxx` and `xxxxx` in `format` and `parse`: basic and extended formats with seconds when the offset has them (e.g. `+091859`, `+09:18:59` for local mean time), so such dates round-trip. Previously they behaved like `XXX`
+
 ### Changed
 
+- `startOfWeek`, `endOfWeek`, `diffWeeks` and `isSameWeek` treat `weekStartsOn: null` as invalid (Invalid Date / `NaN` / `false`) instead of as Sunday, like any other value that is not an integer from 0 to 6
+
 ### Fixed
+
+- `parse` returns Invalid Date when `referenceDate` is not a `Date` (e.g. a string or timestamp passed from JavaScript) instead of throwing a `TypeError`
+- Importing a single function no longer bundles the `format`/`parse` token tables and the en-US locale (e.g. `import { isValid }` alone: ~9.5 KB → ~0.3 KB minified)
+- `startOfMonth`, `startOfYear`, `endOfMonth` and `endOfYear` are as fast as in 1.0.5 again (1.1.0 made them 1.4-1.6x slower)
 
 ### Removed
 
