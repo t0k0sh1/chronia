@@ -3718,7 +3718,7 @@ export declare function isSameWeek(dateLeft: DateInput, dateRight: DateInput, op
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Ignores minute, second, and millisecond components in the comparison
  * - Requires year, month, day, AND hour to match
- * - Uses diffHours internally to determine if the hour difference is zero
+ * - Compares both dates truncated to the start of their local hour
  * - Handles DST transitions correctly
  */
 export declare function isSameHour(dateLeft: DateInput, dateRight: DateInput): boolean;
@@ -3773,7 +3773,7 @@ export declare function isSameHour(dateLeft: DateInput, dateRight: DateInput): b
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Ignores second and millisecond components in the comparison
  * - Requires year, month, day, hour, AND minute to match
- * - Uses diffMinutes internally to determine if the minute difference is zero
+ * - Compares both dates truncated to the start of their local minute
  * - Handles DST transitions correctly
  */
 export declare function isSameMinute(dateLeft: DateInput, dateRight: DateInput): boolean;

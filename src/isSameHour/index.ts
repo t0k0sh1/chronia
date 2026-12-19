@@ -1,5 +1,7 @@
 import type { DateInput } from "../types";
-import { diffHours } from "../diffHours";
+import { isValidDateInput } from "../_lib/validators";
+import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Check if two dates are in the same hour.
@@ -52,9 +54,13 @@ import { diffHours } from "../diffHours";
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Ignores minute, second, and millisecond components in the comparison
  * - Requires year, month, day, AND hour to match
- * - Uses diffHours internally to determine if the hour difference is zero
+ * - Compares both dates truncated to the start of their local hour
  * - Handles DST transitions correctly
  */
 export function isSameHour(dateLeft: DateInput, dateRight: DateInput): boolean {
-  return diffHours(dateLeft, dateRight) === 0;
+  if (!isValidDateInput(dateLeft) || !isValidDateInput(dateRight)) return false;
+  return (
+    truncateToUnit(toDate(dateLeft), "hour").getTime() ===
+    truncateToUnit(toDate(dateRight), "hour").getTime()
+  );
 }

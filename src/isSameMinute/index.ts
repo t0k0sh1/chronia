@@ -1,5 +1,7 @@
 import type { DateInput } from "../types";
-import { diffMinutes } from "../diffMinutes";
+import { isValidDateInput } from "../_lib/validators";
+import { toDate } from "../_lib/toDate";
+import { truncateToUnit } from "../_lib/truncateToUnit";
 
 /**
  * Check if two dates are in the same minute.
@@ -52,12 +54,16 @@ import { diffMinutes } from "../diffMinutes";
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Ignores second and millisecond components in the comparison
  * - Requires year, month, day, hour, AND minute to match
- * - Uses diffMinutes internally to determine if the minute difference is zero
+ * - Compares both dates truncated to the start of their local minute
  * - Handles DST transitions correctly
  */
 export function isSameMinute(
   dateLeft: DateInput,
   dateRight: DateInput,
 ): boolean {
-  return diffMinutes(dateLeft, dateRight) === 0;
+  if (!isValidDateInput(dateLeft) || !isValidDateInput(dateRight)) return false;
+  return (
+    truncateToUnit(toDate(dateLeft), "minute").getTime() ===
+    truncateToUnit(toDate(dateRight), "minute").getTime()
+  );
 }

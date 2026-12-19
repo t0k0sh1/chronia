@@ -25,7 +25,7 @@ function isSameHour(dateLeft: DateInput, dateRight: DateInput): boolean;
 
 ## Description
 
-The `isSameHour` function determines whether two dates occur within the same hour by comparing their year, month, day, and hour components. The minute, second, and millisecond components are ignored in the comparison. Internally, it uses the `diffHours` function and checks if the difference equals zero.
+The `isSameHour` function determines whether two dates occur within the same hour by comparing their year, month, day, and hour components. The minute, second, and millisecond components are ignored in the comparison. Internally, it truncates both dates to the start of their local hour and checks that the results are equal.
 
 ### Specification
 
@@ -46,7 +46,7 @@ The `isSameHour` function determines whether two dates occur within the same hou
 ### Behavior Notes
 
 - No exceptions are thrown; invalid inputs return `false`
-- Uses the `diffHours` function internally for consistency across the library
+- Truncates both dates with the same logic as `truncHour`, so two dates are in the same hour exactly when `truncHour` returns the same instant for both
 - Handles daylight saving time (DST) transitions correctly
 - Type-safe with TypeScript, accepting only `Date | number`
 - Validates both arguments before processing using Chronia's internal validation utilities
