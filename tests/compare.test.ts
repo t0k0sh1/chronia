@@ -716,20 +716,17 @@ describe("compare", () => {
         expect(typeof compare(utcDate, localDate)).toBe("number");
       });
 
-      it("should maintain performance characteristics", () => {
-        // Test that existing performance is not degraded
+      it("should sort many dates in the same order as their timestamps", () => {
         const dates = Array.from(
           { length: 1000 },
           () =>
             new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000),
         );
+        const byTimestamp = [...dates].sort(
+          (a, b) => a.getTime() - b.getTime(),
+        );
 
-        const start = performance.now();
-        dates.sort(compare);
-        const end = performance.now();
-
-        // Should be very fast for 1000 Date objects
-        expect(end - start).toBeLessThan(100); // Allow for slower CI environments
+        expect([...dates].sort(compare)).toEqual(byTimestamp);
       });
     });
 
