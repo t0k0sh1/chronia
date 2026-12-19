@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { truncateToUnit } from "../../src/_lib/truncateToUnit";
 
 describe("truncateToUnit", () => {
@@ -313,5 +313,49 @@ describe("truncateToUnit", () => {
       expect(Number.isNaN(resultPositive.getTime())).toBe(true);
       expect(Number.isNaN(resultNegative.getTime())).toBe(true);
     });
+  });
+});
+
+describe("truncateToUnit around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("keeps the first occurrence of a repeated hour in that occurrence", () => {
+    expect(
+      truncateToUnit(new Date("2024-11-03T05:30:45.678Z"), "hour"),
+    ).toEqual(new Date("2024-11-03T05:00:00Z"));
+  });
+
+  it("keeps the second occurrence of a repeated hour in that occurrence", () => {
+    expect(
+      truncateToUnit(new Date("2024-11-03T06:30:45.678Z"), "hour"),
+    ).toEqual(new Date("2024-11-03T06:00:00Z"));
+    expect(
+      truncateToUnit(new Date("2024-11-03T06:30:45.678Z"), "minute"),
+    ).toEqual(new Date("2024-11-03T06:30:00Z"));
+    expect(
+      truncateToUnit(new Date("2024-11-03T06:30:45.678Z"), "second"),
+    ).toEqual(new Date("2024-11-03T06:30:45Z"));
+  });
+});
+
+describe("truncateToUnit around a 30-minute DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Australia/Lord_Howe");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("truncates to the start of the local hour when a 30-minute fall-back splits it", () => {
+    expect(truncateToUnit(new Date("2024-04-06T15:06:55Z"), "hour")).toEqual(
+      new Date("2024-04-06T14:00:00Z"),
+    );
   });
 });

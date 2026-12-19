@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { addMilliseconds } from "../src/addMilliseconds";
 
 /**
@@ -379,5 +379,21 @@ describe("addMilliseconds", () => {
       expect(date.getTime()).toBe(originalTime);
       expect(result.getTime()).not.toBe(originalTime);
     });
+  });
+});
+
+describe("addMilliseconds around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("returns the same instant when adding 0 in the second occurrence of a repeated hour", () => {
+    expect(addMilliseconds(new Date("2024-11-03T06:30:00Z"), 0)).toEqual(
+      new Date("2024-11-03T06:30:00Z"),
+    );
   });
 });

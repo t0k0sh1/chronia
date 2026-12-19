@@ -52,8 +52,5 @@ export function addHours(date: DateInput, amount: number): Date {
   if (!isValidDateInput(date) || !isValidNumber(amount)) return new Date(NaN);
 
   const dt = toDate(date);
-  const hoursToAdd = Math.trunc(amount);
-
-  dt.setHours(dt.getHours() + hoursToAdd);
-  return dt;
+  return new Date(dt.getTime() + Math.trunc(amount) * 3_600_000);
 }

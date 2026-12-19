@@ -52,8 +52,5 @@ export function addSeconds(date: DateInput, amount: number): Date {
   if (!isValidDateInput(date) || !isValidNumber(amount)) return new Date(NaN);
 
   const dt = toDate(date);
-  const secondsToAdd = Math.trunc(amount);
-
-  dt.setSeconds(dt.getSeconds() + secondsToAdd);
-  return dt;
+  return new Date(dt.getTime() + Math.trunc(amount) * 1_000);
 }

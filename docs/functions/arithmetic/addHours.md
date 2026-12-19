@@ -45,7 +45,7 @@ The `addHours` function performs hour-based date arithmetic by adding (or subtra
   - Day boundary crossing
   - Month boundary crossing
   - Year boundary crossing
-  - Daylight Saving Time transitions (handled by native Date implementation)
+  - Daylight Saving Time transitions (the result is exactly `amount` elapsed hours away)
 
 #### Returns Invalid Date when:
 

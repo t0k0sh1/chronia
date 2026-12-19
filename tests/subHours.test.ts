@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { subHours } from "../src/subHours";
 
 /**
@@ -380,5 +380,27 @@ describe("subHours", () => {
       expect(date.getTime()).toBe(originalTime);
       expect(result.getTime()).not.toBe(originalTime);
     });
+  });
+});
+
+describe("subHours around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("moves the instant back by elapsed hours out of the second occurrence of a repeated hour", () => {
+    expect(subHours(new Date("2024-11-03T06:30:00Z"), 1)).toEqual(
+      new Date("2024-11-03T05:30:00Z"),
+    );
+  });
+
+  it("moves the instant back by elapsed hours across the spring-forward gap", () => {
+    expect(subHours(new Date("2024-03-10T07:30:00Z"), 1)).toEqual(
+      new Date("2024-03-10T06:30:00Z"),
+    );
   });
 });

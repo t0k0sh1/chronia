@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { diffHours } from "../src/diffHours";
 
 describe("diffHours", () => {
@@ -165,5 +165,24 @@ function atYear(
 describe("diffHours - years 0-99", () => {
   it("counts hours across years 0-99", () => {
     expect(diffHours(atYear(100, 0, 1), atYear(99, 11, 31, 23))).toBe(1);
+  });
+});
+
+describe("diffHours around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("counts the hour between the two occurrences of a repeated hour", () => {
+    expect(
+      diffHours(
+        new Date("2024-11-03T06:30:00Z"),
+        new Date("2024-11-03T05:30:00Z"),
+      ),
+    ).toBe(1);
   });
 });
