@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
-import { createFormatter, format } from "../src";
+import { createFormatter, format, type Locale } from "../src";
 import { ja } from "../src/i18n";
 
 function utc(
@@ -95,6 +95,23 @@ describe("format with timeZone", () => {
     expect(format(date, "yyyy-MM-dd HH:mm", {})).toBe("2024-01-15 14:30");
     expect(format(date, "MMMM", { locale: ja })).toBe("1月");
     expect(format(date, "MMMM", ja)).toBe("1月");
+  });
+
+  it.each([["ja"], ["Asia/Tokyo"], [true], [1]])(
+    "ignores a non-object third argument %s from JavaScript",
+    (value) => {
+      const date = new Date(2024, 0, 15, 14, 30);
+      const localeOrOptions = value as unknown as Locale;
+      expect(format(date, "HH:mm MMMM", localeOrOptions)).toBe("14:30 January");
+      expect(createFormatter("HH:mm MMMM", localeOrOptions)(date)).toBe(
+        "14:30 January",
+      );
+    },
+  );
+
+  it("treats an object without locale or timeZone keys as a locale", () => {
+    const partialLocale = { weekday: ja.weekday } as unknown as Locale;
+    expect(format(new Date(2024, 0, 15), "EEEE", partialLocale)).toBe("月曜日");
   });
 
   it.each([["Invalid/Zone"], ["+09:00"], [""], [1 as unknown as string]])(

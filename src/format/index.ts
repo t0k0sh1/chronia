@@ -6,14 +6,20 @@ import { DateFields, Locale } from "../types";
 export type FormatOptions = {
   locale?: Locale;
   timeZone?: string;
-};
+} & { [K in keyof Locale]?: never };
 
-function toFormatOptions(
-  localeOrOptions: Locale | FormatOptions | undefined,
-): FormatOptions {
-  return localeOrOptions && "month" in localeOrOptions
-    ? { locale: localeOrOptions }
-    : (localeOrOptions ?? {});
+/**
+ * Treats an object with a `locale` or `timeZone` key as options and any other
+ * object as a locale, as in 1.0.5. A non-object is ignored rather than thrown
+ * on, so that JavaScript callers passing a wrong value still get a string.
+ */
+function toFormatOptions(localeOrOptions: unknown): FormatOptions {
+  if (typeof localeOrOptions !== "object" || localeOrOptions === null) {
+    return {};
+  }
+  return "locale" in localeOrOptions || "timeZone" in localeOrOptions
+    ? (localeOrOptions as FormatOptions)
+    : { locale: localeOrOptions as Locale };
 }
 
 /**
