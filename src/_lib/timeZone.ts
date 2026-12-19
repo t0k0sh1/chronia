@@ -133,6 +133,13 @@ function createIanaTimeZone(timeZone: string): TimeZone | null {
   return { toFields, toInstant };
 }
 
+// Creating an Intl.DateTimeFormat costs tens of microseconds, so resolved
+// zones are reused. Only valid zones are cached, and the cache is bounded
+// (least recently used out first), because zone names may come from untrusted
+// input.
+const MAX_CACHED_TIME_ZONES = 64;
+const timeZoneCache = /* @__PURE__ */ new Map<string, TimeZone>();
+
 export function resolveTimeZone(timeZone: unknown): TimeZone | null {
   if (timeZone === undefined) {
     return localTimeZone;
@@ -140,5 +147,18 @@ export function resolveTimeZone(timeZone: unknown): TimeZone | null {
   if (typeof timeZone !== "string") {
     return null;
   }
-  return createIanaTimeZone(timeZone);
+  const cached = timeZoneCache.get(timeZone);
+  if (cached !== undefined) {
+    timeZoneCache.delete(timeZone);
+    timeZoneCache.set(timeZone, cached);
+    return cached;
+  }
+  const zone = createIanaTimeZone(timeZone);
+  if (zone !== null) {
+    if (timeZoneCache.size >= MAX_CACHED_TIME_ZONES) {
+      timeZoneCache.delete(timeZoneCache.keys().next().value as string);
+    }
+    timeZoneCache.set(timeZone, zone);
+  }
+  return zone;
 }

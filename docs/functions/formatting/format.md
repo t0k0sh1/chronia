@@ -123,16 +123,17 @@ The `format` function transforms Date objects into human-readable strings by app
 - **Two single quotes** (`''`) represent a literal single quote character in the output
 - **Tokens are case-sensitive** (e.g., `MM` for month vs `mm` for minutes)
 - **Leading zeros** are added based on token length (e.g., `MM` → "01", `M` → "1")
-- **Unrecognized characters** outside of quotes are passed through as-is
+- **Unrecognized characters** outside of quotes are passed through as-is. `X` and `x` are UTC offset tokens since 1.1.0; quote them (e.g. `'x'`) to write the letters themselves
 
 ### Behavior Notes
 
 - No exceptions are thrown; an Invalid Date or an invalid `timeZone` returns `"Invalid Date"`
+- An object with a `locale` or `timeZone` key is read as options, and any other object as a locale. A third argument that is not an object (e.g. a locale name string passed from JavaScript) is ignored
 - Without `timeZone`, the date is written in the runtime's local time zone
 - With `timeZone`, the date is written as the wall-clock time in that IANA time zone, using the runtime's `Intl` time zone data. The Date itself is an instant and is not changed
 - `timeZone` accepts IANA names only (e.g. `"Asia/Tokyo"`, `"UTC"`); offset strings such as `"+09:00"` are not accepted
 - Offset tokens write the offset of the zone in use (`timeZone`, or the local time zone) at that instant, so it follows daylight saving time. Offsets with seconds (local mean time before standard time, e.g. `+09:18:59` in Tokyo before 1888) are truncated to minutes
-- Pattern tokenization occurs on every call with no internal caching
+- Pattern tokenization occurs on every call with no internal caching. Resolved time zones are cached (up to 64 zones), so repeated calls with the same `timeZone` do not create a new `Intl.DateTimeFormat` each time
 - Tokens are processed sequentially from left to right through the pattern string
 - Localized formatting (month names, weekday names, day periods, eras) falls back to English when no locale is provided
 - The 12-hour format treats midnight (00:00) as "12:00 AM" and noon (12:00) as "12:00 PM"

@@ -97,3 +97,26 @@ describe("startOfWeek in a time zone with DST", () => {
     );
   });
 });
+
+describe("startOfWeek in a time zone where DST starts at midnight", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Santiago");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("returns midnight of the first day when the input day has no midnight", () => {
+    // DST started at 00:00 on 2024-09-08, so that day begins at 01:00
+    expect(startOfWeek(new Date(2024, 8, 8, 12), { weekStartsOn: 1 })).toEqual(
+      new Date(2024, 8, 2),
+    );
+  });
+
+  it("returns the first moment of a first day that has no midnight", () => {
+    const result = startOfWeek(new Date(2024, 8, 10, 12));
+    expect(result.getDate()).toBe(8);
+    expect(result.getHours()).toBe(1);
+  });
+});

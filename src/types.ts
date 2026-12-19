@@ -240,6 +240,7 @@ export type ParseResult = {
 export type DateComponents = {
   year: number;
   month: number;
+  _monthParsed?: boolean; // Track whether month was explicitly parsed
   day: number;
   _dayParsed: boolean; // Track whether day was explicitly parsed
   dayOfYear?: number;

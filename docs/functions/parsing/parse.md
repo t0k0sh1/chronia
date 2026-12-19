@@ -57,6 +57,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - Parsed values are out of valid ranges (e.g., month 13, day 32)
 - The parsed day does not exist in the resulting month and year (e.g., `2023-02-29`, `2024-04-31`)
 - The parsed day of year does not exist in the resulting year (e.g., day 366 of 2023)
+- The parsed day of year disagrees with a parsed month or day (e.g., `parse("2024-060-03-01", "yyyy-DDD-MM-dd")`, since day 60 of 2024 is February 29)
 - Literal text in the pattern doesn't match the input string
 - Extra characters exist after the expected end of the input
 - The pattern contains unsupported tokens
@@ -184,6 +185,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - Automatically calculates month and day from day-of-year value
 - Respects leap years (366 days vs 365 days)
 - Resolved against the final year after all tokens, including the era, are parsed, regardless of token order (e.g., `parse("366-2023", "DDD-yyyy")` returns Invalid Date)
+- When the pattern also has a month or day token, they must name the same date as the day of year; otherwise the result is Invalid Date
 - Example: Day 32 in 2024 → February 1st
 
 #### Weekday Parsing

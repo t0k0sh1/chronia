@@ -116,6 +116,27 @@ parse("2024年1月15日", "yyyy'年'M'月'd'日'", { locale: ja });
 parse("2:30 PM", "h:mm a", { locale: enUS });
 ```
 
+### Time Zone and UTC Offset Support
+
+Without a `timeZone` option, the parsed wall-clock time is read in the runtime's local time zone. Pass an IANA `timeZone` to read it in another zone, or parse an offset token (`X`, `XX`, `XXX`, `x`, `xx`, `xxx`) to take the instant from the string:
+
+```typescript
+import { parse, createParser } from "chronia";
+
+parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" });
+// 2024-01-15T05:30:00Z
+
+parse("2024-01-15T14:30:00+09:00", "yyyy-MM-dd'T'HH:mm:ssXXX");
+// 2024-01-15T05:30:00Z
+
+const parseNewYork = createParser("yyyy-MM-dd HH:mm", {
+  timeZone: "America/New_York",
+});
+parseNewYork("2024-01-15 09:30"); // 2024-01-15T14:30:00Z
+```
+
+When the string has an offset, the offset wins over `timeZone`. An invalid `timeZone` makes `parse` return Invalid Date and `createParser` throw a `TypeError`. See [parse](./parse.md) for DST gaps and overlaps.
+
 ### Reference Date for Missing Components
 
 When the pattern doesn't specify certain date components, the parser uses values from a reference date (defaults to current date):
@@ -241,17 +262,18 @@ if (!isValid(date)) {
 
 ## Use Case Guide
 
-| Scenario                          | Pattern Example                  | Notes                               |
-| --------------------------------- | -------------------------------- | ----------------------------------- |
-| Parse ISO 8601 dates              | `"yyyy-MM-dd"`                   | Standard API format                 |
-| Parse US form input               | `"MM/dd/yyyy"`                   | Common in US applications           |
-| Parse European dates              | `"dd.MM.yyyy"` or `"dd/MM/yyyy"` | Common in European applications     |
-| Parse log timestamps              | `"yyyy-MM-dd HH:mm:ss"`          | Common in server logs               |
-| Parse user-friendly dates         | `"MMMM dd, yyyy"`                | Requires locale for month names     |
-| Parse 12-hour time                | `"h:mm a"`                       | Must include day period token       |
-| Parse time only                   | `"HH:mm:ss"`                     | Uses current date or reference date |
-| Parse day of year                 | `"yyyy-DDD"`                     | Useful for scientific data          |
-| Parse with timezone (T separator) | `"yyyy-MM-dd'T'HH:mm:ss"`        | ISO 8601 format                     |
+| Scenario                        | Pattern Example                   | Notes                               |
+| ------------------------------- | --------------------------------- | ----------------------------------- |
+| Parse ISO 8601 dates            | `"yyyy-MM-dd"`                    | Standard API format                 |
+| Parse US form input             | `"MM/dd/yyyy"`                    | Common in US applications           |
+| Parse European dates            | `"dd.MM.yyyy"` or `"dd/MM/yyyy"`  | Common in European applications     |
+| Parse log timestamps            | `"yyyy-MM-dd HH:mm:ss"`           | Common in server logs               |
+| Parse user-friendly dates       | `"MMMM dd, yyyy"`                 | Requires locale for month names     |
+| Parse 12-hour time              | `"h:mm a"`                        | Must include day period token       |
+| Parse time only                 | `"HH:mm:ss"`                      | Uses current date or reference date |
+| Parse day of year               | `"yyyy-DDD"`                      | Useful for scientific data          |
+| Parse ISO 8601 with UTC offset  | `"yyyy-MM-dd'T'HH:mm:ssXXX"`      | The offset determines the instant   |
+| Parse wall-clock time in a zone | `"yyyy-MM-dd HH:mm"` + `timeZone` | IANA name, e.g. `"Asia/Tokyo"`      |
 
 ## Common Patterns
 
@@ -639,6 +661,7 @@ interface Locale {
 interface ParseOptions {
   locale?: Locale;
   referenceDate?: Date;
+  timeZone?: string; // IANA time zone name, e.g. "Asia/Tokyo"
 }
 ```
 

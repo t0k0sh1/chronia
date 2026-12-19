@@ -11,9 +11,9 @@ Chronia is a modern, lightweight TypeScript date/time utility library with compr
 - 🚀 **TypeScript-first** – Strict typings with TypeScript 5.9+
 - 📦 **Lightweight** – ESM/CJS dual modules, fully tree-shakable
 - 🌍 **Internationalization** – Built-in locale support
-- 📅 **Comprehensive Utilities** – 76 functions organized into 11 categories for date operations
+- 📅 **Comprehensive Utilities** – 85 functions organized into 11 categories for date operations
 - 🎯 **Consistent API** – Unified support for `Date` objects, timestamps, and ISO 8601 strings
-- ✅ **Safe Error Handling** – No exceptions; graceful degradation
+- ✅ **Safe Error Handling** – Errors are returned as values, not thrown; graceful degradation
 - ⚡ **Well-tested** – 3500+ automated test cases
 
 ---
@@ -49,7 +49,7 @@ Chronia is a modern, lightweight TypeScript date/time utility library with compr
 
 ## Installation
 
-Chronia requires **Node.js v18 to v24**.
+Chronia requires **Node.js v18 or higher**.
 
 ```bash
 # Using pnpm (recommended)
@@ -94,7 +94,7 @@ isValid(new Date(2025, 0, 1)); // true
 
 // Timestamp
 isValid(1704067200000); // true
-getYear(1704067200000); // 2025
+getYear(1704067200000); // 2024 (2024-01-01T00:00:00Z; 2023 in time zones west of UTC)
 
 // ISO 8601 string
 isValid("2025-01-01"); // true
@@ -104,7 +104,7 @@ getYear("2025-01-15T14:30:00Z"); // 2025
 
 ### Error Handling
 
-Chronia never throws exceptions. Invalid inputs return predictable values:
+Chronia does not throw for invalid input; it returns predictable values instead. The only functions that throw are `createFormatter` and `createParser`, which throw a `TypeError` when created with a non-string pattern or an invalid `timeZone`:
 
 ```typescript
 import { isValid, getYear, addDays } from "chronia";
@@ -179,7 +179,7 @@ isBefore(morning, evening, { unit: "day" }); // false (same day)
 
 ## Function Categories
 
-Chronia organizes its 76 functions into 11 logical categories:
+Chronia organizes its 85 functions into 11 logical categories:
 
 ### [Validations](./functions/validations/)
 
@@ -565,6 +565,7 @@ Chronia follows a **no-exceptions** philosophy:
 - **Validation functions** return `false` for invalid input
 - **Accessor functions** return `NaN` for invalid input
 - **Transformation functions** return `Invalid Date` for invalid input
+- **Factories** (`createFormatter`, `createParser`) are the exception: they throw a `TypeError` for a non-string pattern or an invalid `timeZone`, so a misconfigured formatter or parser fails when it is created
 
 ### Handling Invalid Inputs
 

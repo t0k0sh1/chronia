@@ -276,6 +276,31 @@ describe("parse", () => {
         expect(isNaN(result.getTime())).toBe(true);
       },
     );
+
+    it.each([
+      ["2024-060-02-31", "yyyy-DDD-MM-dd"],
+      ["2024-060-12-25", "yyyy-DDD-MM-dd"],
+      ["2024-060-03", "yyyy-DDD-MM"],
+      ["2024-060-01", "yyyy-DDD-dd"],
+      ["2024-03-01-060", "yyyy-MM-dd-DDD"],
+      ["2024-060-Mar", "yyyy-DDD-MMM"],
+    ])(
+      "rejects %s when the day of year conflicts with the month or day",
+      (input, pattern) => {
+        expect(isNaN(parse(input, pattern).getTime())).toBe(true);
+      },
+    );
+
+    it.each([
+      ["2024-060-02-29", "yyyy-DDD-MM-dd"],
+      ["2024-02-29-060", "yyyy-MM-dd-DDD"],
+      ["2024-060-Feb", "yyyy-DDD-MMM"],
+    ])(
+      "accepts %s when the day of year agrees with the month and day",
+      (input, pattern) => {
+        expect(parse(input, pattern)).toEqual(new Date(2024, 1, 29));
+      },
+    );
   });
 
   describe("era parsing", () => {

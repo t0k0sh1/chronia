@@ -23,9 +23,10 @@ It offers a simple, consistent, and functional API that makes working with dates
 - 🚀 **TypeScript-first** – Strict typings with TypeScript 5.9+
 - 📦 **Lightweight** – ESM/CJS dual modules, fully tree-shakable
 - 🌍 **Internationalization** – Built-in locale support (39 locales)
+- 🕒 **Time Zones** – Format and parse in any IANA time zone and with UTC offsets, using the runtime's `Intl` data
 - 📅 **Comprehensive Utilities** – Formatting, parsing, arithmetic, comparison, ranges, differences
 - 🎯 **Consistent API** – Unified support for `Date` objects, timestamps, and ISO 8601 strings
-- ✅ **Safe Error Handling** – No exceptions; standardized values (`Invalid Date`, `NaN`, `false`)
+- ✅ **Safe Error Handling** – Errors are returned as standardized values (`Invalid Date`, `NaN`, `false`) instead of exceptions
 - ⚡ **Well-tested** – 3500+ automated test cases ensure reliability
 
 ## Installation
@@ -63,7 +64,7 @@ console.log(isAfter(nextWeek, current)); // true
 
 ## Function Categories
 
-Chronia provides 76 functions organized into 11 categories:
+Chronia provides 85 functions organized into 11 categories:
 
 > 📚 **For AI Agents**: Detailed documentation optimized for AI comprehension is available in the [`docs/`](docs/) directory. See [`docs/README.md`](docs/README.md) for a complete guide.
 
@@ -250,6 +251,11 @@ Exported constants and TypeScript type definitions.
 - `BoundsType` - Type for boundary options
 - `BetweenOption` - Type for between operation options
 - `CompareOptions` - Type for compare function options
+- `ComparisonOptions` - Type for comparison function options
+- `WeekOptions` - Type for week function options
+- `WeekStartsOn` - Type for the first day of the week (`0`-`6`)
+- `FormatOptions` - Type for `format` and `createFormatter` options
+- `ParseOptions` - Type for `parse` and `createParser` options
 
 📖 _Detailed documentation_: [Types](src/types.ts)
 
@@ -272,6 +278,12 @@ const date = new Date(2024, 0, 15);
 
 format(date, "yyyy-MM-dd HH:mm:ss"); // "2024-01-15 00:00:00"
 parse("2024-01-15", "yyyy-MM-dd"); // Date object
+
+// Time zones and UTC offsets
+const instant = new Date(Date.UTC(2024, 0, 15, 5, 30));
+format(instant, "yyyy-MM-dd HH:mm XXX", { timeZone: "Asia/Tokyo" }); // "2024-01-15 14:30 +09:00"
+parse("2024-01-15 14:30", "yyyy-MM-dd HH:mm", { timeZone: "Asia/Tokyo" }); // 2024-01-15T05:30:00Z
+parse("2024-01-15T14:30:00+09:00", "yyyy-MM-dd'T'HH:mm:ssXXX"); // 2024-01-15T05:30:00Z
 ```
 
 Supports standard Unicode tokens. See [API Reference](https://t0k0sh1.github.io/chronia/site/) for full list.
@@ -329,6 +341,7 @@ isValid(new Date("invalid")); // false
   - **boolean**: `false` (Note: may also indicate a valid negative result; check input validity when needed)
 - Use the `isValid` function to detect invalid values for `Date` and `number` results
 - This ensures consistent and predictable error handling across all APIs
+- The one exception is `createFormatter` and `createParser`, which throw a `TypeError` when the pattern is not a string or the `timeZone` option is not a valid IANA time zone name, so that a misconfigured formatter or parser fails when it is created
 
 Example: `isAfter(date1, date2)` returns `false` if `date1` is **before** `date2` (valid),
 but also `false` if either input is invalid (error).

@@ -381,7 +381,7 @@ export declare function addYears(date: DateInput, amount: number): Date;
 export type FormatOptions = {
   locale?: Locale;
   timeZone?: string;
-};
+} & { [K in keyof Locale]?: never; };
 /**
  * Format a Date object according to a format pattern.
  *

@@ -325,7 +325,12 @@ function compileParser(pattern: string): CompiledParser {
           dateComponents.year,
           dateComponents.dayOfYear,
         );
-        if (resolved === null) {
+        if (
+          resolved === null ||
+          (dateComponents._monthParsed &&
+            dateComponents.month !== resolved.month) ||
+          (dateComponents._dayParsed && dateComponents.day !== resolved.day)
+        ) {
           return new Date(NaN);
         }
         dateComponents.month = resolved.month;
