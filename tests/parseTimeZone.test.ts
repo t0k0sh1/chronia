@@ -153,4 +153,18 @@ describe("createParser with timeZone", () => {
       expect(() => createParser(pattern, { timeZone })).toThrow(TypeError);
     },
   );
+
+  it.each([
+    ["275760-09-13 AD 09:00", "Asia/Tokyo", 8.64e15],
+    ["275760-09-13 AD 09:01", "Asia/Tokyo", NaN],
+    ["271822-04-19 BC 19:00", "Etc/GMT+5", -8.64e15],
+    ["271822-04-19 BC 18:59", "Etc/GMT+5", NaN],
+  ])(
+    "reads %s in %s at the edge of the Date range",
+    (input, timeZone, expected) => {
+      expect(parse(input, "y-MM-dd G HH:mm", { timeZone }).getTime()).toBe(
+        expected,
+      );
+    },
+  );
 });

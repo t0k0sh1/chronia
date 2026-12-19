@@ -83,4 +83,14 @@ describe("format offset tokens", () => {
     expect(formatNewYork(new Date(Date.UTC(2024, 0, 15, 12)))).toBe("-05:00");
     expect(formatNewYork(new Date(Date.UTC(2024, 6, 15, 12)))).toBe("-04:00");
   });
+
+  it.each([
+    [new Date(8.64e15), "Asia/Tokyo", "+09:00"],
+    [new Date(-8.64e15), "America/New_York", "-04:56"],
+  ])(
+    "writes the offset at the edge of the Date range (%s in %s)",
+    (date, timeZone, expected) => {
+      expect(format(date, "XXX", { timeZone })).toBe(expected);
+    },
+  );
 });

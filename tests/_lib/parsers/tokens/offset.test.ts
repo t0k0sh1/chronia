@@ -134,4 +134,16 @@ describe("parse offset tokens", () => {
       ).toBe(date.getTime());
     },
   );
+
+  it.each([
+    ["275760-09-13 AD 09:00+09:00", 8.64e15],
+    ["275760-09-13 AD 09:01+09:00", NaN],
+    ["271822-04-19 BC 19:00-05:00", -8.64e15],
+    ["271822-04-19 BC 18:59-05:00", NaN],
+  ])(
+    "reads an instant at the edge of the Date range from %s",
+    (input, expected) => {
+      expect(parse(input, "y-MM-dd G HH:mmXXX").getTime()).toBe(expected);
+    },
+  );
 });
