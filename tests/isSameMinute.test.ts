@@ -376,3 +376,22 @@ describe("isSameMinute around a DST transition", () => {
     ).toBe(false);
   });
 });
+
+describe("isSameMinute around a UTC offset change of a few seconds", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Lima");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("distinguishes a minute shortened to 24 seconds from the next minute", () => {
+    expect(
+      isSameMinute(
+        new Date("1890-01-01T05:08:22Z"),
+        new Date("1890-01-01T05:08:42Z"),
+      ),
+    ).toBe(false);
+  });
+});

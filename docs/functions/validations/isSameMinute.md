@@ -25,7 +25,7 @@ function isSameMinute(dateLeft: DateInput, dateRight: DateInput): boolean;
 
 ## Description
 
-The `isSameMinute` function determines whether two dates share the same minute by comparing their year, month, day, hour, and minute components. The function leverages Chronia's `diffMinutes` utility internally, which normalizes both dates to the start of their respective minutes before comparison, ensuring that seconds and milliseconds do not affect the result.
+The `isSameMinute` function determines whether two dates share the same minute by comparing their year, month, day, hour, and minute components. The function truncates both dates to the start of their local minute before comparison, ensuring that seconds and milliseconds do not affect the result.
 
 ### Specification
 
@@ -46,7 +46,7 @@ The `isSameMinute` function determines whether two dates share the same minute b
 ### Behavior Notes
 
 - No exceptions are thrown; invalid values return `false`
-- Uses `diffMinutes` internally to determine if the minute difference is exactly zero
+- Truncates both dates with the same logic as `truncMinute`, so two dates are in the same minute exactly when `truncMinute` returns the same instant for both
 - Seconds and milliseconds are completely ignored in the comparison
 - Type-safe with TypeScript, accepting only `Date | number`
 - Handles DST (Daylight Saving Time) transitions correctly

@@ -9,6 +9,9 @@ import { toDate } from "../_lib/toDate";
  * This function sets the minutes, seconds, and milliseconds to 0 while keeping the same date and hour,
  * effectively removing all time components below the hour level.
  *
+ * When the UTC offset changes within the hour (for example, a 30-minute DST shift),
+ * the result is the later of the start of the local hour and the offset change, so it is never later than the input and stays in the input's local hour.
+ *
  * @param date - The base date as a Date object, timestamp (number), or ISO 8601 string
  * @returns A new Date object truncated to the start of the hour, or Invalid Date if input is invalid
  *

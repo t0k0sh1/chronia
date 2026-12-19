@@ -54,6 +54,7 @@ The `truncMinute` function sets the seconds and milliseconds components to 0 whi
 - No exceptions are thrown; invalid values return Invalid Date
 - Works correctly across all 60 minutes of an hour
 - Operates in local time (respects the system's timezone)
+- When the UTC offset changes within the minute (for example, a change of local mean time), the result is the later of the start of the local minute and the offset change, so it is never later than the input and stays in the input's local minute
 - Type-safe with TypeScript, accepting only `Date | number`
 - Performance-optimized using internal `truncateToUnit` helper function
 

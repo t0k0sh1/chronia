@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { isBefore } from "../src/isBefore";
 
 /**
@@ -722,5 +722,25 @@ describe("isBefore", () => {
       // Assert
       expect(result).toBe(false);
     });
+  });
+});
+
+describe("isBefore around a DST transition at 45 minutes past the hour", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Pacific/Chatham");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("does not order a later fall-back instant before an earlier one by hour", () => {
+    expect(
+      isBefore(
+        new Date("2024-04-06T14:01:54Z"),
+        new Date("2024-04-06T13:30:00Z"),
+        { unit: "hour" },
+      ),
+    ).toBe(false);
   });
 });

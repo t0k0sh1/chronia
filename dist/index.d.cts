@@ -2513,6 +2513,9 @@ export declare function truncDay(date: DateInput): Date;
  * This function sets the minutes, seconds, and milliseconds to 0 while keeping the same date and hour,
  * effectively removing all time components below the hour level.
  *
+ * When the UTC offset changes within the hour (for example, a 30-minute DST shift),
+ * the result is the later of the start of the local hour and the offset change, so it is never later than the input and stays in the input's local hour.
+ *
  * @param date - The base date as a Date object, timestamp (number), or ISO 8601 string
  * @returns A new Date object truncated to the start of the hour, or Invalid Date if input is invalid
  *
@@ -2595,6 +2598,9 @@ export declare function truncMillisecond(date: DateInput): Date;
  *
  * This function sets the seconds and milliseconds to 0 while keeping the same date, hour, and minute,
  * effectively removing all time components below the minute level.
+ *
+ * When the UTC offset changes within the minute (for example, a change of local mean time),
+ * the result is the later of the start of the local minute and the offset change, so it is never later than the input and stays in the input's local minute.
  *
  * @param date - The base date as a Date object, timestamp (number), or ISO 8601 string
  * @returns A new Date object truncated to the start of the minute, or Invalid Date if input is invalid
@@ -3712,7 +3718,7 @@ export declare function isSameWeek(dateLeft: DateInput, dateRight: DateInput, op
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Ignores minute, second, and millisecond components in the comparison
  * - Requires year, month, day, AND hour to match
- * - Uses diffHours internally to determine if the hour difference is zero
+ * - Compares both dates truncated to the start of their local hour
  * - Handles DST transitions correctly
  */
 export declare function isSameHour(dateLeft: DateInput, dateRight: DateInput): boolean;
@@ -3767,7 +3773,7 @@ export declare function isSameHour(dateLeft: DateInput, dateRight: DateInput): b
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Ignores second and millisecond components in the comparison
  * - Requires year, month, day, hour, AND minute to match
- * - Uses diffMinutes internally to determine if the minute difference is zero
+ * - Compares both dates truncated to the start of their local minute
  * - Handles DST transitions correctly
  */
 export declare function isSameMinute(dateLeft: DateInput, dateRight: DateInput): boolean;

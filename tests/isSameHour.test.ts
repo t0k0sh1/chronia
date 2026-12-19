@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { isSameHour } from "../src/isSameHour";
 
 /**
@@ -333,5 +333,31 @@ describe("isSameHour - years 0-99", () => {
         new Date(1950, 5, 15, 10, 20, 30),
       ),
     ).toBe(false);
+  });
+});
+
+describe("isSameHour around a 30-minute DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Australia/Lord_Howe");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("distinguishes the repeated half hour from the next local hour in either order", () => {
+    const repeatedHalfHour = new Date("2024-04-06T15:15:00Z");
+    const nextHour = new Date("2024-04-06T15:45:00Z");
+    expect(isSameHour(repeatedHalfHour, nextHour)).toBe(false);
+    expect(isSameHour(nextHour, repeatedHalfHour)).toBe(false);
+  });
+
+  it("matches two instants in the repeated half hour", () => {
+    expect(
+      isSameHour(
+        new Date("2024-04-06T15:05:00Z"),
+        new Date("2024-04-06T15:25:00Z"),
+      ),
+    ).toBe(true);
   });
 });
