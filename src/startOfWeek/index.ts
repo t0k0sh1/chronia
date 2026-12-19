@@ -38,7 +38,7 @@ import { resolveWeekStartsOn, toStartOfWeek } from "../_lib/week";
  * - Validates arguments before processing (consistent with library patterns)
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns Invalid Date for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
- *   weekStartsOn that is not an integer from 0 to 6
+ *   weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  * - Always returns a new Date instance (does not mutate input)
  */

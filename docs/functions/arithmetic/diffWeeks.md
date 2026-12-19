@@ -47,7 +47,7 @@ As a result, the function counts week boundaries crossed, not elapsed 7-day peri
 #### Returns `NaN` when:
 
 - Either date is an Invalid Date, `NaN`, `Infinity`, `-Infinity`, or an invalid string
-- `options.weekStartsOn` is not an integer from 0 to 6 (possible when called from JavaScript)
+- `options.weekStartsOn` is not an integer from 0 to 6, including `null` (possible when called from JavaScript)
 
 ### Behavior Notes
 

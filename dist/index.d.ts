@@ -2845,7 +2845,7 @@ export declare function diffDays(dateLeft: DateInput, dateRight: DateInput): num
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Uses the local timezone; DST transitions do not affect the result
  * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
- *   weekStartsOn that is not an integer from 0 to 6
+ *   weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  */
 export declare function diffWeeks(dateLeft: DateInput, dateRight: DateInput, options?: WeekOptions): number;
@@ -3389,7 +3389,7 @@ export declare function endOfDay(date: DateInput): Date;
  * - Validates arguments before processing (consistent with library patterns)
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns Invalid Date for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
- *   weekStartsOn that is not an integer from 0 to 6
+ *   weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  * - Always returns a new Date instance (does not mutate input)
  */
@@ -3470,7 +3470,7 @@ export declare function startOfDay(date: DateInput): Date;
  * - Validates arguments before processing (consistent with library patterns)
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns Invalid Date for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
- *   weekStartsOn that is not an integer from 0 to 6
+ *   weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  * - Always returns a new Date instance (does not mutate input)
  */
@@ -3657,7 +3657,7 @@ export declare function isSameDay(dateLeft: DateInput, dateRight: DateInput): bo
  * @remarks
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Equivalent to diffWeeks(dateLeft, dateRight, options) === 0
- * - Returns false for invalid dates and a weekStartsOn that is not an integer from 0 to 6
+ * - Returns false for invalid dates and a weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  */
 export declare function isSameWeek(dateLeft: DateInput, dateRight: DateInput, options?: WeekOptions): boolean;

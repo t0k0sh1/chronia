@@ -56,7 +56,7 @@ describe("diffWeeks", () => {
     expect(diffWeeks(left, right)).toBeNaN();
   });
 
-  it.each([[7], [-1], [1.5], [NaN], ["1"]])(
+  it.each([[7], [-1], [1.5], [NaN], ["1"], [null]])(
     "returns NaN for invalid weekStartsOn %s",
     (weekStartsOn) => {
       expect(

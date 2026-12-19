@@ -46,11 +46,14 @@ describe("isSameWeek", () => {
     expect(isSameWeek(left, right)).toBe(false);
   });
 
-  it("returns false for an invalid weekStartsOn", () => {
-    expect(
-      isSameWeek(new Date(2024, 5, 16), new Date(2024, 5, 16), {
-        weekStartsOn: 7 as WeekStartsOn,
-      }),
-    ).toBe(false);
-  });
+  it.each([[7], [null]])(
+    "returns false for an invalid weekStartsOn %s",
+    (weekStartsOn) => {
+      expect(
+        isSameWeek(new Date(2024, 5, 16), new Date(2024, 5, 16), {
+          weekStartsOn: weekStartsOn as WeekStartsOn,
+        }),
+      ).toBe(false);
+    },
+  );
 });
