@@ -450,3 +450,19 @@ describe("truncateToUnit around a UTC offset change of about a day", () => {
     );
   });
 });
+
+describe("truncateToUnit near the earliest representable date", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Asia/Kolkata");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("returns Invalid Date when the start of the unit is not representable", () => {
+    const nearEarliest = new Date(-8_640_000_000_000_000 + 12_345);
+    expect(truncateToUnit(nearEarliest, "hour").getTime()).toBeNaN();
+    expect(truncateToUnit(nearEarliest, "minute").getTime()).toBeNaN();
+  });
+});

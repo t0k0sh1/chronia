@@ -49,8 +49,9 @@ function truncateTime(date: Date, msIntoUnit: (date: Date) => number): Date {
   const time = date.getTime();
   const unitStart = new Date(time - msIntoUnit(date));
   if (
-    msIntoUnit(unitStart) === 0 &&
-    unitStart.getTimezoneOffset() === date.getTimezoneOffset()
+    isNaN(unitStart.getTime()) ||
+    (msIntoUnit(unitStart) === 0 &&
+      unitStart.getTimezoneOffset() === date.getTimezoneOffset())
   )
     return unitStart;
   return new Date(
