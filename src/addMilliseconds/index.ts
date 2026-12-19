@@ -50,8 +50,5 @@ export function addMilliseconds(date: DateInput, amount: number): Date {
   if (!isValidDateInput(date) || !isValidNumber(amount)) return new Date(NaN);
 
   const dt = toDate(date);
-
-  const millisecondsToAdd = Math.trunc(amount);
-  dt.setMilliseconds(dt.getMilliseconds() + millisecondsToAdd);
-  return dt;
+  return new Date(dt.getTime() + Math.trunc(amount));
 }

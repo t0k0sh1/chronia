@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { addHours } from "../src/addHours";
 
 /**
@@ -380,5 +380,21 @@ describe("addHours", () => {
       expect(date.getTime()).toBe(originalTime);
       expect(result.getTime()).not.toBe(originalTime);
     });
+  });
+});
+
+describe("addHours around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("moves the instant by elapsed hours across the fall-back repeated hour", () => {
+    expect(addHours(new Date("2024-11-03T05:30:00Z"), 1)).toEqual(
+      new Date("2024-11-03T06:30:00Z"),
+    );
   });
 });

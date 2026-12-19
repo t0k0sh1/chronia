@@ -27,18 +27,35 @@ export function truncateToUnit(
       d.setHours(0, 0, 0, 0);
       break;
     case "hour":
-      d.setMinutes(0, 0, 0);
-      break;
+      return truncateTime(d, msIntoHour, (wallClock) =>
+        wallClock.setMinutes(0, 0, 0),
+      );
     case "minute":
-      d.setSeconds(0, 0);
-      break;
+      return truncateTime(d, msIntoMinute, (wallClock) =>
+        wallClock.setSeconds(0, 0),
+      );
     case "second":
-      d.setMilliseconds(0);
-      break;
+      return new Date(d.getTime() - d.getMilliseconds());
     case "millisecond":
       // do nothing
       break;
   }
 
   return d;
+}
+
+const msIntoMinute = (date: Date): number =>
+  date.getSeconds() * 1_000 + date.getMilliseconds();
+const msIntoHour = (date: Date): number =>
+  date.getMinutes() * 60_000 + msIntoMinute(date);
+
+function truncateTime(
+  date: Date,
+  msIntoUnit: (date: Date) => number,
+  truncateWallClock: (date: Date) => void,
+): Date {
+  const elapsed = new Date(date.getTime() - msIntoUnit(date));
+  if (elapsed.getTimezoneOffset() === date.getTimezoneOffset()) return elapsed;
+  truncateWallClock(date);
+  return date;
 }

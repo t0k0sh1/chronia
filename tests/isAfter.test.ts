@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { isAfter } from "../src/isAfter";
 
 /**
@@ -722,5 +722,27 @@ describe("isAfter", () => {
       // Assert
       expect(result).toBe(false);
     });
+  });
+});
+
+describe("isAfter around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("orders the two occurrences of a repeated hour by second", () => {
+    expect(
+      isAfter(
+        new Date("2024-11-03T06:30:00Z"),
+        new Date("2024-11-03T05:30:00Z"),
+        {
+          unit: "second",
+        },
+      ),
+    ).toBe(true);
   });
 });

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { isSameMinute } from "../src/isSameMinute";
 
 /**
@@ -353,6 +353,25 @@ describe("isSameMinute - years 0-99", () => {
       isSameMinute(
         atYear(50, 5, 15, 10, 20, 30),
         new Date(1950, 5, 15, 10, 20, 30),
+      ),
+    ).toBe(false);
+  });
+});
+
+describe("isSameMinute around a DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/New_York");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("distinguishes the two occurrences of a repeated hour", () => {
+    expect(
+      isSameMinute(
+        new Date("2024-11-03T05:30:00Z"),
+        new Date("2024-11-03T06:30:00Z"),
       ),
     ).toBe(false);
   });

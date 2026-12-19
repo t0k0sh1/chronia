@@ -52,8 +52,5 @@ export function addMinutes(date: DateInput, amount: number): Date {
   if (!isValidDateInput(date) || !isValidNumber(amount)) return new Date(NaN);
 
   const dt = toDate(date);
-  const minutesToAdd = Math.trunc(amount);
-
-  dt.setMinutes(dt.getMinutes() + minutesToAdd);
-  return dt;
+  return new Date(dt.getTime() + Math.trunc(amount) * 60_000);
 }
