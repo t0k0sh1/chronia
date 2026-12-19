@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Removed
+
+## [1.1.0] - 2026-12-19
+
+### Added
+
 - `addWeeks` and `subWeeks`
 - `startOfWeek` and `endOfWeek`, with a `weekStartsOn` option (`0`-`6`, default `0` = Sunday)
 - `diffWeeks` (difference in calendar weeks) and `isSameWeek`, with the same `weekStartsOn` option
@@ -35,8 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `parse` clamps the reference day to February 28 when only the year is parsed, the reference date is February 29 and the parsed year is not a leap year, instead of rolling over to March 1
 - Documentation: locale examples imported from the nonexistent `chronia/locale/*` path (now `chronia/i18n`), broken links, era examples without `referenceDate`, and the function count
 - Development dependencies: bump transitive `minimatch` to 11.0.10 (CVE-2026-140006, CVE-2026-140007, CVE-2026-140008) and `glob` (dev dependencies only)
-
-### Removed
 
 ## [1.0.5] - 2026-11-11
 
