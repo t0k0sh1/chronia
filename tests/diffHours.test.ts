@@ -186,3 +186,70 @@ describe("diffHours around a DST transition", () => {
     ).toBe(1);
   });
 });
+
+describe("diffHours around a 30-minute DST transition", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Australia/Lord_Howe");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("counts the repeated half hour as one hour in either order", () => {
+    const repeatedHalfHour = new Date("2024-04-06T15:15:00Z");
+    const nextHour = new Date("2024-04-06T15:45:00Z");
+    expect(diffHours(nextHour, repeatedHalfHour)).toBe(1);
+    expect(diffHours(repeatedHalfHour, nextHour)).toBe(-1);
+  });
+
+  it("counts the extra repeated half hour across a whole year", () => {
+    const start = new Date("2024-01-01T00:00:00Z");
+    const end = new Date("2025-01-01T00:00:00Z");
+    expect(diffHours(end, start)).toBe(366 * 24 + 1);
+    vi.stubGlobal("Temporal", undefined);
+    expect(diffHours(end, start)).toBe(366 * 24 + 1);
+    vi.unstubAllGlobals();
+  });
+
+  it("counts the same hours with a Temporal that has no getTimeZoneTransition", () => {
+    vi.stubGlobal("Temporal", {
+      Now: { timeZone: () => "Australia/Lord_Howe" },
+      ZonedDateTime: { prototype: {} },
+    });
+    expect(
+      diffHours(
+        new Date("2025-01-01T00:00:00Z"),
+        new Date("2024-01-01T00:00:00Z"),
+      ),
+    ).toBe(366 * 24 + 1);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe("diffHours around a DST transition at 45 minutes past the hour", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Pacific/Chatham");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("counts the 15-minute local hour after the clocks spring forward", () => {
+    const shortHour = new Date("2024-09-28T14:05:00Z");
+    const nextHour = new Date("2024-09-28T14:15:30Z");
+    expect(diffHours(nextHour, shortHour)).toBe(1);
+    expect(diffHours(shortHour, nextHour)).toBe(-1);
+  });
+
+  it("counts three local hour starts within two elapsed hours", () => {
+    expect(
+      diffHours(
+        new Date("2024-09-28T15:15:00Z"),
+        new Date("2024-09-28T13:15:00Z"),
+      ),
+    ).toBe(3);
+  });
+});

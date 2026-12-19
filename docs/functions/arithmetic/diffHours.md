@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `diffHours` function calculates the difference in complete hours between two dates, ignoring minutes, seconds, and milliseconds. It provides a reliable way to determine the hour-level time span between two points in time.
+The `diffHours` function calculates the difference in local hours between two dates, ignoring minutes, seconds, and milliseconds. It provides a reliable way to determine the hour-level time span between two points in time.
 
 ## Signature
 
@@ -19,21 +19,21 @@ function diffHours(dateLeft: DateInput, dateRight: DateInput): number;
 
 ## Return Value
 
-| Type     | Description                                                                                                                                                                                 |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `number` | The difference in complete hours. Returns a positive value if `dateLeft` is after `dateRight`, negative if before, `0` if both dates are in the same hour, or `NaN` if any input is invalid |
+| Type     | Description                                                                                                                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `number` | The number of local hour starts between the dates. Returns a positive value if `dateLeft` is after `dateRight`, negative if before, `0` if both dates are in the same hour, or `NaN` if any input is invalid |
 
 ## Description
 
-The `diffHours` function determines the number of complete hours between two dates by comparing them at the start of each hour. This ensures accurate hour counting regardless of the minute, second, or millisecond values in the input dates.
+The `diffHours` function counts the local hour starts (as returned by `truncHour`) between two dates. This ensures accurate hour counting regardless of the minute, second, or millisecond values in the input dates.
 
 ### Specification
 
 #### Returns a positive number when:
 
-- `dateLeft` is after `dateRight` by one or more complete hours
+- `dateLeft` is in a later local hour than `dateRight`
 - Both inputs are valid Date objects or finite numeric timestamps
-- The difference represents the number of complete hours elapsed
+- The difference represents the number of local hour starts crossed
 
 #### Returns `0` when:
 
@@ -42,7 +42,7 @@ The `diffHours` function determines the number of complete hours between two dat
 
 #### Returns a negative number when:
 
-- `dateLeft` is before `dateRight` by one or more complete hours
+- `dateLeft` is in an earlier local hour than `dateRight`
 - Both inputs are valid Date objects or finite numeric timestamps
 - The sign indicates the direction of time difference
 
@@ -57,7 +57,7 @@ The `diffHours` function determines the number of complete hours between two dat
 - **Hour-based comparison**: The function creates new Date objects at the start of each hour (with minutes, seconds, and milliseconds set to 0) before calculating the difference
 - **Graceful error handling**: Returns `NaN` for invalid inputs instead of throwing exceptions, consistent with other calculation functions in Chronia
 - **Timestamp support**: Accepts both Date objects and numeric timestamps (milliseconds since Unix epoch)
-- **Integer results**: Uses `Math.round()` to ensure the result is always an integer
+- **UTC offset changes**: Counts the local hour starts between the two dates. When the offset changes by a fraction of an hour (e.g. 30-minute DST in `Australia/Lord_Howe`) or at a time that is not on the hour (e.g. `Pacific/Chatham`), the resulting shorter local hour counts as a full hour, so `diffHours(a, b) === -diffHours(b, a)` and the result is `0` exactly when `isSameHour(a, b)`
 - **Cross-boundary accuracy**: Correctly handles differences across day, month, and year boundaries
 - **Type-safe**: TypeScript enforces that only `Date | number` types are accepted
 

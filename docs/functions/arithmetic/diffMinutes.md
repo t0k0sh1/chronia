@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `diffMinutes` function calculates the difference in complete minutes between two dates. It compares dates at the start of each minute, ignoring seconds and milliseconds for accurate minute counting.
+The `diffMinutes` function calculates the difference in local minutes between two dates. It compares dates at the start of each minute, ignoring seconds and milliseconds for accurate minute counting.
 
 ## Signature
 
@@ -19,13 +19,13 @@ function diffMinutes(dateLeft: DateInput, dateRight: DateInput): number;
 
 ## Return Value
 
-| Type     | Description                                                                                                                                                                   |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `number` | The difference in complete minutes between the two dates. Returns a positive number if `dateLeft` is after `dateRight`, negative if before, and `NaN` if any input is invalid |
+| Type     | Description                                                                                                                                                                  |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `number` | The number of local minute starts between the two dates. Returns a positive number if `dateLeft` is after `dateRight`, negative if before, and `NaN` if any input is invalid |
 
 ## Description
 
-The `diffMinutes` function computes the number of complete minutes between two dates by normalizing both dates to the start of their respective minutes (setting seconds and milliseconds to zero) and then calculating the time difference. This approach ensures that partial minutes are not counted, providing accurate minute-level precision for time difference calculations.
+The `diffMinutes` function counts the local minute starts (as returned by `truncMinute`) between two dates, so seconds and milliseconds do not affect the result.
 
 ### Specification
 
@@ -56,7 +56,7 @@ The `diffMinutes` function computes the number of complete minutes between two d
 
 - Returns `NaN` for invalid inputs rather than throwing errors, following Chronia's calculation function conventions
 - Seconds and milliseconds are completely ignored in the calculation
-- Uses `Math.round()` to ensure integer results, eliminating floating-point precision issues
+- Counts the local minute starts between the two dates: a local minute shortened by a UTC offset change of seconds (local mean time) counts as a full minute, so `diffMinutes(a, b) === -diffMinutes(b, a)` and the result is `0` exactly when `isSameMinute(a, b)`
 - Handles all time boundaries correctly (hour, day, month, year transitions)
 - Works consistently with both Date objects and numeric timestamps
 - Performance-optimized for frequent time difference calculations

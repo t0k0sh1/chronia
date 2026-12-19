@@ -1,18 +1,17 @@
 import type { DateInput } from "../types";
 import { isValidDateInput } from "../_lib/validators";
 import { toDate } from "../_lib/toDate";
-import { truncateToUnit } from "../_lib/truncateToUnit";
+import { diffUnitStarts } from "../_lib/truncateToUnit";
 
 /**
- * Calculate the difference in complete minutes between two dates.
+ * Calculate the difference in local minutes between two dates.
  *
- * This function calculates the number of complete minutes between two dates by
- * comparing them at the start of each minute. Seconds and milliseconds are
- * ignored to ensure accurate minute counting.
+ * This function counts the local minute starts (as returned by `truncMinute`)
+ * between two dates. Seconds and milliseconds are ignored.
  *
  * @param dateLeft - The first date as a Date object, timestamp (number), or ISO 8601 string
  * @param dateRight - The second date as a Date object, timestamp (number), or ISO 8601 string
- * @returns The difference in complete minutes (negative if dateLeft is before dateRight), or NaN if any input is invalid
+ * @returns The number of local minute starts between the dates (negative if dateLeft is before dateRight), or NaN if any input is invalid
  *
  * @example
  * ```typescript
@@ -49,20 +48,12 @@ import { truncateToUnit } from "../_lib/truncateToUnit";
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity
  * - Handles hour, day, month, and year boundaries correctly
- * - Uses Math.round to ensure integer results
+ * - Counts local minute starts, so a local minute shortened by a UTC offset change counts as a full minute
  */
 export function diffMinutes(dateLeft: DateInput, dateRight: DateInput): number {
   // Calculation functions return NaN for invalid inputs (graceful error handling)
   // This differs from boolean functions (return false) and comparison functions (throw errors)
   if (!isValidDateInput(dateLeft) || !isValidDateInput(dateRight)) return NaN;
 
-  const dtLeft = toDate(dateLeft);
-  const dtRight = toDate(dateRight);
-  const leftMinute = truncateToUnit(dtLeft, "minute");
-  const rightMinute = truncateToUnit(dtRight, "minute");
-
-  const diffTime = leftMinute.getTime() - rightMinute.getTime();
-  const millisecondsPerMinute = 1000 * 60;
-
-  return Math.round(diffTime / millisecondsPerMinute);
+  return diffUnitStarts(toDate(dateLeft), toDate(dateRight), "minute");
 }
