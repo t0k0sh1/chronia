@@ -132,3 +132,45 @@ jobs:
           files: ./coverage/coverage-final.json
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
+
+  mutation:
+    # 4 vCPUs instead of ubuntu-slim: a full run executes ~2,400 mutants.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          check-latest: true
+          cache: "pnpm"
+
+      # Add Socket Firewall after runtime/package-manager setup so its shims
+      # keep precedence on PATH for the rest of the job.
+      - uses: socketdev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with:
+          mode: firewall
+
+      - run: sfw pnpm install
+
+      # Fails when the mutation score drops below `thresholds.break` in
+      # stryker.config.mjs.
+      - name: Mutation test
+        run: pnpm test:mutation
+
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report
+          path: reports/mutation
+          if-no-files-found: ignore
+          retention-days: 14

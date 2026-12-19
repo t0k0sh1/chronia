@@ -178,6 +178,9 @@ pnpm test
 
 # Run tests with coverage report
 pnpm test:coverage
+
+# Run mutation testing (HTML report in reports/mutation/)
+pnpm test:mutation
 ```
 
 ## Documentation Requirements
