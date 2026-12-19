@@ -114,6 +114,22 @@ describe("format with timeZone", () => {
     expect(format(new Date(2024, 0, 15), "EEEE", partialLocale)).toBe("月曜日");
   });
 
+  it("reuses a time zone across calls and after many other zones", () => {
+    const date = utc(2024, 0, 15, 5, 30);
+    expect(format(date, "HH:mm", { timeZone: "Asia/Tokyo" })).toBe("14:30");
+    // 81 distinct names, more than the cache holds
+    for (let hours = -13; hours <= 13; hours++) {
+      const name = `Etc/GMT${hours < 0 ? "-" : "+"}${Math.abs(hours)}`;
+      for (const timeZone of [name, name.toLowerCase(), name.toUpperCase()]) {
+        format(date, "HH:mm", { timeZone });
+      }
+    }
+    expect(format(date, "HH:mm", { timeZone: "Asia/Tokyo" })).toBe("14:30");
+    expect(format(date, "HH:mm", { timeZone: "America/New_York" })).toBe(
+      "00:30",
+    );
+  });
+
   it.each([["Invalid/Zone"], ["+09:00"], [""], [1 as unknown as string]])(
     "returns Invalid Date for the time zone %s",
     (timeZone) => {
