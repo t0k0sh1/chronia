@@ -153,3 +153,7 @@ site/
 
 # Serena cache
 .serena/
+
+# Stryker mutation testing output
+reports/
+.stryker-tmp/

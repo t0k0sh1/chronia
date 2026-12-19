@@ -61,6 +61,7 @@
     "test": "vitest run",
     "test:watch": "vitest watch",
     "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint && prettier --check . && node scripts/check-docs.mjs",
     "lint:fix": "oxlint --fix && prettier --write ."
@@ -72,6 +73,8 @@
     "access": "public"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.0",
     "lint-staged": "^17.7.0",
     "oxlint": "^1.93.0",
