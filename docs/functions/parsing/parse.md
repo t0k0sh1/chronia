@@ -58,6 +58,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - The parsed day does not exist in the resulting month and year (e.g., `2023-02-29`, `2024-04-31`)
 - The parsed day of year does not exist in the resulting year (e.g., day 366 of 2023)
 - The parsed day of year disagrees with a parsed month or day (e.g., `parse("2024-060-03-01", "yyyy-DDD-MM-dd")`, since day 60 of 2024 is February 29)
+- `options.referenceDate` is given but is not a `Date` (possible when called from JavaScript); `null` and `undefined` mean the current date
 - Literal text in the pattern doesn't match the input string
 - Extra characters exist after the expected end of the input
 - The pattern contains unsupported tokens

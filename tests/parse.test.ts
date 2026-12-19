@@ -401,6 +401,23 @@ describe("parse", () => {
   });
 
   describe("invalid input", () => {
+    it.each([["2024-01-01"], [1704067200000], [{}], [0]])(
+      "returns invalid date for a referenceDate %s that is not a Date",
+      (referenceDate) => {
+        const result = parse("12", "HH", {
+          referenceDate: referenceDate as unknown as Date,
+        });
+        expect(isNaN(result.getTime())).toBe(true);
+      },
+    );
+
+    it("uses the current date for a null referenceDate", () => {
+      const result = parse("12", "HH", {
+        referenceDate: null as unknown as Date,
+      });
+      expect(result.getDate()).toBe(new Date().getDate());
+    });
+
     it("returns invalid date for mismatched pattern", () => {
       expect(isNaN(parse("2024-01-15", "dd/MM/yyyy").getTime())).toBe(true);
       expect(isNaN(parse("2024/01/15", "yyyy-MM-dd").getTime())).toBe(true);

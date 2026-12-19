@@ -251,7 +251,13 @@ function compileParser(pattern: string): CompiledParser {
         return new Date(NaN);
       }
 
-      const reference = zone.toFields(options.referenceDate || new Date());
+      // A JavaScript caller may pass any value; anything but a Date (or
+      // nothing) is invalid input rather than a reason to throw.
+      const { referenceDate } = options;
+      if (referenceDate != null && !(referenceDate instanceof Date)) {
+        return new Date(NaN);
+      }
+      const reference = zone.toFields(referenceDate ?? new Date());
 
       // Initialize date components with reference date values
       const dateComponents: DateComponents = {
