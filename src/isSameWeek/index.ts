@@ -39,7 +39,7 @@ import { diffWeeks } from "../diffWeeks";
  * @remarks
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Equivalent to diffWeeks(dateLeft, dateRight, options) === 0
- * - Returns false for invalid dates and a weekStartsOn that is not an integer from 0 to 6
+ * - Returns false for invalid dates and a weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  */
 export function isSameWeek(

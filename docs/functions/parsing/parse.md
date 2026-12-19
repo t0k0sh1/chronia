@@ -58,6 +58,7 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - The parsed day does not exist in the resulting month and year (e.g., `2023-02-29`, `2024-04-31`)
 - The parsed day of year does not exist in the resulting year (e.g., day 366 of 2023)
 - The parsed day of year disagrees with a parsed month or day (e.g., `parse("2024-060-03-01", "yyyy-DDD-MM-dd")`, since day 60 of 2024 is February 29)
+- `options.referenceDate` is given but is not a `Date` (possible when called from JavaScript); `null` and `undefined` mean the current date
 - Literal text in the pattern doesn't match the input string
 - Extra characters exist after the expected end of the input
 - The pattern contains unsupported tokens
@@ -155,8 +156,10 @@ The `parse` function parses date strings using flexible format patterns with Uni
 - `X`: `+hh` or `+hhmm` (e.g., `+09`, `+0530`), or `Z`
 - `XX`: `+hhmm` (e.g., `+0900`), or `Z`
 - `XXX`: `+hh:mm` (e.g., `+09:00`), or `Z`
-- `x`, `xx`, `xxx`: Same as `X`, `XX`, `XXX`, without `Z`
-- Hours must be 00-23 and minutes 00-59; `-00:00` is read as UTC
+- `XXXX`: `+hhmm` or `+hhmmss` (e.g., `+0900`, `-045602`), or `Z`
+- `XXXXX`: `+hh:mm` or `+hh:mm:ss` (e.g., `+09:00`, `-04:56:02`), or `Z`
+- `x` to `xxxxx`: Same as `X` to `XXXXX`, without `Z`
+- Hours must be 00-23, and minutes and seconds 00-59; `-00:00` is read as UTC
 
 ### Special Parsing Behaviors
 

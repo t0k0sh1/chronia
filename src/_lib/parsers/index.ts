@@ -1,19 +1,33 @@
 import { Parser } from "../../types";
-import { tokens } from "./tokens";
+import { parseEra } from "./tokens/era";
+import { parseYear } from "./tokens/year";
+import { parseMonth } from "./tokens/month";
+import { parseDay } from "./tokens/day";
+import { parseHour } from "./tokens/hour";
+import { parseHour12 } from "./tokens/hour12";
+import { parseMinute } from "./tokens/minute";
+import { parseSecond } from "./tokens/second";
+import { parseMillisecond } from "./tokens/millisecond";
+import { parseDayPeriod } from "./tokens/dayPeriod";
+import { parseDayOfYear } from "./tokens/dayOfYear";
+import { parseWeekday } from "./tokens/weekday";
+import { parseOffset } from "./tokens/offset";
 
+// Plain references (not property reads) so that bundlers can drop this table
+// when format/parse is not used.
 export const parsers: { [token: string]: Parser } = {
-  G: tokens.parseEra,
-  y: tokens.parseYear,
-  M: tokens.parseMonth,
-  d: tokens.parseDay,
-  H: tokens.parseHour,
-  h: tokens.parseHour12,
-  m: tokens.parseMinute,
-  s: tokens.parseSecond,
-  S: tokens.parseMillisecond,
-  a: tokens.parseDayPeriod,
-  D: tokens.parseDayOfYear,
-  E: tokens.parseWeekday,
-  X: tokens.parseOffset,
-  x: tokens.parseOffset,
+  G: parseEra,
+  y: parseYear,
+  M: parseMonth,
+  d: parseDay,
+  H: parseHour,
+  h: parseHour12,
+  m: parseMinute,
+  s: parseSecond,
+  S: parseMillisecond,
+  a: parseDayPeriod,
+  D: parseDayOfYear,
+  E: parseWeekday,
+  X: parseOffset,
+  x: parseOffset,
 };

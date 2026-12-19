@@ -4,7 +4,10 @@ import { truncateToUnit } from "./truncateToUnit";
 export function resolveWeekStartsOn(
   options: WeekOptions | undefined,
 ): WeekStartsOn | null {
-  const weekStartsOn = options?.weekStartsOn ?? 0;
+  // Only an omitted value means the default; null is invalid like any other
+  // non-integer.
+  const weekStartsOn =
+    options?.weekStartsOn === undefined ? 0 : options.weekStartsOn;
   return Number.isInteger(weekStartsOn) &&
     weekStartsOn >= 0 &&
     weekStartsOn <= 6

@@ -148,6 +148,9 @@ An invalid `timeZone` makes `format` return `"Invalid Date"` and `createFormatte
 |                 | `x`              | `+09`          | Like `X`, `+00` for UTC        |
 |                 | `xx`             | `+0900`        | Like `XX`, `+0000` for UTC     |
 |                 | `xxx`            | `+09:00`       | Like `XXX`, `+00:00` for UTC   |
+|                 | `XXXX`           | `+0900`        | Seconds when non-zero; `Z`     |
+|                 | `XXXXX`          | `+09:00`       | Seconds when non-zero; `Z`     |
+|                 | `xxxx`, `xxxxx`  | `+0900`        | Like `XXXX`/`XXXXX`, no `Z`    |
 
 ### Pattern Syntax Rules
 

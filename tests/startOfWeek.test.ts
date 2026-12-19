@@ -67,7 +67,7 @@ describe("startOfWeek", () => {
     },
   );
 
-  it.each([[7], [-1], [1.5], [NaN], ["1"]])(
+  it.each([[7], [-1], [1.5], [NaN], ["1"], [null]])(
     "returns Invalid Date for invalid weekStartsOn %s",
     (weekStartsOn) => {
       expect(

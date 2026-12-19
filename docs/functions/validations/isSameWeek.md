@@ -42,7 +42,7 @@ Two dates are in the same week when they have the same [`startOfWeek`](../bounda
 
 - The dates fall in different weeks
 - Either date is an Invalid Date, `NaN`, `Infinity`, `-Infinity`, or an invalid string
-- `options.weekStartsOn` is not an integer from 0 to 6 (possible when called from JavaScript)
+- `options.weekStartsOn` is not an integer from 0 to 6, including `null` (possible when called from JavaScript)
 
 ### Behavior Notes
 

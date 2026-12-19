@@ -1,11 +1,14 @@
 import { Parser } from "../../../types";
 
-const MINUTE_MS = 60 * 1000;
+const SECOND_MS = 1000;
 
+// Indexed by token length - 1; the 4- and 5-letter forms accept seconds.
 const offsetPatterns: RegExp[] = [
   /([+-])(\d{2})(\d{2})?/y,
   /([+-])(\d{2})(\d{2})/y,
   /([+-])(\d{2}):(\d{2})/y,
+  /([+-])(\d{2})(\d{2})(\d{2})?/y,
+  /([+-])(\d{2}):(\d{2})(?::(\d{2}))?/y,
 ];
 
 export const parseOffset: Parser = (
@@ -20,17 +23,20 @@ export const parseOffset: Parser = (
     return { position: position + 1 };
   }
 
-  const pattern = offsetPatterns[Math.min(token.length, 3) - 1];
+  const pattern = offsetPatterns[Math.min(token.length, 5) - 1];
   pattern.lastIndex = position;
   const match = pattern.exec(input);
   if (match === null) return null;
 
-  const [text, sign, hoursStr, minutesStr = "00"] = match;
+  const [text, sign, hoursStr, minutesStr = "00", secondsStr = "00"] = match;
   const hours = Number(hoursStr);
   const minutes = Number(minutesStr);
-  if (hours > 23 || minutes > 59) return null;
+  const seconds = Number(secondsStr);
+  if (hours > 23 || minutes > 59 || seconds > 59) return null;
 
   dateComponents.offset =
-    (sign === "-" ? -1 : 1) * (hours * 60 + minutes) * MINUTE_MS;
+    (sign === "-" ? -1 : 1) *
+    (hours * 3600 + minutes * 60 + seconds) *
+    SECOND_MS;
   return { position: position + text.length };
 };

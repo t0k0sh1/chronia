@@ -206,7 +206,7 @@ function compileFormatter(pattern: string): CompiledFormatter {
  * - **Era**: G/GG/GGG (AD/BC), GGGG (Anno Domini/Before Christ), GGGGG (A/B)
  * - **Weekday**: E/EE/EEE (Mon/Tue/...), EEEE (Monday/Tuesday/...), EEEEE (M/T/W/...)
  * - **Day of Year**: D (1-366), DD (01-366), DDD (001-366)
- * - **UTC Offset**: X (+09, +0530, Z), XX (+0900, Z), XXX (+09:00, Z), x (+09, +0530), xx (+0900), xxx (+09:00); X/XX/XXX write Z for a zero offset
+ * - **UTC Offset**: X (+09, +0530, Z), XX (+0900, Z), XXX (+09:00, Z), XXXX (+0900, +091859, Z), XXXXX (+09:00, +09:18:59, Z), and x to xxxxx (the same without Z); X to XXXXX write Z for a zero offset
  *
  * **Formatting Behavior:**
  * - Literal text must be enclosed in single quotes ('text')
@@ -217,7 +217,7 @@ function compileFormatter(pattern: string): CompiledFormatter {
  * - Without `timeZone`, formatting uses the runtime's local time zone (as provided by JavaScript's Date API)
  * - With `timeZone`, the date is written as the wall-clock time in that IANA time zone, using the runtime's `Intl` time zone data; the Date itself is unchanged
  * - `timeZone` accepts IANA names only (e.g. "Asia/Tokyo", "UTC"); offset strings such as "+09:00" and unknown names return "Invalid Date"
- * - Offset tokens write the offset of the zone in use (`timeZone`, or the local time zone) at that instant; offsets with seconds (local mean time before standard time) are truncated to minutes
+ * - Offset tokens write the offset of the zone in use (`timeZone`, or the local time zone) at that instant. Offsets with seconds (local mean time before standard time) are truncated to minutes, except by XXXX/XXXXX and xxxx/xxxxx, which add the seconds
  *
  * **Year Formatting:**
  * - yy: Last 2 digits of year (2024 → "24", 1999 → "99")

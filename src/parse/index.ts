@@ -139,7 +139,7 @@
  * - **Era**: G/GG/GGG (AD/BC, case-insensitive), GGGG (Anno Domini/Before Christ, case-insensitive), GGGGG (A/B, case-insensitive)
  * - **Weekday**: E/EE/EEE (Mon/Tue/..., case-insensitive), EEEE (Monday/Tuesday/..., case-insensitive), EEEEE (M/T/W/..., case-insensitive)
  * - **Day of Year**: D (1-366), DD (01-366), DDD (001-366)
- * - **UTC Offset**: X (+09 or +0530, or Z), XX (+0900 or Z), XXX (+09:00 or Z), x (+09 or +0530), xx (+0900), xxx (+09:00); hours 00-23, minutes 00-59
+ * - **UTC Offset**: X (+09 or +0530, or Z), XX (+0900 or Z), XXX (+09:00 or Z), XXXX (+0900 or +091859, or Z), XXXXX (+09:00 or +09:18:59, or Z), and x to xxxxx (the same without Z); hours 00-23, minutes and seconds 00-59
  *
  * **Parsing Behavior:**
  * - Validates arguments before processing (consistent with library patterns)
@@ -214,6 +214,7 @@
  * **Relationship with format():**
  * - parse() and format() use the same token syntax for consistency
  * - format(parse(str, pattern), pattern) should equal str (if str is valid)
+ * - parse(format(date, pattern), pattern) returns date only if the pattern keeps every component; X to XXX and x to xxx truncate offsets with seconds (local mean time), so use XXXX/XXXXX or xxxx/xxxxx to keep them
  * - Use parse() to convert string → Date, format() to convert Date → string
  */
 
@@ -250,7 +251,13 @@ function compileParser(pattern: string): CompiledParser {
         return new Date(NaN);
       }
 
-      const reference = zone.toFields(options.referenceDate || new Date());
+      // A JavaScript caller may pass any value; anything but a Date (or
+      // nothing) is invalid input rather than a reason to throw.
+      const { referenceDate } = options;
+      if (referenceDate != null && !(referenceDate instanceof Date)) {
+        return new Date(NaN);
+      }
+      const reference = zone.toFields(referenceDate ?? new Date());
 
       // Initialize date components with reference date values
       const dateComponents: DateComponents = {

@@ -46,7 +46,7 @@ import { diffDays } from "../diffDays";
  * - Accepts Date objects, numeric timestamps, and ISO 8601 strings
  * - Uses the local timezone; DST transitions do not affect the result
  * - Returns NaN for: Invalid Date, NaN, Infinity, -Infinity, invalid strings, and a
- *   weekStartsOn that is not an integer from 0 to 6
+ *   weekStartsOn that is not an integer from 0 to 6 (including null)
  * - The week start is not derived from a locale; pass weekStartsOn explicitly
  */
 export function diffWeeks(

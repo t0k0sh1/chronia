@@ -48,6 +48,11 @@ export function endOfYear(date: DateInput): Date {
     return new Date(NaN);
   }
   const dt = toDate(date);
+  const year = dt.getFullYear();
+  // Fast path; the Date constructor maps years 0-99 to 1900-1999
+  if (year >= 100) {
+    return new Date(year, 11, 31, 23, 59, 59, 999);
+  }
   dt.setMonth(11, 31);
   dt.setHours(23, 59, 59, 999);
   return dt;

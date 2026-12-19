@@ -50,6 +50,11 @@ export function endOfMonth(date: DateInput): Date {
     return new Date(NaN);
   }
   const dt = toDate(date);
+  const year = dt.getFullYear();
+  // Fast path; the Date constructor maps years 0-99 to 1900-1999
+  if (year >= 100) {
+    return new Date(year, dt.getMonth() + 1, 0, 23, 59, 59, 999);
+  }
   dt.setMonth(dt.getMonth() + 1, 0);
   dt.setHours(23, 59, 59, 999);
   return dt;
