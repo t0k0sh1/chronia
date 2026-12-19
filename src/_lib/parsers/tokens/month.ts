@@ -29,6 +29,7 @@ export const parseMonth: Parser = (
     if (month < 1 || month > 12) return null;
 
     dateComponents.month = month - 1; // Convert to 0-based index
+    dateComponents._monthParsed = true;
     // Reset day to 1 only if day wasn't explicitly parsed
     if (!dateComponents._dayParsed) {
       dateComponents.day = 1;
@@ -47,6 +48,7 @@ export const parseMonth: Parser = (
       const inputSlice = input.slice(position, position + monthName.length);
       if (inputSlice.toLowerCase() === monthName.toLowerCase()) {
         dateComponents.month = monthIndex;
+        dateComponents._monthParsed = true;
         // Reset day to 1 only if day wasn't explicitly parsed
         if (!dateComponents._dayParsed) {
           dateComponents.day = 1;
