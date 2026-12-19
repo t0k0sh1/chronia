@@ -52,6 +52,7 @@ The `truncHour` function removes all time components below the hour level from a
 - **Error Handling**: Invalid inputs return Invalid Date rather than throwing exceptions
 - **Type Safety**: TypeScript ensures only `Date | number` types are accepted
 - **Time Zone**: Operates in the local time zone of the JavaScript environment
+- **UTC Offset Changes**: When the UTC offset changes within the hour (for example, a 30-minute DST shift), the result is the later of the start of the local hour and the offset change, so it is never later than the input and stays in the input's local hour.
 - **Performance**: Efficient operation using native Date methods via internal `truncateToUnit` utility
 
 ## Use Cases

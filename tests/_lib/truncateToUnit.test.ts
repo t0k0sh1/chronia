@@ -353,9 +353,100 @@ describe("truncateToUnit around a 30-minute DST transition", () => {
     vi.unstubAllEnvs();
   });
 
-  it("truncates to the start of the local hour when a 30-minute fall-back splits it", () => {
+  it("starts the repeated half hour of a 30-minute fall-back at the transition", () => {
     expect(truncateToUnit(new Date("2024-04-06T15:06:55Z"), "hour")).toEqual(
+      new Date("2024-04-06T15:00:00Z"),
+    );
+  });
+
+  it("keeps the first occurrence of the repeated half hour in its local hour", () => {
+    expect(truncateToUnit(new Date("2024-04-06T14:40:00Z"), "hour")).toEqual(
       new Date("2024-04-06T14:00:00Z"),
+    );
+  });
+
+  it("starts the hour shortened by a 30-minute spring-forward at the transition", () => {
+    expect(truncateToUnit(new Date("2024-10-05T15:45:00Z"), "hour")).toEqual(
+      new Date("2024-10-05T15:30:00Z"),
+    );
+  });
+});
+
+describe("truncateToUnit around a DST transition at 45 minutes past the hour", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "Pacific/Chatham");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("does not move past the input when spring-forward skips the start of the hour", () => {
+    expect(truncateToUnit(new Date("2024-09-28T14:06:34Z"), "hour")).toEqual(
+      new Date("2024-09-28T14:00:00Z"),
+    );
+  });
+
+  it("keeps fall-back truncations in the order of their inputs", () => {
+    expect(truncateToUnit(new Date("2024-04-06T13:30:00Z"), "hour")).toEqual(
+      new Date("2024-04-06T13:15:00Z"),
+    );
+    expect(truncateToUnit(new Date("2024-04-06T14:01:54Z"), "hour")).toEqual(
+      new Date("2024-04-06T14:00:00Z"),
+    );
+  });
+
+  it("does not move past the input when a local mean time change splits a minute", () => {
+    expect(
+      truncateToUnit(new Date("1868-11-01T11:46:12.334Z"), "minute"),
+    ).toEqual(new Date("1868-11-01T11:46:12Z"));
+  });
+});
+
+describe("truncateToUnit around a DST transition at one minute past midnight", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/St_Johns");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("starts the shortened hour at the transition", () => {
+    expect(truncateToUnit(new Date("2010-03-14T04:01:00Z"), "hour")).toEqual(
+      new Date("2010-03-14T03:31:00Z"),
+    );
+  });
+});
+
+describe("truncateToUnit around a UTC offset change of a few seconds", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Caracas");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("stays in the local hour of the input", () => {
+    expect(truncateToUnit(new Date("1890-01-01T04:37:49Z"), "hour")).toEqual(
+      new Date("1890-01-01T04:27:44Z"),
+    );
+  });
+});
+
+describe("truncateToUnit around a UTC offset change of about a day", () => {
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Anchorage");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("stays in the local hour of the input", () => {
+    expect(truncateToUnit(new Date("1867-10-19T00:41:18Z"), "hour")).toEqual(
+      new Date("1867-10-19T00:31:13Z"),
     );
   });
 });

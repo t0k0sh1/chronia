@@ -27,13 +27,9 @@ export function truncateToUnit(
       d.setHours(0, 0, 0, 0);
       break;
     case "hour":
-      return truncateTime(d, msIntoHour, (wallClock) =>
-        wallClock.setMinutes(0, 0, 0),
-      );
+      return truncateTime(d, msIntoHour);
     case "minute":
-      return truncateTime(d, msIntoMinute, (wallClock) =>
-        wallClock.setSeconds(0, 0),
-      );
+      return truncateTime(d, msIntoMinute);
     case "second":
       return new Date(d.getTime() - d.getMilliseconds());
     case "millisecond":
@@ -49,13 +45,47 @@ const msIntoMinute = (date: Date): number =>
 const msIntoHour = (date: Date): number =>
   date.getMinutes() * 60_000 + msIntoMinute(date);
 
-function truncateTime(
-  date: Date,
-  msIntoUnit: (date: Date) => number,
-  truncateWallClock: (date: Date) => void,
-): Date {
-  const elapsed = new Date(date.getTime() - msIntoUnit(date));
-  if (elapsed.getTimezoneOffset() === date.getTimezoneOffset()) return elapsed;
-  truncateWallClock(date);
-  return date;
+function truncateTime(date: Date, msIntoUnit: (date: Date) => number): Date {
+  const time = date.getTime();
+  const unitStart = new Date(time - msIntoUnit(date));
+  if (
+    msIntoUnit(unitStart) === 0 &&
+    unitStart.getTimezoneOffset() === date.getTimezoneOffset()
+  )
+    return unitStart;
+  return new Date(
+    earliestTimeWithOffset(unitStart.getTime(), time, offsetAt(time)),
+  );
+}
+
+function offsetAt(time: number): number {
+  const date = new Date(time);
+  const wallClockAsUtc = new Date(0);
+  wallClockAsUtc.setUTCFullYear(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
+  wallClockAsUtc.setUTCHours(
+    date.getHours(),
+    date.getMinutes(),
+    date.getSeconds(),
+    date.getMilliseconds(),
+  );
+  return wallClockAsUtc.getTime() - time;
+}
+
+function earliestTimeWithOffset(
+  before: number,
+  time: number,
+  offset: number,
+): number {
+  let low = before;
+  let high = time;
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (offsetAt(middle) === offset) high = middle;
+    else low = middle;
+  }
+  return high;
 }
