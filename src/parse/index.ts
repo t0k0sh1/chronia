@@ -448,6 +448,19 @@ export function createParser(
     if (zone === null) {
       return new Date(NaN);
     }
-    return compiled.parse(dateString, { ...defaultOptions, ...options }, zone);
+    return compiled.parse(
+      dateString,
+      {
+        locale:
+          options?.locale === undefined
+            ? defaultOptions?.locale
+            : options.locale,
+        referenceDate:
+          options?.referenceDate === undefined
+            ? defaultOptions?.referenceDate
+            : options.referenceDate,
+      },
+      zone,
+    );
   };
 }
