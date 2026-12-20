@@ -1,5 +1,6 @@
 import { Parser } from "../../../types";
-import { getMonthName } from "../../localeHelpers";
+import { defaultLocale } from "../../defaultLocale";
+import { findShortestMatch } from "../findShortestMatch";
 
 export const parseMonth: Parser = (
   input,
@@ -7,6 +8,7 @@ export const parseMonth: Parser = (
   token,
   locale,
   dateComponents,
+  longerThan = -1,
 ) => {
   // Handle numeric month formats
   if (token === "M" || token === "MM") {
@@ -42,19 +44,21 @@ export const parseMonth: Parser = (
     const width =
       token === "MMM" ? "abbr" : token === "MMMM" ? "wide" : "narrow";
 
-    // Try to match each month (case-insensitive)
-    for (let monthIndex = 0; monthIndex < 12; monthIndex++) {
-      const monthName = getMonthName(locale, monthIndex, width);
-      const inputSlice = input.slice(position, position + monthName.length);
-      if (inputSlice.toLowerCase() === monthName.toLowerCase()) {
-        dateComponents.month = monthIndex;
-        dateComponents._monthParsed = true;
-        // Reset day to 1 only if day wasn't explicitly parsed
-        if (!dateComponents._dayParsed) {
-          dateComponents.day = 1;
-        }
-        return { position: position + monthName.length };
+    const monthNames = (locale || defaultLocale).month[width];
+    const monthIndex = findShortestMatch(
+      monthNames,
+      longerThan,
+      (monthName) =>
+        input.slice(position, position + monthName.length).toLowerCase() ===
+        monthName.toLowerCase(),
+    );
+    if (monthIndex !== -1) {
+      dateComponents.month = monthIndex;
+      dateComponents._monthParsed = true;
+      if (!dateComponents._dayParsed) {
+        dateComponents.day = 1;
       }
+      return { position: position + monthNames[monthIndex].length };
     }
   }
 

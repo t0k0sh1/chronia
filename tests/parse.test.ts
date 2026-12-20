@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parse } from "../src/parse";
 import { Locale } from "../src/types";
+import { enUS } from "../src/i18n";
 
 describe("parse", () => {
   describe("basic date parsing", () => {
@@ -575,6 +576,21 @@ describe("parse", () => {
       expect(result.getFullYear()).toBe(now.getFullYear());
       expect(result.getMonth()).toBe(now.getMonth());
       expect(result.getDate()).toBe(now.getDate());
+    });
+  });
+
+  describe("custom locale from JavaScript with a missing month name", () => {
+    it("parses the month names that are present", () => {
+      const locale = {
+        ...enUS,
+        month: { ...enUS.month, abbr: enUS.month.abbr.slice(0, 11) },
+      } as unknown as Locale;
+      expect(parse("Jan 2024", "MMM yyyy", { locale })).toEqual(
+        new Date(2024, 0, 1),
+      );
+      expect(parse("Nov 2024", "MMM yyyy", { locale })).toEqual(
+        new Date(2024, 10, 1),
+      );
     });
   });
 });

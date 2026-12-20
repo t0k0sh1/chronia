@@ -219,7 +219,7 @@
  */
 
 import { tokenize } from "../_lib/tokenize";
-import { parsers } from "../_lib/parsers";
+import { parsers, parsersWithAlternatives } from "../_lib/parsers";
 import { resolveDayOfYear } from "../_lib/parsers/tokens/dayOfYear";
 import { daysInMonth } from "../_lib/calendar";
 import { resolveTimeZone, TimeZone, wallClockAsUtc } from "../_lib/timeZone";
@@ -235,6 +235,80 @@ type CompiledParser = {
   tokens: string[];
   parse: (dateString: string, options: ParseOptions, zone: TimeZone) => Date;
 };
+
+function parseTokens(
+  tokens: readonly string[],
+  index: number,
+  input: string,
+  position: number,
+  locale: Locale | undefined,
+  dateComponents: DateComponents,
+): DateComponents | null {
+  if (index === tokens.length) {
+    return position === input.length ? dateComponents : null;
+  }
+  const token = tokens[index];
+  const parser = parsers[token[0]];
+
+  if (!parser) {
+    const literalText =
+      token.startsWith("'") && token.endsWith("'")
+        ? token.slice(1, -1).replace(/''/g, "'")
+        : token;
+    return input.startsWith(literalText, position)
+      ? parseTokens(
+          tokens,
+          index + 1,
+          input,
+          position + literalText.length,
+          locale,
+          dateComponents,
+        )
+      : null;
+  }
+
+  if (!parsersWithAlternatives.has(parser)) {
+    const result = parser(input, position, token, locale, dateComponents);
+    return result === null
+      ? null
+      : parseTokens(
+          tokens,
+          index + 1,
+          input,
+          result.position,
+          locale,
+          dateComponents,
+        );
+  }
+
+  let longerThan = -1;
+  for (;;) {
+    const candidate = { ...dateComponents };
+    const result = parser(
+      input,
+      position,
+      token,
+      locale,
+      candidate,
+      longerThan,
+    );
+    if (result === null || result.position - position <= longerThan) {
+      return null;
+    }
+    const parsed = parseTokens(
+      tokens,
+      index + 1,
+      input,
+      result.position,
+      locale,
+      candidate,
+    );
+    if (parsed !== null) {
+      return parsed;
+    }
+    longerThan = result.position - position;
+  }
+}
 
 function compileParser(pattern: string): CompiledParser {
   const tokens = tokenize(pattern);
@@ -259,57 +333,27 @@ function compileParser(pattern: string): CompiledParser {
       }
       const reference = zone.toFields(referenceDate ?? new Date());
 
-      // Initialize date components with reference date values
-      const dateComponents: DateComponents = {
-        year: reference.year,
-        month: reference.month,
-        day: reference.day,
-        _dayParsed: false, // Track whether day was explicitly parsed
-        hours: 0,
-        minutes: 0,
-        seconds: 0,
-        milliseconds: 0,
-        isPM: false,
-        hours12: null,
-      };
-
-      let position = 0;
-
-      for (const token of tokens) {
-        const parser = parsers[token[0]];
-
-        if (parser) {
-          const result = parser(
-            dateString,
-            position,
-            token,
-            options.locale,
-            dateComponents,
-          );
-          if (result === null) {
-            return new Date(NaN); // Parsing failed
-          }
-          position = result.position;
-        } else {
-          // Handle literal text and delimiters
-          let literalText = token;
-
-          // Handle quoted strings with escaped quotes
-          if (token.startsWith("'") && token.endsWith("'")) {
-            // Remove surrounding quotes and unescape inner quotes
-            literalText = token.slice(1, -1).replace(/''/g, "'");
-          }
-
-          if (!dateString.startsWith(literalText, position)) {
-            return new Date(NaN); // Literal text doesn't match
-          }
-          position += literalText.length;
-        }
-      }
-
-      // Check if entire string was consumed
-      if (position !== dateString.length) {
-        return new Date(NaN); // Extra characters in input
+      const dateComponents = parseTokens(
+        tokens,
+        0,
+        dateString,
+        0,
+        options.locale,
+        {
+          year: reference.year,
+          month: reference.month,
+          day: reference.day,
+          _dayParsed: false,
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+          milliseconds: 0,
+          isPM: false,
+          hours12: null,
+        },
+      );
+      if (dateComponents === null) {
+        return new Date(NaN);
       }
 
       // Handle 12-hour format conversion

@@ -265,6 +265,7 @@ export type DateComponents = {
  * @param token - The format token to parse
  * @param locale - Optional localization object for parsing localized text
  * @param dateComponents - Date components being built
+ * @param longerThan - Accept only a match longer than this many characters, so that the caller can try a longer alternative when the rest of the pattern fails
  * @returns ParseResult with new position, or null if parsing fails
  */
 export type Parser = (
@@ -273,6 +274,7 @@ export type Parser = (
   token: string,
   locale: Locale | undefined,
   dateComponents: DateComponents,
+  longerThan?: number,
 ) => ParseResult;
 
 /**
