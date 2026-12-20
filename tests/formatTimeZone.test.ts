@@ -109,6 +109,30 @@ describe("format with timeZone", () => {
     },
   );
 
+  it("treats an empty object as no options", () => {
+    const date = new Date(2024, 0, 15, 14, 30);
+    expect(format(date, "HH:mm MMMM", {})).toBe("14:30 January");
+    expect(createFormatter("HH:mm MMMM", {})(date)).toBe("14:30 January");
+  });
+
+  it("reads locale and options keys that are inherited or non-enumerable", () => {
+    const date = new Date(Date.UTC(2024, 0, 15, 5, 30));
+    const inheritedLocale = Object.create(ja) as Locale;
+    expect(format(date, "MMMM", inheritedLocale)).toBe("1月");
+
+    class TokyoOptions {
+      get timeZone() {
+        return "Asia/Tokyo";
+      }
+    }
+    expect(format(date, "HH:mm", new TokyoOptions())).toBe("14:30");
+
+    const hiddenLocale = Object.defineProperty({}, "month", {
+      value: ja.month,
+    }) as Locale;
+    expect(format(date, "MMMM", hiddenLocale)).toBe("1月");
+  });
+
   it("treats an object without locale or timeZone keys as a locale", () => {
     const partialLocale = { weekday: ja.weekday } as unknown as Locale;
     expect(format(new Date(2024, 0, 15), "EEEE", partialLocale)).toBe("月曜日");
