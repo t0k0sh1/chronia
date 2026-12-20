@@ -1,6 +1,7 @@
 import { tokenize } from "../_lib/tokenize";
 import { formatters } from "../_lib/formatters";
 import { resolveTimeZone } from "../_lib/timeZone";
+import { defaultLocale } from "../_lib/defaultLocale";
 import { DateFields, Locale } from "../types";
 
 export type FormatOptions = {
@@ -9,16 +10,16 @@ export type FormatOptions = {
 } & { [K in keyof Locale]?: never };
 
 function toFormatOptions(localeOrOptions: unknown): FormatOptions {
-  if (
-    typeof localeOrOptions !== "object" ||
-    localeOrOptions === null ||
-    Object.keys(localeOrOptions).length === 0
-  ) {
+  if (typeof localeOrOptions !== "object" || localeOrOptions === null) {
     return {};
   }
-  return "locale" in localeOrOptions || "timeZone" in localeOrOptions
-    ? (localeOrOptions as FormatOptions)
-    : { locale: localeOrOptions as Locale };
+  if ("locale" in localeOrOptions || "timeZone" in localeOrOptions) {
+    return localeOrOptions as FormatOptions;
+  }
+  const isLocale = Object.keys(defaultLocale).some(
+    (section) => section in localeOrOptions,
+  );
+  return isLocale ? { locale: localeOrOptions as Locale } : {};
 }
 
 /**
