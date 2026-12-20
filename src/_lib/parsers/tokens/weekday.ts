@@ -1,5 +1,6 @@
 import { Parser } from "../../../types";
 import { getWeekdayName } from "../../localeHelpers";
+import { findLongestMatch } from "../findLongestMatch";
 
 export const parseWeekday: Parser = (
   input,
@@ -29,14 +30,13 @@ export const parseWeekday: Parser = (
     return null;
   }
 
-  // Try to match each weekday
-  for (let weekdayIndex = 0; weekdayIndex < 7; weekdayIndex++) {
-    const weekdayName = getWeekdayName(locale, weekdayIndex, width);
-    if (input.startsWith(weekdayName, position)) {
-      // We don't set the date based on weekday, just validate it matches
-      return { position: position + weekdayName.length };
-    }
-  }
-
-  return null;
+  const weekdayNames = Array.from({ length: 7 }, (_, weekdayIndex) =>
+    getWeekdayName(locale, weekdayIndex, width),
+  );
+  const weekdayIndex = findLongestMatch(weekdayNames, (weekdayName) =>
+    input.startsWith(weekdayName, position),
+  );
+  return weekdayIndex === -1
+    ? null
+    : { position: position + weekdayNames[weekdayIndex].length };
 };
