@@ -451,8 +451,14 @@ export function createParser(
     return compiled.parse(
       dateString,
       {
-        locale: options?.locale ?? defaultOptions?.locale,
-        referenceDate: options?.referenceDate ?? defaultOptions?.referenceDate,
+        locale:
+          options?.locale === undefined
+            ? defaultOptions?.locale
+            : options.locale,
+        referenceDate:
+          options?.referenceDate === undefined
+            ? defaultOptions?.referenceDate
+            : options.referenceDate,
       },
       zone,
     );

@@ -163,6 +163,14 @@ describe("createParser", () => {
       expect(result).toEqual(new Date(2000, 5, 15, 10));
     });
 
+    it("overrides the default locale with a null locale from JavaScript", () => {
+      const parseMonth = createParser("MMMM yyyy", { locale: ja });
+      const result = parseMonth("January 2024", {
+        locale: null as unknown as Locale,
+      });
+      expect(result).toEqual(new Date(2024, 0, 1));
+    });
+
     it("merges options with call options taking precedence", () => {
       const defaultRef = new Date(2020, 0, 1);
       const callRef = new Date(2024, 5, 15);
