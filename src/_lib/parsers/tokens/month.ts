@@ -1,6 +1,6 @@
 import { Parser } from "../../../types";
-import { getMonthName } from "../../localeHelpers";
-import { findLongestMatch } from "../findLongestMatch";
+import { defaultLocale } from "../../defaultLocale";
+import { findShortestMatch } from "../findShortestMatch";
 
 export const parseMonth: Parser = (
   input,
@@ -8,6 +8,7 @@ export const parseMonth: Parser = (
   token,
   locale,
   dateComponents,
+  longerThan = -1,
 ) => {
   // Handle numeric month formats
   if (token === "M" || token === "MM") {
@@ -43,11 +44,10 @@ export const parseMonth: Parser = (
     const width =
       token === "MMM" ? "abbr" : token === "MMMM" ? "wide" : "narrow";
 
-    const monthNames = Array.from({ length: 12 }, (_, monthIndex) =>
-      getMonthName(locale, monthIndex, width),
-    );
-    const monthIndex = findLongestMatch(
+    const monthNames = (locale || defaultLocale).month[width];
+    const monthIndex = findShortestMatch(
       monthNames,
+      longerThan,
       (monthName) =>
         input.slice(position, position + monthName.length).toLowerCase() ===
         monthName.toLowerCase(),

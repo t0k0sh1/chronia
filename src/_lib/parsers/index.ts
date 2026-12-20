@@ -31,3 +31,8 @@ export const parsers: { [token: string]: Parser } = {
   X: parseOffset,
   x: parseOffset,
 };
+
+export const parsersWithAlternatives: ReadonlySet<Parser> = new Set([
+  parseMonth,
+  parseWeekday,
+]);

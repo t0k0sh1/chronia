@@ -1,6 +1,6 @@
 import { Parser } from "../../../types";
-import { getWeekdayName } from "../../localeHelpers";
-import { findLongestMatch } from "../findLongestMatch";
+import { defaultLocale } from "../../defaultLocale";
+import { findShortestMatch } from "../findShortestMatch";
 
 export const parseWeekday: Parser = (
   input,
@@ -8,6 +8,7 @@ export const parseWeekday: Parser = (
   token,
   locale,
   _dateComponents,
+  longerThan = -1,
 ) => {
   // Weekday parsing doesn't affect the date components directly
   // It's mainly for validation - ensuring the parsed weekday matches the date
@@ -30,11 +31,11 @@ export const parseWeekday: Parser = (
     return null;
   }
 
-  const weekdayNames = Array.from({ length: 7 }, (_, weekdayIndex) =>
-    getWeekdayName(locale, weekdayIndex, width),
-  );
-  const weekdayIndex = findLongestMatch(weekdayNames, (weekdayName) =>
-    input.startsWith(weekdayName, position),
+  const weekdayNames = (locale || defaultLocale).weekday[width];
+  const weekdayIndex = findShortestMatch(
+    weekdayNames,
+    longerThan,
+    (weekdayName) => input.startsWith(weekdayName, position),
   );
   return weekdayIndex === -1
     ? null
