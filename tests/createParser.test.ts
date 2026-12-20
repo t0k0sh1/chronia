@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createParser } from "../src";
+import { ja } from "../src/i18n";
 import { Locale } from "../src/types";
 
 const mockLocale: Locale = {
@@ -146,6 +147,20 @@ describe("createParser", () => {
       expect(result.getFullYear()).toBe(2024);
       expect(result.getMonth()).toBe(5);
       expect(result.getDate()).toBe(15);
+    });
+
+    it("keeps the default locale when a call passes locale as undefined", () => {
+      const parseJa = createParser("yyyy年M月d日 a h時", { locale: ja });
+      const result = parseJa("2024年1月2日 午後 3時", { locale: undefined });
+      expect(result).toEqual(new Date(2024, 0, 2, 15));
+    });
+
+    it("keeps the default referenceDate when a call passes it as undefined", () => {
+      const parseTime = createParser("HH:mm", {
+        referenceDate: new Date(2000, 5, 15),
+      });
+      const result = parseTime("10:00", { referenceDate: undefined });
+      expect(result).toEqual(new Date(2000, 5, 15, 10));
     });
 
     it("merges options with call options taking precedence", () => {
