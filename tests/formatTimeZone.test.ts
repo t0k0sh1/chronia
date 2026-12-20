@@ -109,6 +109,12 @@ describe("format with timeZone", () => {
     },
   );
 
+  it("treats an empty object as no options", () => {
+    const date = new Date(2024, 0, 15, 14, 30);
+    expect(format(date, "HH:mm MMMM", {})).toBe("14:30 January");
+    expect(createFormatter("HH:mm MMMM", {})(date)).toBe("14:30 January");
+  });
+
   it("treats an object without locale or timeZone keys as a locale", () => {
     const partialLocale = { weekday: ja.weekday } as unknown as Locale;
     expect(format(new Date(2024, 0, 15), "EEEE", partialLocale)).toBe("月曜日");

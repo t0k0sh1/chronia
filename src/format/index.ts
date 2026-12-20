@@ -8,13 +8,12 @@ export type FormatOptions = {
   timeZone?: string;
 } & { [K in keyof Locale]?: never };
 
-/**
- * Treats an object with a `locale` or `timeZone` key as options and any other
- * object as a locale, as in 1.0.5. A non-object is ignored rather than thrown
- * on, so that JavaScript callers passing a wrong value still get a string.
- */
 function toFormatOptions(localeOrOptions: unknown): FormatOptions {
-  if (typeof localeOrOptions !== "object" || localeOrOptions === null) {
+  if (
+    typeof localeOrOptions !== "object" ||
+    localeOrOptions === null ||
+    Object.keys(localeOrOptions).length === 0
+  ) {
     return {};
   }
   return "locale" in localeOrOptions || "timeZone" in localeOrOptions
