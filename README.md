@@ -347,6 +347,12 @@ Example: `isAfter(date1, date2)` returns `false` if `date1` is **before** `date2
 but also `false` if either input is invalid (error).
 Use `isValid()` to distinguish these cases.
 
+## Known Limitations
+
+### Local time near closely spaced UTC offset changes on V8
+
+Functions that read local date fields (for example `getHours`, `truncHour`, `isSameHour`, `diffHours`) rely on the runtime's `Date`. On V8-based runtimes (observed on Node.js v26), `Date` can return a different UTC offset for the same instant depending on which instants the process queried before. This happens in periods where UTC offset changes are only a few days apart, such as `Europe/Riga` in October 1944 (+02:00 → +01:00 → +03:00 within 11 days). For dates in such periods, results can differ from the tz database and from one call to the next. `Intl.DateTimeFormat` and `Temporal` are not affected. See [#205](https://github.com/t0k0sh1/chronia/issues/205).
+
 ## Node.js Version Support Policy
 
 - Support includes **LTS releases (even-numbered major versions)** (e.g., v18, v20, v22, v24, ...) and **Current releases** that are actively maintained.
