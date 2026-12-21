@@ -92,7 +92,8 @@ function earliestTimeWithOffset(
   return high;
 }
 
-const lessThanShortestGapBetweenOffsetChanges = 6 * 24 * 60 * 60 * 1000;
+export const lessThanShortestGapBetweenOffsetChanges: number =
+  6 * 24 * 60 * 60 * 1000;
 
 export function diffUnitStarts(
   left: Date,

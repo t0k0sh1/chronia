@@ -57,6 +57,7 @@ The `diffMinutes` function counts the local minute starts (as returned by `trunc
 - Returns `NaN` for invalid inputs rather than throwing errors, following Chronia's calculation function conventions
 - Seconds and milliseconds are completely ignored in the calculation
 - Counts the local minute starts between the two dates: a local minute shortened by a UTC offset change of seconds (local mean time) counts as a full minute, so `diffMinutes(a, b) === -diffMinutes(b, a)` and the result is `0` exactly when `isSameMinute(a, b)`
+- Without `Temporal.ZonedDateTime.prototype.getTimeZoneTransition`, UTC offset changes are found by checking the offset every 6 days, so two changes less than 6 days apart can be missed and make the result wrong. The tz database has no such pair from 1800 to 2100 (the closest are 6.96 days apart), but a future tz data release could add one. See [#206](https://github.com/t0k0sh1/chronia/issues/206)
 - Handles all time boundaries correctly (hour, day, month, year transitions)
 - Works consistently with both Date objects and numeric timestamps
 - Performance-optimized for frequent time difference calculations
