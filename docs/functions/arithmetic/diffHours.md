@@ -58,6 +58,7 @@ The `diffHours` function counts the local hour starts (as returned by `truncHour
 - **Graceful error handling**: Returns `NaN` for invalid inputs instead of throwing exceptions, consistent with other calculation functions in Chronia
 - **Timestamp support**: Accepts both Date objects and numeric timestamps (milliseconds since Unix epoch)
 - **UTC offset changes**: Counts the local hour starts between the two dates. When the offset changes by a fraction of an hour (e.g. 30-minute DST in `Australia/Lord_Howe`) or at a time that is not on the hour (e.g. `Pacific/Chatham`), the resulting shorter local hour counts as a full hour, so `diffHours(a, b) === -diffHours(b, a)` and the result is `0` exactly when `isSameHour(a, b)`
+- **Offset changes less than 6 days apart**: Without `Temporal.ZonedDateTime.prototype.getTimeZoneTransition`, UTC offset changes are found by checking the offset every 6 days, so two changes less than 6 days apart can be missed and make the result wrong. The tz database has no such pair from 1800 to 2100 (the closest are 6.96 days apart), but a future tz data release could add one. See [#206](https://github.com/t0k0sh1/chronia/issues/206)
 - **Cross-boundary accuracy**: Correctly handles differences across day, month, and year boundaries
 - **Type-safe**: TypeScript enforces that only `Date | number` types are accepted
 

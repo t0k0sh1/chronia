@@ -1,5 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import { truncateToUnit } from "../../src/_lib/truncateToUnit";
+import {
+  lessThanShortestGapBetweenOffsetChanges,
+  truncateToUnit,
+} from "../../src/_lib/truncateToUnit";
 
 describe("truncateToUnit", () => {
   describe("happy path", () => {
@@ -465,4 +468,63 @@ describe("truncateToUnit near the earliest representable date", () => {
     expect(truncateToUnit(nearEarliest, "hour").getTime()).toBeNaN();
     expect(truncateToUnit(nearEarliest, "minute").getTime()).toBeNaN();
   });
+});
+
+interface TemporalTransitions {
+  Instant: {
+    fromEpochMilliseconds(epochMilliseconds: number): {
+      toZonedDateTimeISO(timeZone: string): ZonedDateTimeWithTransitions;
+    };
+  };
+}
+
+interface ZonedDateTimeWithTransitions {
+  readonly epochMilliseconds: number;
+  getTimeZoneTransition(direction: "next"): ZonedDateTimeWithTransitions | null;
+}
+
+const temporal = (globalThis as { Temporal?: TemporalTransitions }).Temporal;
+const hasTimeZoneTransitions =
+  typeof (
+    temporal?.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC") as
+      Partial<ZonedDateTimeWithTransitions> | undefined
+  )?.getTimeZoneTransition === "function";
+
+describe("offset change probe interval", () => {
+  // Offset changes closer than the probe interval are missed without Temporal
+  // (#206). Fails when the runtime's tz data adds such a pair.
+  it.skipIf(!hasTimeZoneTransitions)(
+    "is shorter than every gap between offset changes from 1800 to 2100",
+    () => {
+      const from = Date.UTC(1800, 0, 1);
+      const to = Date.UTC(2100, 0, 1);
+      const closeChanges: string[] = [];
+      const timeZones = (
+        Intl as unknown as { supportedValuesOf(key: "timeZone"): string[] }
+      ).supportedValuesOf("timeZone");
+      for (const timeZone of timeZones) {
+        let previous: number | undefined;
+        let transition: ZonedDateTimeWithTransitions | null =
+          temporal!.Instant.fromEpochMilliseconds(from).toZonedDateTimeISO(
+            timeZone,
+          );
+        while (
+          (transition = transition.getTimeZoneTransition("next")) &&
+          transition.epochMilliseconds <= to
+        ) {
+          const change = transition.epochMilliseconds;
+          if (
+            previous !== undefined &&
+            change - previous < lessThanShortestGapBetweenOffsetChanges
+          ) {
+            closeChanges.push(
+              `${timeZone} ${new Date(previous).toISOString()} -> ${new Date(change).toISOString()}`,
+            );
+          }
+          previous = change;
+        }
+      }
+      expect(closeChanges).toEqual([]);
+    },
+  );
 });
