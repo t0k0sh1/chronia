@@ -6,7 +6,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/t0k0sh1/chronia/ci.yaml)
-![snyk](https://snyk.io/test/github/t0k0sh1/chronia/badge.svg)
 ![Node Current](https://img.shields.io/node/v/chronia)
 ![NPM Downloads](https://img.shields.io/npm/dm/chronia)
 [![codecov](https://codecov.io/gh/t0k0sh1/chronia/graph/badge.svg?token=679LKV16RZ)](https://codecov.io/gh/t0k0sh1/chronia)
