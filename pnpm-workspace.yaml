@@ -12,3 +12,6 @@ overrides:
   # GHSA-c859-jr93-m5j4, fixed only in 11.x; qs GHSA-4mjr-xmp4-gh2g and others).
   "@stryker-mutator/core>minimatch": ^11.0.13
   qs: ^6.17.0
+# Do not link agent skills shipped by dependencies, or list them for approval.
+skills:
+  dirs: []
